@@ -2,16 +2,12 @@
 export default function AdminHeader({ onMobileMenuToggle }: { onMobileMenuToggle?: () => void }) {
   return (
     <header className="fixed top-0 left-0 lg:left-72 right-0 h-16 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-4 lg:px-6">
-      {/* Left: hamburger (mobile) + search (desktop) */}
+      {/* Left: logo (mobile only) + search (desktop only) */}
       <div className="flex items-center gap-3 flex-1 min-w-0">
-        <button
-          onClick={onMobileMenuToggle}
-          className="lg:hidden flex-shrink-0 p-2 rounded-lg bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors"
-          aria-label="Toggle menu"
-        >
-          <span className="material-symbols-outlined text-[20px]">menu</span>
-        </button>
-        <div className="hidden sm:flex items-center w-full max-w-md px-4 py-1.5 rounded-full bg-surface-container-highest text-on-surface-variant gap-2">
+        <span className="lg:hidden font-semibold text-on-surface text-[15px] tracking-tight leading-tight flex-shrink-0">
+          Defined Style<br /><span className="text-primary text-[11px] font-bold uppercase tracking-widest">Admin Portal</span>
+        </span>
+        <div className="hidden lg:flex items-center w-full max-w-md px-4 py-1.5 rounded-full bg-surface-container-highest text-on-surface-variant gap-2">
           <span className="material-symbols-outlined text-[20px] text-outline flex-shrink-0">search</span>
           <input
             className="w-full bg-transparent border-none outline-none text-body-sm font-body-sm text-on-surface placeholder:text-outline"
@@ -32,6 +28,13 @@ export default function AdminHeader({ onMobileMenuToggle }: { onMobileMenuToggle
           <span className="material-symbols-outlined text-[16px]">open_in_new</span>
           <span>View Live Site</span>
         </a>
+        <button
+          onClick={onMobileMenuToggle}
+          className="lg:hidden flex-shrink-0 p-2 rounded-lg bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors"
+          aria-label="Toggle menu"
+        >
+          <span className="material-symbols-outlined text-[20px]">menu</span>
+        </button>
         <button
           aria-label="Notifications"
           className="relative p-1.5 rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
