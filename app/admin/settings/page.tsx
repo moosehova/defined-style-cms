@@ -1,477 +1,131 @@
-// @ts-nocheck
-export const dynamic = 'force-dynamic'
+'use client'
+import { useState, useEffect } from 'react'
 
-const html = `<div class="flex flex-col w-full">
-<!-- Top Breadcrumb & Executive Command Deck -->
-<div class="flex flex-col gap-space-xs mb-space-lg">
-<nav class="flex items-center gap-space-xs font-label-sm text-label-sm text-outline">
-<span class="hover:text-primary cursor-pointer transition-colors">CMS Portal</span>
-<span class="material-symbols-outlined text-[14px]">chevron_right</span>
-<span class="hover:text-primary cursor-pointer transition-colors">Administration</span>
-<span class="material-symbols-outlined text-[14px]">chevron_right</span>
-<span class="text-on-surface font-semibold">Website Settings &amp; SEO</span>
-</nav>
-<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md pt-space-xs">
-<div>
-<h1 class="font-headline-md text-headline-md font-semibold text-on-surface tracking-tight">Website Settings, Branding &amp; Global Configuration</h1>
-<p class="font-body-md text-body-md text-on-surface-variant max-w-3xl mt-space-xs">
-          Control global identity, verified public contact information, metadata, social links, and live synchronization across the Defined Style Zambia digital ecosystem.
-        </p>
-</div>
-<div class="flex items-center gap-space-sm shrink-0">
-<button class="flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-surface-container-high text-on-surface font-label-lg text-label-lg hover:bg-surface-variant transition-colors shadow-sm" type="button">
-<span class="material-symbols-outlined text-[18px]">history</span>
-<span>Revert to Live</span>
-</button>
-<a class="flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-secondary-container text-on-secondary-fixed font-label-lg text-label-lg hover:bg-surface-container-highest transition-colors shadow-sm" href="https://definedstylefitness.com" target="_blank">
-<span class="material-symbols-outlined text-[18px]">open_in_new</span>
-<span>Preview Live Site</span>
-</a>
-<button class="flex items-center gap-space-xs px-space-lg py-space-xs rounded-full bg-primary text-on-primary font-label-lg text-label-lg hover:bg-primary-container transition-all shadow-md active:scale-95" id="save-btn" type="button">
-<span class="material-symbols-outlined text-[18px]">cloud_done</span>
-<span>Save Changes</span>
-</button>
-</div>
-</div>
-</div>
-<!-- Realtime Sync Notification Banner -->
-<div class="mb-space-lg rounded-xl bg-surface-container-high p-space-md flex flex-col md:flex-row items-start md:items-center justify-between gap-space-md shadow-sm">
-<div class="flex items-center gap-space-md">
-<div class="w-10 h-10 rounded-full bg-primary-container text-on-primary flex items-center justify-center shrink-0 shadow-sm">
-<span class="material-symbols-outlined text-[20px]">sync</span>
-</div>
-<div class="flex flex-col">
-<span class="font-title-sm text-title-sm text-on-surface font-semibold">Immediate Realtime Edge Sync Active</span>
-<span class="font-body-sm text-body-sm text-on-surface-variant">Changes committed here instantly update the public site header, footer, corporate portals, and OpenGraph crawler responses without rebuilding.</span>
-</div>
-</div>
-<div class="flex items-center gap-space-sm">
-<span class="inline-flex items-center gap-1.5 px-space-sm py-1 rounded-full bg-surface-container-lowest text-success font-label-sm text-label-sm font-semibold shadow-sm">
-<span class="w-2 h-2 rounded-full bg-success animate-pulse"></span>
-        Edge Cache TTL: 60s
-      </span>
-<span class="font-label-sm text-label-sm text-outline">Last published 14m ago by Makungo M.</span>
-</div>
-</div>
-<!-- Tab Navigation Rail (Tonal M3) -->
-<div class="flex items-center gap-space-xs overflow-x-auto pb-space-xs mb-space-lg bg-surface-container-low p-1.5 rounded-2xl shadow-sm">
-<button class="tab-pill active flex items-center gap-space-xs px-space-lg py-space-xs rounded-xl font-label-lg text-label-lg transition-all bg-surface-container-lowest text-primary font-bold shadow-sm" data-tab="general">
-<span class="material-symbols-outlined text-[18px]">badge</span>
-<span>General &amp; Identity</span>
-</button>
-<button class="tab-pill flex items-center gap-space-xs px-space-lg py-space-xs rounded-xl font-label-lg text-label-lg transition-all text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high" data-tab="contact">
-<span class="material-symbols-outlined text-[18px]">verified</span>
-<span>Contact Details &amp; Channels</span>
-</button>
-<button class="tab-pill flex items-center gap-space-xs px-space-lg py-space-xs rounded-xl font-label-lg text-label-lg transition-all text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high" data-tab="seo">
-<span class="material-symbols-outlined text-[18px]">travel_explore</span>
-<span>Global SEO &amp; Social</span>
-</button>
-<button class="tab-pill flex items-center gap-space-xs px-space-lg py-space-xs rounded-xl font-label-lg text-label-lg transition-all text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high" data-tab="telemetry">
-<span class="material-symbols-outlined text-[18px]">dns</span>
-<span>System &amp; Supabase</span>
-</button>
-</div>
-<!-- Primary Tab Panels Wrapper -->
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
-<!-- LEFT 8-COL: Main Interactive Configurations -->
-<div class="lg:col-span-8 flex flex-col gap-space-lg">
-<!-- SECTION 1: Identity & Branding -->
-<section class="p-space-lg rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col gap-space-lg" id="section-general">
-<div class="flex items-center justify-between">
-<div class="flex items-center gap-space-sm">
-<span class="material-symbols-outlined text-primary text-[24px]">corporate_fare</span>
-<div>
-<h2 class="font-title-lg text-title-lg text-on-surface font-semibold">Organization Identity &amp; Branding</h2>
-<p class="font-body-sm text-body-sm text-on-surface-variant">The core nomenclature and visual symbols rendered across the Republic of Zambia.</p>
-</div>
-</div>
-<span class="px-space-sm py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-semibold">Identity Core</span>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
-<div class="flex flex-col gap-1.5">
-<label class="font-label-md text-label-md text-on-surface-variant font-medium">Organization Official Name</label>
-<div class="relative">
-<input class="w-full px-space-md py-space-sm rounded-xl bg-surface-container-low text-on-surface font-body-md text-body-md outline-none focus:bg-surface-container-highest transition-colors pr-10 shadow-inner" type="text" value="Defined Style Health &amp; Fitness Zambia">
-<span class="material-symbols-outlined absolute right-3 top-3 text-[18px] text-primary">verified</span>
-</div>
-<span class="font-label-sm text-label-sm text-outline">Registered Zambian sports club and wellness institution.</span>
-</div>
-<div class="flex flex-col gap-1.5">
-<label class="font-label-md text-label-md text-on-surface-variant font-medium">Brand Slogan &amp; Primary Mantra</label>
-<input class="w-full px-space-md py-space-sm rounded-xl bg-surface-container-low text-on-surface font-body-md text-body-md outline-none focus:bg-surface-container-highest transition-colors shadow-inner" type="text" value="Promoting Health &amp; Fitness in Zambia">
-<span class="font-label-sm text-label-sm text-outline">Featured under header logos and email dispatch footers.</span>
-</div>
-</div>
-<!-- Brand Asset Multi-Card -->
-<div class="flex flex-col gap-space-md">
-<span class="font-title-sm text-title-sm text-on-surface font-medium">Global Brand Assets &amp; Emblems</span>
-<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
-<!-- Primary DSF Logo -->
-<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col justify-between gap-space-md shadow-sm group">
-<div class="flex items-center justify-between">
-<span class="font-label-sm text-label-sm font-bold uppercase tracking-wider text-outline">Primary Portal Mark</span>
-<span class="text-success text-[18px] material-symbols-outlined" title="Active SVG/PNG">check_circle</span>
-</div>
-<div class="h-28 rounded-lg bg-surface-container-lowest flex items-center justify-center p-space-sm shadow-inner overflow-hidden">
-<img alt="Defined Style Main Logo" class="max-h-16 w-auto object-contain transition-transform group-hover:scale-105" src="/placeholder.jpg">
-</div>
-<div>
-<p class="font-label-md text-label-md font-semibold text-on-surface truncate">DSF Logo@4x.png</p>
-<p class="font-label-sm text-label-sm text-outline">512x180 PNG • Transparent</p>
-</div>
-<div class="flex items-center gap-space-xs pt-space-xs">
-<button class="flex-1 py-1.5 px-space-xs rounded-lg bg-surface-container-high text-on-surface hover:bg-surface-variant font-label-sm text-label-sm font-semibold transition-colors flex items-center justify-center gap-1" type="button">
-<span class="material-symbols-outlined text-[16px]">upload_file</span> Replace
-                </button>
-<button class="p-1.5 rounded-lg text-outline hover:text-error hover:bg-error-container transition-colors" title="Clear logo" type="button">
-<span class="material-symbols-outlined text-[18px]">delete</span>
-</button>
-</div>
-</div>
-<!-- Secondary Aerobics Mania Mark -->
-<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col justify-between gap-space-md shadow-sm group">
-<div class="flex items-center justify-between">
-<span class="font-label-sm text-label-sm font-bold uppercase tracking-wider text-outline">Aerobics Mania Sub-Brand</span>
-<span class="text-success text-[18px] material-symbols-outlined">check_circle</span>
-</div>
-<div class="h-28 rounded-lg bg-surface-container-lowest flex items-center justify-center p-space-sm shadow-inner overflow-hidden">
-<div class="flex flex-col items-center justify-center text-center">
-<span class="w-12 h-12 rounded-full bg-tertiary-container text-on-tertiary-container flex items-center justify-center font-bold text-headline-sm">AM</span>
-<span class="font-label-sm text-label-sm font-bold text-tertiary mt-1">AEROBICS MANIA</span>
-</div>
-</div>
-<div>
-<p class="font-label-md text-label-md font-semibold text-on-surface truncate">Asset 15@4x.png</p>
-<p class="font-label-sm text-label-sm text-outline">480x480 PNG • Sub-Brand badge</p>
-</div>
-<div class="flex items-center gap-space-xs pt-space-xs">
-<button class="flex-1 py-1.5 px-space-xs rounded-lg bg-surface-container-high text-on-surface hover:bg-surface-variant font-label-sm text-label-sm font-semibold transition-colors flex items-center justify-center gap-1" type="button">
-<span class="material-symbols-outlined text-[16px]">upload_file</span> Replace
-                </button>
-<button class="p-1.5 rounded-lg text-outline hover:text-error hover:bg-error-container transition-colors" title="Clear logo" type="button">
-<span class="material-symbols-outlined text-[18px]">delete</span>
-</button>
-</div>
-</div>
-<!-- Browser Favicon & Touch Icon -->
-<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col justify-between gap-space-md shadow-sm group">
-<div class="flex items-center justify-between">
-<span class="font-label-sm text-label-sm font-bold uppercase tracking-wider text-outline">Browser Favicon</span>
-<span class="text-success text-[18px] material-symbols-outlined">check_circle</span>
-</div>
-<div class="h-28 rounded-lg bg-surface-container-lowest flex items-center justify-center p-space-sm shadow-inner">
-<div class="w-14 h-14 rounded-2xl bg-primary-container text-on-primary flex items-center justify-center shadow-md">
-<span class="material-symbols-outlined text-[32px]">fitness_center</span>
-</div>
-</div>
-<div>
-<p class="font-label-md text-label-md font-semibold text-on-surface truncate">favicon-dsf-32x32.ico</p>
-<p class="font-label-sm text-label-sm text-outline">32x32 / 64x64 multi-layer ICO</p>
-</div>
-<div class="flex items-center gap-space-xs pt-space-xs">
-<button class="flex-1 py-1.5 px-space-xs rounded-lg bg-surface-container-high text-on-surface hover:bg-surface-variant font-label-sm text-label-sm font-semibold transition-colors flex items-center justify-center gap-1" type="button">
-<span class="material-symbols-outlined text-[16px]">upload_file</span> Replace
-                </button>
-<button class="p-1.5 rounded-lg text-outline hover:text-error hover:bg-error-container transition-colors" title="Clear logo" type="button">
-<span class="material-symbols-outlined text-[18px]">delete</span>
-</button>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- SECTION 2: Official Verified Contact Channels -->
-<section class="p-space-lg rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col gap-space-lg" id="section-contact">
-<div class="flex items-center justify-between">
-<div class="flex items-center gap-space-sm">
-<span class="material-symbols-outlined text-primary text-[24px]">contact_support</span>
-<div>
-<h2 class="font-title-lg text-title-lg text-on-surface font-semibold">Official Public Contact &amp; Dispatch Desk</h2>
-<p class="font-body-sm text-body-sm text-on-surface-variant">The definitive source-of-truth for member registrations, corporate enquiries, and marathon hotlines.</p>
-</div>
-</div>
-<span class="flex items-center gap-1 px-space-sm py-1 rounded-full bg-success text-on-primary font-label-sm text-label-sm font-semibold">
-<span class="material-symbols-outlined text-[14px]">shield</span> Realtime Feed
-          </span>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
-<!-- Primary Public Email -->
-<div class="flex flex-col gap-1.5">
-<div class="flex items-center justify-between">
-<label class="font-label-md text-label-md text-on-surface-variant font-medium">Primary Public Enquiries Email</label>
-<span class="font-label-sm text-label-sm text-success font-semibold flex items-center gap-0.5">
-<span class="material-symbols-outlined text-[14px]">verified</span> Verified MX
-              </span>
-</div>
-<div class="flex items-center w-full px-space-md py-space-sm rounded-xl bg-surface-container-low text-on-surface shadow-inner">
-<span class="material-symbols-outlined text-[20px] text-outline mr-2">mail</span>
-<input class="w-full bg-transparent border-none outline-none font-body-md text-body-md text-on-surface" type="email" value="info@definedstyle.co.zm">
-</div>
-<span class="font-label-sm text-label-sm text-outline">Inbound enquiries forward to Super Admin and Executive Desks.</span>
-</div>
-<!-- Official Phone Number -->
-<div class="flex flex-col gap-1.5">
-<div class="flex items-center justify-between">
-<label class="font-label-md text-label-md text-on-surface-variant font-medium">Official Voice Helpline (Switchboard)</label>
-<span class="font-label-sm text-label-sm text-primary font-medium">Zambia (+260)</span>
-</div>
-<div class="flex items-center w-full px-space-md py-space-sm rounded-xl bg-surface-container-low text-on-surface shadow-inner">
-<span class="material-symbols-outlined text-[20px] text-outline mr-2">call</span>
-<input class="w-full bg-transparent border-none outline-none font-body-md text-body-md text-on-surface" placeholder="+260 XX XXX XXXX" type="text" value="+260 97 788 1234">
-</div>
-<span class="font-label-sm text-label-sm text-outline">Operates 06:00 - 19:00 CAT for public event callers.</span>
-</div>
-<!-- WhatsApp Desk Number -->
-<div class="flex flex-col gap-1.5">
-<div class="flex items-center justify-between">
-<label class="font-label-md text-label-md text-on-surface-variant font-medium">WhatsApp Business Desk Link</label>
-<span class="font-label-sm text-label-sm text-success font-medium">Instant Chat Direct</span>
-</div>
-<div class="flex items-center w-full px-space-md py-space-sm rounded-xl bg-surface-container-low text-on-surface shadow-inner">
-<span class="material-symbols-outlined text-[20px] text-success mr-2">chat</span>
-<input class="w-full bg-transparent border-none outline-none font-body-md text-body-md text-on-surface" placeholder="+260 96 XXX XXXX" type="text" value="+260 96 612 9000">
-</div>
-<span class="font-label-sm text-label-sm text-outline">Generates automated \`wa.me/\` direct tap buttons across mobile site views.</span>
-</div>
-<!-- General Public Location -->
-<div class="flex flex-col gap-1.5">
-<label class="font-label-md text-label-md text-on-surface-variant font-medium">Headquarters &amp; Operating Territory</label>
-<div class="flex items-center w-full px-space-md py-space-sm rounded-xl bg-surface-container-low text-on-surface shadow-inner">
-<span class="material-symbols-outlined text-[20px] text-outline mr-2">pin_drop</span>
-<input class="w-full bg-transparent border-none outline-none font-body-md text-body-md text-on-surface" type="text" value="Lusaka, Zambia | Serving communities nationwide.">
-</div>
-<span class="font-label-sm text-label-sm text-outline">Appears in footer microdata schema and legal address sections.</span>
-</div>
-</div>
-<!-- Callout Note -->
-<div class="p-space-md rounded-xl bg-secondary-container text-on-secondary-fixed flex items-start gap-space-sm">
-<span class="material-symbols-outlined text-[22px] text-primary shrink-0 mt-0.5">info</span>
-<div class="flex flex-col">
-<span class="font-title-sm text-title-sm font-semibold">Zero-Code Multi-Surface Propagation</span>
-<p class="font-body-sm text-body-sm opacity-90 mt-0.5">
-              Changes made here immediately synchronize to the public Contact Us page, Header, Floating WhatsApp button, and Footer without modifying code or re-deploying templates.
-            </p>
-</div>
-</div>
-</section>
-<!-- SECTION 3: Global SEO & OpenGraph Meta -->
-<section class="p-space-lg rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col gap-space-lg" id="section-seo">
-<div class="flex items-center justify-between">
-<div class="flex items-center gap-space-sm">
-<span class="material-symbols-outlined text-primary text-[24px]">search</span>
-<div>
-<h2 class="font-title-lg text-title-lg text-on-surface font-semibold">Global SEO &amp; Social Graph Engine</h2>
-<p class="font-body-sm text-body-sm text-on-surface-variant">Default fallback meta tags for search engines and rich preview cards on WhatsApp, LinkedIn &amp; Facebook.</p>
-</div>
-</div>
-<span class="px-space-sm py-1 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm font-semibold">Lighthouse 98/100</span>
-</div>
-<div class="flex flex-col gap-1.5">
-<div class="flex items-center justify-between">
-<label class="font-label-md text-label-md text-on-surface-variant font-medium">Default Meta Title Template</label>
-<span class="font-label-sm text-label-sm text-outline">63 / 70 optimal characters</span>
-</div>
-<input class="w-full px-space-md py-space-sm rounded-xl bg-surface-container-low text-on-surface font-body-md text-body-md outline-none focus:bg-surface-container-highest transition-colors shadow-inner font-medium" type="text" value="Defined Style Health &amp; Fitness Zambia | Aerobics Mania &amp; Wellness">
-</div>
-<div class="flex flex-col gap-1.5">
-<div class="flex items-center justify-between">
-<label class="font-label-md text-label-md text-on-surface-variant font-medium">Default Meta Description</label>
-<span class="font-label-sm text-label-sm text-outline">146 / 160 optimal characters</span>
-</div>
-<textarea class="w-full px-space-md py-space-sm rounded-xl bg-surface-container-low text-on-surface font-body-md text-body-md outline-none focus:bg-surface-container-highest transition-colors shadow-inner resize-none" rows="3">Official platform for Defined Style Health &amp; Fitness Zambia and the Aerobics Mania movement. Mass aerobics, corporate wellness, and community running across Zambia.</textarea>
-</div>
-<!-- Social Share Banner (OpenGraph 1200x630 Preview Card) -->
-<div class="flex flex-col gap-space-sm">
-<div class="flex items-center justify-between">
-<span class="font-label-md text-label-md text-on-surface-variant font-medium">Global OpenGraph &amp; Twitter Card Preview (1200 x 630 px)</span>
-<span class="font-label-sm text-label-sm text-primary font-medium cursor-pointer hover:underline">Download Current Asset</span>
-</div>
-<div class="relative w-full rounded-2xl overflow-hidden bg-surface-container-highest shadow-md group">
-<!-- Simulated OG Image Display -->
-<div class="w-full h-72 bg-cover bg-center flex flex-col justify-end p-space-lg relative" data-alt="An energetic fitness photography banner depicting a large group of Zambian athletes and wellness enthusiasts exercising outdoors at sunrise during an Aerobics Mania event in Lusaka Zambia, vibrant royal blue activewear, cinematic warm morning sunlight, modern health institution aesthetic, high-end commercial quality" style="background-image: url(&#39;https://lh3.googleusercontent.com/aida-public/AB6AXuDcD-HWz_Bm0tmyzyCKS9g6UUXuJmPI5FZBP4M5R0f0cnLNQjRZBCK5am647-BBGEdER_ITHRXvjAICx7Pah12DfwhJ3mA7d-SrW0ydJQZpNcvVp_3ZkJ_pTldhHZJSMx_JXDaYetmadW1b4Yk9NHyPPRrcwlyiButQIcdeIqD72aQJMHrU4FE8xwk5Y4PhMr4YjTPLORUKc3VIrFpuHLbSkF0dKWiRdUHiKZFEgRM&#39;)">
-<div class="absolute inset-0 bg-gradient-to-t from-on-background/90 via-on-background/40 to-transparent"></div>
-<div class="relative z-10 flex flex-col gap-1 max-w-xl text-surface-container-lowest">
-<div class="flex items-center gap-space-xs mb-1">
-<span class="px-2 py-0.5 rounded-full bg-primary font-label-sm text-label-sm font-bold text-on-primary tracking-wide uppercase">DefinedStyle.co.zm</span>
-<span class="text-label-sm opacity-80">• Lusaka Marathon 2025</span>
-</div>
-<h3 class="font-title-lg text-title-lg font-bold leading-tight">Defined Style Health &amp; Fitness Zambia | Aerobics Mania &amp; Wellness</h3>
-<p class="font-body-sm text-body-sm opacity-90 line-clamp-2">Mass aerobics, corporate wellness consultations, and athletic endurance programs promoting active healthy lifestyles throughout Zambia.</p>
-</div>
-<div class="absolute top-4 right-4 z-10 flex items-center gap-space-xs">
-<button class="px-space-md py-1.5 rounded-full bg-surface-container-lowest/90 backdrop-blur-md text-on-surface font-label-sm text-label-sm font-semibold hover:bg-surface-container-lowest transition-all shadow-md flex items-center gap-1" type="button">
-<span class="material-symbols-outlined text-[16px]">photo_camera</span>
-<span>Upload 1200x630</span>
-</button>
-</div>
-</div>
-</div>
-</div>
-<!-- Crawler Permissions Switch -->
-<div class="p-space-md rounded-xl bg-surface-container-low flex items-center justify-between gap-space-md">
-<div class="flex flex-col">
-<span class="font-title-sm text-title-sm font-semibold text-on-surface">Allow Search Engine Indexing (robots.txt: Index, Follow)</span>
-<span class="font-body-sm text-body-sm text-on-surface-variant">When enabled, Google, Bing, and DuckDuckGo crawl and rank all published wellness news, event registration schedules, and training packages.</span>
-</div>
-<label class="relative inline-flex items-center cursor-pointer shrink-0">
-<input checked class="sr-only peer" type="checkbox">
-<div class="w-14 h-8 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[&#39;&#39;] after:absolute after:top-[4px] after:left-[4px] after:bg-white after:border-surface-variant after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-primary"></div>
-</label>
-</div>
-</section>
-</div>
-<!-- RIGHT 4-COL: Telemetry, Social Nodes & Environment Card -->
-<div class="lg:col-span-4 flex flex-col gap-space-lg">
-<!-- Infrastructure & Supabase Telemetry Card -->
-<div class="p-space-lg rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col gap-space-md">
-<div class="flex items-center justify-between pb-space-xs">
-<div class="flex items-center gap-space-xs">
-<span class="material-symbols-outlined text-primary text-[22px]">database</span>
-<span class="font-title-md text-title-md font-semibold text-on-surface">Supabase Cloud Stack</span>
-</div>
-<span class="px-2 py-0.5 rounded-full bg-success/10 text-success font-label-sm text-label-sm font-bold flex items-center gap-1">
-<span class="w-1.5 h-1.5 rounded-full bg-success"></span> Online
-          </span>
-</div>
-<div class="flex flex-col gap-space-sm p-space-md rounded-xl bg-surface-container-low">
-<div class="flex items-center justify-between">
-<span class="font-label-sm text-label-sm text-outline uppercase font-semibold">PostgreSQL Engine</span>
-<span class="font-label-md text-label-md font-mono text-on-surface font-medium">v15.2 (Lusaka Multi-AZ)</span>
-</div>
-<div class="flex items-center justify-between">
-<span class="font-label-sm text-label-sm text-outline uppercase font-semibold">Active Project ID</span>
-<span class="font-label-md text-label-md font-mono text-primary font-bold">dsf-zambia-prod</span>
-</div>
-<div class="flex items-center justify-between">
-<span class="font-label-sm text-label-sm text-outline uppercase font-semibold">SSL Encryption</span>
-<span class="font-label-sm text-label-sm text-success font-semibold flex items-center gap-1">
-<span class="material-symbols-outlined text-[14px]">lock</span> TLS 1.3 Strict
-            </span>
-</div>
-</div>
-<!-- Storage Bucket Utilization (SVG Ring Metric) -->
-<div class="flex flex-col gap-space-xs p-space-md rounded-xl bg-surface-container-low">
-<div class="flex items-center justify-between">
-<span class="font-title-sm text-title-sm font-semibold text-on-surface">Media Storage Bucket</span>
-<span class="font-label-sm text-label-sm font-mono text-on-surface-variant">1.8 GB / 10 GB</span>
-</div>
-<div class="flex items-center gap-space-md my-space-xs">
-<div class="relative w-16 h-16 shrink-0 flex items-center justify-center">
-<svg class="w-16 h-16 transform -rotate-90" viewBox="0 0 36 36">
-<!-- Track -->
-<path class="text-surface-container-highest" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3.5"></path>
-<!-- Active Progress (18% used) -->
-<path class="text-primary" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="18, 100" stroke-linecap="round" stroke-width="3.5"></path>
-</svg>
-<span class="absolute font-label-md text-label-md font-bold text-on-surface">18%</span>
-</div>
-<div class="flex flex-col">
-<span class="font-label-md text-label-md font-semibold text-on-surface">dsf-media-assets</span>
-<span class="font-label-sm text-label-sm text-outline">Optimized WebP, Hero Stills &amp; Marathons Press Kits.</span>
-</div>
-</div>
-<div class="flex items-center justify-between pt-1">
-<button class="font-label-sm text-label-sm text-primary font-bold hover:underline flex items-center gap-1" type="button">
-<span class="material-symbols-outlined text-[14px]">tune</span> Manage Buckets
-            </button>
-<span class="font-label-sm text-label-sm text-outline">8.2 GB remaining</span>
-</div>
-</div>
-<div class="p-space-sm rounded-lg bg-surface-container flex items-center justify-between text-outline">
-<span class="font-label-sm text-label-sm">GraphQL Edge Gateway</span>
-<span class="font-label-sm text-label-sm text-success font-semibold">12ms Latency</span>
-</div>
-</div>
-<!-- Social Media Verified Channels Widget -->
-<div class="p-space-lg rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col gap-space-md">
-<div class="flex items-center justify-between pb-space-xs">
-<div class="flex items-center gap-space-xs">
-<span class="material-symbols-outlined text-primary text-[22px]">share</span>
-<span class="font-title-md text-title-md font-semibold text-on-surface">Connected Social Channels</span>
-</div>
-<button class="p-1 rounded-full text-primary hover:bg-surface-container-high transition-colors" title="Add another channel" type="button">
-<span class="material-symbols-outlined text-[18px]">add_circle</span>
-</button>
-</div>
-<div class="flex flex-col gap-space-sm">
-<!-- Facebook Node -->
-<div class="flex items-center justify-between p-space-sm rounded-xl bg-surface-container-low">
-<div class="flex items-center gap-space-sm">
-<div class="w-8 h-8 rounded-lg bg-primary text-on-primary flex items-center justify-center font-bold text-title-sm">f</div>
-<div class="flex flex-col">
-<span class="font-label-md text-label-md font-semibold text-on-surface">Facebook Page</span>
-<span class="font-label-sm text-label-sm text-outline">@definedstylefitness</span>
-</div>
-</div>
-<span class="material-symbols-outlined text-success text-[18px]">verified</span>
-</div>
-<!-- Instagram Node -->
-<div class="flex items-center justify-between p-space-sm rounded-xl bg-surface-container-low">
-<div class="flex items-center gap-space-sm">
-<div class="w-8 h-8 rounded-lg bg-tertiary text-on-tertiary flex items-center justify-center font-bold text-title-sm">ig</div>
-<div class="flex flex-col">
-<span class="font-label-md text-label-md font-semibold text-on-surface">Instagram Account</span>
-<span class="font-label-sm text-label-sm text-outline">@definedstylezm</span>
-</div>
-</div>
-<span class="material-symbols-outlined text-success text-[18px]">verified</span>
-</div>
-<!-- YouTube Live Events -->
-<div class="flex items-center justify-between p-space-sm rounded-xl bg-surface-container-low">
-<div class="flex items-center gap-space-sm">
-<div class="w-8 h-8 rounded-lg bg-error text-on-error flex items-center justify-center font-bold text-title-sm">yt</div>
-<div class="flex flex-col">
-<span class="font-label-md text-label-md font-semibold text-on-surface">YouTube Broadcast</span>
-<span class="font-label-sm text-label-sm text-outline">Defined Style Fitness TV</span>
-</div>
-</div>
-<span class="material-symbols-outlined text-success text-[18px]">verified</span>
-</div>
-<!-- TikTok Wellness Mania -->
-<div class="flex items-center justify-between p-space-sm rounded-xl bg-surface-container-low">
-<div class="flex items-center gap-space-sm">
-<div class="w-8 h-8 rounded-lg bg-inverse-surface text-inverse-on-surface flex items-center justify-center font-bold text-title-sm">tt</div>
-<div class="flex flex-col">
-<span class="font-label-md text-label-md font-semibold text-on-surface">TikTok Aerobics</span>
-<span class="font-label-sm text-label-sm text-outline">@aerobicsmaniazambia</span>
-</div>
-</div>
-<span class="material-symbols-outlined text-success text-[18px]">verified</span>
-</div>
-</div>
-</div>
-<!-- Quick Operations Diagnostic Checklist -->
-<div class="p-space-lg rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col gap-space-sm">
-<span class="font-title-sm text-title-sm font-semibold text-on-surface">Compliance &amp; Health Checks</span>
-<div class="flex items-center gap-space-sm py-1.5">
-<span class="material-symbols-outlined text-success text-[18px]">check_circle</span>
-<span class="font-body-sm text-body-sm text-on-surface">Zambian ZICTA Web Standards Compliant</span>
-</div>
-<div class="flex items-center gap-space-sm py-1.5">
-<span class="material-symbols-outlined text-success text-[18px]">check_circle</span>
-<span class="font-body-sm text-body-sm text-on-surface">Sitemap XML Auto-Generated Daily</span>
-</div>
-<div class="flex items-center gap-space-sm py-1.5">
-<span class="material-symbols-outlined text-success text-[18px]">check_circle</span>
-<span class="font-body-sm text-body-sm text-on-surface">HTTPS HSTS 365-Day Preload Active</span>
-</div>
-<div class="flex items-center gap-space-sm py-1.5">
-<span class="material-symbols-outlined text-success text-[18px]">check_circle</span>
-<span class="font-body-sm text-body-sm text-on-surface">Corporate Wellness SLA: 99.98%</span>
-</div>
-</div>
-</div>
-</div>
-<!-- Interactive State Micro-Script -->
+interface Setting {
+  id: number
+  key: string
+  label: string
+  value: string
+  group_name: string
+  sort_order: number
+}
 
-</div>`
+type SettingMap = Record<string, string>
 
-export default function WebsiteSettingsPage() {
+const GROUP_ICONS: Record<string, string> = {
+  'General': 'info',
+  'Contact': 'contacts',
+  'Social Media': 'share',
+  'Features': 'toggle_on',
+}
+
+export default function SettingsPage() {
+  const [settings, setSettings] = useState<Setting[]>([])
+  const [values, setValues] = useState<SettingMap>({})
+  const [loading, setLoading] = useState(true)
+  const [saving, setSaving] = useState(false)
+  const [saved, setSaved] = useState(false)
+
+  useEffect(() => {
+    fetch('/api/site-settings').then(r => r.json()).then((rows: Setting[]) => {
+      setSettings(rows)
+      const map: SettingMap = {}
+      rows.forEach(r => { map[r.key] = r.value })
+      setValues(map)
+      setLoading(false)
+    }).catch(() => setLoading(false))
+  }, [])
+
+  const save = async () => {
+    setSaving(true); setSaved(false)
+    const updates = Object.entries(values).map(([key, value]) => ({ key, value }))
+    await fetch('/api/site-settings', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(updates) })
+    setSaving(false); setSaved(true)
+    setTimeout(() => setSaved(false), 3000)
+  }
+
+  const groups = Array.from(new Set(settings.map(s => s.group_name)))
+
   return (
-    <div
-      className="flex flex-col w-full pb-6"
-      dangerouslySetInnerHTML={{ __html: html }}
-    />
+    <div className="p-6 lg:p-8 max-w-3xl">
+      <div className="mb-8">
+        <h1 className="text-display-sm font-display-sm text-on-surface mb-1">Website Settings</h1>
+        <p className="text-body-md text-on-surface-variant">Configure your site name, contact details, social links, and feature toggles.</p>
+      </div>
+
+      {loading ? (
+        <div className="text-on-surface-variant text-body-md flex items-center gap-2">
+          <span className="material-symbols-outlined animate-spin text-[20px]">progress_activity</span>Loading…
+        </div>
+      ) : (
+        <div className="space-y-6">
+          {groups.map(group => {
+            const groupSettings = settings.filter(s => s.group_name === group)
+            return (
+              <div key={group} className="bg-surface-container-lowest rounded-2xl overflow-hidden border border-outline-variant/20">
+                <div className="flex items-center gap-3 px-5 py-4 border-b border-outline-variant/20 bg-surface-container">
+                  <span className="material-symbols-outlined text-primary text-[20px]">{GROUP_ICONS[group] || 'settings'}</span>
+                  <h2 className="text-title-sm font-semibold text-on-surface">{group}</h2>
+                </div>
+                <div className="divide-y divide-outline-variant/10">
+                  {groupSettings.map(s => (
+                    <div key={s.key} className="px-5 py-4">
+                      <label className="block text-label-md font-semibold text-on-surface mb-1.5">{s.label}</label>
+                      {(s.key === 'aerobics_registration_open' || s.key === 'partnership_enquiries_open' || s.key === 'contact_form_open') ? (
+                        <div className="flex items-center gap-3">
+                          <button
+                            type="button"
+                            onClick={() => setValues(v => ({ ...v, [s.key]: v[s.key] === 'true' ? 'false' : 'true' }))}
+                            className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none ${values[s.key] === 'true' ? 'bg-primary' : 'bg-outline-variant'}`}
+                          >
+                            <span className={`inline-block h-4 w-4 transform rounded-full bg-white shadow-sm transition-transform ${values[s.key] === 'true' ? 'translate-x-6' : 'translate-x-1'}`} />
+                          </button>
+                          <span className={`text-body-md ${values[s.key] === 'true' ? 'text-primary font-medium' : 'text-on-surface-variant'}`}>
+                            {values[s.key] === 'true' ? 'Enabled' : 'Disabled'}
+                          </span>
+                        </div>
+                      ) : s.key.endsWith('_url') ? (
+                        <input
+                          type="url"
+                          value={values[s.key] || ''}
+                          onChange={e => setValues(v => ({ ...v, [s.key]: e.target.value }))}
+                          placeholder="https://"
+                          className="w-full px-3 py-2 rounded-xl bg-surface-container border border-outline-variant/40 text-on-surface text-body-md outline-none focus:border-primary focus:ring-1 focus:ring-primary/30 transition-colors"
+                        />
+                      ) : (
+                        <input
+                          type="text"
+                          value={values[s.key] || ''}
+                          onChange={e => setValues(v => ({ ...v, [s.key]: e.target.value }))}
+                          className="w-full px-3 py-2 rounded-xl bg-surface-container border border-outline-variant/40 text-on-surface text-body-md outline-none focus:border-primary focus:ring-1 focus:ring-primary/30 transition-colors"
+                        />
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )
+          })}
+
+          <div className="flex items-center gap-4 pt-2">
+            <button
+              onClick={save}
+              disabled={saving}
+              className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-primary text-on-primary text-label-lg font-semibold hover:bg-primary/90 disabled:opacity-60 transition-colors"
+            >
+              {saving ? <span className="material-symbols-outlined animate-spin text-[18px]">progress_activity</span>
+                : <span className="material-symbols-outlined text-[18px]">save</span>}
+              {saving ? 'Saving…' : 'Save Settings'}
+            </button>
+            {saved && (
+              <span className="flex items-center gap-1.5 text-body-md text-on-surface-variant">
+                <span className="material-symbols-outlined text-[18px] text-success">check_circle</span>
+                Settings saved
+              </span>
+            )}
+          </div>
+        </div>
+      )}
+    </div>
   )
 }
