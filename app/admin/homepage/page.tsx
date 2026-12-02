@@ -143,16 +143,16 @@ export default function HomepagePage() {
                   <>
                     <Field label="Main Heading" value={content.hero.heading} onChange={v => set('hero', 'heading', v)} large />
                     <Field label="Subtitle / Narrative" value={content.hero.subheading} onChange={v => set('hero', 'subheading', v)} textarea />
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <Field label="Primary Button Label" value={content.hero.btn_primary_label} onChange={v => set('hero', 'btn_primary_label', v)} />
                       <Field label="Primary Button URL" value={content.hero.btn_primary_url} onChange={v => set('hero', 'btn_primary_url', v)} />
                     </div>
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <Field label="Secondary Button Label" value={content.hero.btn_secondary_label} onChange={v => set('hero', 'btn_secondary_label', v)} />
                       <Field label="Secondary Button URL" value={content.hero.btn_secondary_url} onChange={v => set('hero', 'btn_secondary_url', v)} />
                     </div>
                     <p className="text-label-sm font-semibold text-on-surface-variant uppercase tracking-wider">Impact Statistics</p>
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <Field label="Stat 1 Value" value={content.hero.stat1_value} onChange={v => set('hero', 'stat1_value', v)} placeholder="e.g. 5000+" />
                       <Field label="Stat 1 Label" value={content.hero.stat1_label} onChange={v => set('hero', 'stat1_label', v)} placeholder="e.g. Community Members" />
                       <Field label="Stat 2 Value" value={content.hero.stat2_value} onChange={v => set('hero', 'stat2_value', v)} />
@@ -176,7 +176,7 @@ export default function HomepagePage() {
                   <>
                     <Field label="Spotlight Heading" value={content.spotlight.heading} onChange={v => set('spotlight', 'heading', v)} />
                     <Field label="Spotlight Subheading" value={content.spotlight.subheading} onChange={v => set('spotlight', 'subheading', v)} textarea />
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <Field label="CTA Button Label" value={content.spotlight.cta_label} onChange={v => set('spotlight', 'cta_label', v)} />
                       <Field label="CTA Button URL" value={content.spotlight.cta_url} onChange={v => set('spotlight', 'cta_url', v)} />
                     </div>
@@ -197,7 +197,7 @@ export default function HomepagePage() {
                   <>
                     <Field label="CTA Heading" value={content.cta.heading} onChange={v => set('cta', 'heading', v)} />
                     <Field label="CTA Subheading" value={content.cta.subheading} onChange={v => set('cta', 'subheading', v)} textarea />
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <Field label="Button Label" value={content.cta.btn_label} onChange={v => set('cta', 'btn_label', v)} />
                       <Field label="Button URL" value={content.cta.btn_url} onChange={v => set('cta', 'btn_url', v)} />
                     </div>

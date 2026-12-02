@@ -179,7 +179,7 @@ export default function WellnessPage() {
                   className="w-full px-4 py-3 rounded-xl border border-outline bg-surface-container-low text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary"
                   placeholder="e.g. Weekdays 7:00 AM – 5:00 PM" />
               </div>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-label-md font-semibold text-on-surface mb-1.5">Price / Package</label>
                   <input value={form.price || ''} onChange={e => field('price', e.target.value)}

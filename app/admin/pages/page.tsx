@@ -67,7 +67,7 @@ export default function PagesPage() {
       )}
       {error && <p className="mb-4 text-error text-body-sm bg-error-container rounded-xl px-4 py-3">{error}</p>}
 
-      <div className="grid grid-cols-3 gap-4 mb-8">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
         <div className="bg-surface-container rounded-2xl p-4">
           <p className="text-display-sm font-bold text-on-surface">{pages.length}</p>
           <p className="text-body-sm text-on-surface-variant">Total Pages</p>

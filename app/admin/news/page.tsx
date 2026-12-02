@@ -170,7 +170,7 @@ export default function NewsPage() {
       {drawerOpen && (
         <div className="fixed inset-0 z-50 overflow-hidden">
           <div className="fixed inset-0 bg-on-surface/40 backdrop-blur-sm" onClick={() => setDrawerOpen(false)} />
-          <div className="fixed inset-y-0 right-0 max-w-full flex pl-10">
+          <div className="fixed inset-y-0 right-0 max-w-full flex pl-0 sm:pl-10">
             <div className="w-screen max-w-2xl bg-surface-container-lowest shadow-2xl flex flex-col">
               <div className="p-space-lg bg-surface-container-low flex items-center justify-between shrink-0">
                 <div className="flex items-center gap-space-sm">
