@@ -163,8 +163,128 @@ const html = `<div class="flex flex-col w-full gap-space-lg">
 <span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-outline pointer-events-none text-[18px]">person</span>
 </div>
 </div>
-<!-- Article Directory Table -->
-<div class="overflow-x-auto rounded-xl bg-surface-container-lowest">
+<!-- Mobile Article Cards (md:hidden) -->
+<div class="md:hidden flex flex-col divide-y divide-surface-container-highest rounded-xl bg-surface-container-lowest overflow-hidden">
+<div class="flex items-center gap-space-sm px-space-md py-space-sm bg-surface-container">
+<input class="w-4 h-4 rounded accent-primary-container" type="checkbox">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline font-semibold">Select All Articles</span>
+<span class="ml-auto font-label-sm text-label-sm text-outline">4 shown</span>
+</div>
+<!-- Mobile Card 1 -->
+<div class="p-space-md flex flex-col gap-space-sm bg-surface-container-lowest">
+<div class="flex items-center gap-space-sm">
+<input class="w-4 h-4 rounded accent-primary-container flex-shrink-0" type="checkbox">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-semibold">Aerobics Mania</span>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary-container/15 text-primary-container font-label-sm text-label-sm font-bold ml-auto"><span class="material-symbols-outlined text-[14px]">schedule</span>Scheduled</span>
+</div>
+<div class="flex gap-space-md">
+<div class="w-20 h-16 rounded-lg overflow-hidden flex-shrink-0 bg-surface-container-highest"><img class="w-full h-full object-cover" src="/placeholder.jpg"></div>
+<div class="flex flex-col min-w-0">
+<span class="font-title-sm text-title-sm font-semibold text-on-surface line-clamp-2">Copperbelt Aerobics Tour Announced for Q3</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mt-1">Defined Style Zambia extends nationwide reach with full-day high-intensity fitness sessions slated across Ndola and Kitwe.</p>
+<div class="flex items-center gap-1 mt-space-xs text-outline font-label-sm text-label-sm"><span class="material-symbols-outlined text-[14px]">calendar_today</span><span>Oct 12, 2024 • 4 min read</span></div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-xs border-t border-surface-container">
+<div class="flex items-center gap-space-xs">
+<div class="w-7 h-7 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-label-sm text-label-sm font-bold">MM</div>
+<div class="flex flex-col"><span class="font-label-md text-label-md text-on-surface font-medium leading-none">Makungo Muyembe</span><span class="font-label-sm text-label-sm text-outline">Admin • Queued for 09:00</span></div>
+</div>
+<div class="inline-flex items-center gap-1">
+<button class="p-1.5 rounded-full hover:bg-surface-container-high text-on-surface-variant" title="Edit"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+<button class="p-1.5 rounded-full hover:bg-surface-container-high text-on-surface-variant" title="Preview"><span class="material-symbols-outlined text-[18px]">visibility</span></button>
+<button class="p-1.5 rounded-full hover:bg-surface-container-high text-on-surface-variant" title="Duplicate"><span class="material-symbols-outlined text-[18px]">content_copy</span></button>
+<button class="p-1.5 rounded-full hover:bg-error-container text-outline" title="Archive"><span class="material-symbols-outlined text-[18px]">archive</span></button>
+</div>
+</div>
+</div>
+<!-- Mobile Card 2 -->
+<div class="p-space-md flex flex-col gap-space-sm bg-surface-container-lowest">
+<div class="flex items-center gap-space-sm">
+<input class="w-4 h-4 rounded accent-primary-container flex-shrink-0" type="checkbox">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-semibold">Corporate Wellness</span>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success/15 text-success font-label-sm text-label-sm font-bold ml-auto"><span class="material-symbols-outlined text-[14px]">check_circle</span>Published</span>
+</div>
+<div class="flex gap-space-md">
+<div class="w-20 h-16 rounded-lg overflow-hidden flex-shrink-0 bg-surface-container-highest"><img class="w-full h-full object-cover" src="/placeholder.jpg"></div>
+<div class="flex flex-col min-w-0">
+<span class="font-title-sm text-title-sm font-semibold text-on-surface line-clamp-2">Transforming Executive Health: Our Lusaka Corporate Series</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mt-1">Reviewing outcomes from our 12-week comprehensive cardiovascular and ergonomics wellness module delivered to regional financial hubs.</p>
+<div class="flex items-center gap-1 mt-space-xs text-outline font-label-sm text-label-sm"><span class="material-symbols-outlined text-[14px]">calendar_today</span><span>Sep 28, 2024 • 6 min read</span></div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-xs border-t border-surface-container">
+<div class="flex items-center gap-space-xs">
+<div class="w-7 h-7 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-label-sm text-label-sm font-bold">ET</div>
+<div class="flex flex-col"><span class="font-label-md text-label-md text-on-surface font-medium leading-none">Editorial Team</span><span class="font-label-sm text-label-sm text-outline">Contributor • 12,480 reads</span></div>
+</div>
+<div class="inline-flex items-center gap-1">
+<button class="p-1.5 rounded-full hover:bg-surface-container-high text-on-surface-variant" title="Edit"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+<button class="p-1.5 rounded-full hover:bg-surface-container-high text-on-surface-variant" title="Preview"><span class="material-symbols-outlined text-[18px]">visibility</span></button>
+<button class="p-1.5 rounded-full hover:bg-surface-container-high text-on-surface-variant" title="Duplicate"><span class="material-symbols-outlined text-[18px]">content_copy</span></button>
+<button class="p-1.5 rounded-full hover:bg-error-container text-outline" title="Archive"><span class="material-symbols-outlined text-[18px]">archive</span></button>
+</div>
+</div>
+</div>
+<!-- Mobile Card 3 -->
+<div class="p-space-md flex flex-col gap-space-sm bg-surface-container-lowest">
+<div class="flex items-center gap-space-sm">
+<input class="w-4 h-4 rounded accent-primary-container flex-shrink-0" type="checkbox">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm font-semibold">Events &amp; Marathons</span>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success/15 text-success font-label-sm text-label-sm font-bold ml-auto"><span class="material-symbols-outlined text-[14px]">check_circle</span>Published</span>
+</div>
+<div class="flex gap-space-md">
+<div class="w-20 h-16 rounded-lg overflow-hidden flex-shrink-0 bg-surface-container-highest"><img class="w-full h-full object-cover" src="/placeholder.jpg"></div>
+<div class="flex flex-col min-w-0">
+<span class="font-title-sm text-title-sm font-semibold text-on-surface line-clamp-2">Over 2,500 Runners Cross the 2024 Independence Marathon Line</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mt-1">Full race breakdown, age-bracket champions, and photographic highlights from the grand capital road race.</p>
+<div class="flex items-center gap-1 mt-space-xs text-outline font-label-sm text-label-sm"><span class="material-symbols-outlined text-[14px]">calendar_today</span><span>Sep 18, 2024 • 8 min read</span></div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-xs border-t border-surface-container">
+<div class="flex items-center gap-space-xs">
+<div class="w-7 h-7 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-label-sm text-label-sm font-bold">MM</div>
+<div class="flex flex-col"><span class="font-label-md text-label-md text-on-surface font-medium leading-none">Makungo Muyembe</span><span class="font-label-sm text-label-sm text-outline">Admin • 24,310 reads</span></div>
+</div>
+<div class="inline-flex items-center gap-1">
+<button class="p-1.5 rounded-full hover:bg-surface-container-high text-on-surface-variant" title="Edit"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+<button class="p-1.5 rounded-full hover:bg-surface-container-high text-on-surface-variant" title="Preview"><span class="material-symbols-outlined text-[18px]">visibility</span></button>
+<button class="p-1.5 rounded-full hover:bg-surface-container-high text-on-surface-variant" title="Duplicate"><span class="material-symbols-outlined text-[18px]">content_copy</span></button>
+<button class="p-1.5 rounded-full hover:bg-error-container text-outline" title="Archive"><span class="material-symbols-outlined text-[18px]">archive</span></button>
+</div>
+</div>
+</div>
+<!-- Mobile Card 4 -->
+<div class="p-space-md flex flex-col gap-space-sm bg-surface-container-lowest">
+<div class="flex items-center gap-space-sm">
+<input class="w-4 h-4 rounded accent-primary-container flex-shrink-0" type="checkbox">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold">Community Activities</span>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-warning/15 text-warning font-label-sm text-label-sm font-bold ml-auto"><span class="material-symbols-outlined text-[14px]">pending</span>Draft</span>
+</div>
+<div class="flex gap-space-md">
+<div class="w-20 h-16 rounded-lg overflow-hidden flex-shrink-0 bg-surface-container-highest"><img class="w-full h-full object-cover" src="/placeholder.jpg"></div>
+<div class="flex flex-col min-w-0">
+<span class="font-title-sm text-title-sm font-semibold text-on-surface line-clamp-2">Nutritional Fuel: Integrating Indigenous Zambian Grains into Athletic Diets</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mt-1">Exploration of sorghum, millet, and village-grown legumes for optimal stamina replenishment and daily metabolic endurance.</p>
+<div class="flex items-center gap-1 mt-space-xs text-outline font-label-sm text-label-sm"><span class="material-symbols-outlined text-[14px]">edit_calendar</span><span>Last updated 4 hrs ago • Draft v0.3</span></div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-xs border-t border-surface-container">
+<div class="flex items-center gap-space-xs">
+<div class="w-7 h-7 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-label-sm text-label-sm font-bold">ET</div>
+<div class="flex flex-col"><span class="font-label-md text-label-md text-on-surface font-medium leading-none">Editorial Team</span><span class="font-label-sm text-label-sm text-outline">Writer • Unpublished</span></div>
+</div>
+<div class="inline-flex items-center gap-1">
+<button class="p-1.5 rounded-full hover:bg-surface-container-high text-on-surface-variant" title="Edit"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+<button class="p-1.5 rounded-full hover:bg-surface-container-high text-on-surface-variant" title="Preview"><span class="material-symbols-outlined text-[18px]">visibility</span></button>
+<button class="p-1.5 rounded-full hover:bg-surface-container-high text-on-surface-variant" title="Duplicate"><span class="material-symbols-outlined text-[18px]">content_copy</span></button>
+<button class="p-1.5 rounded-full hover:bg-error-container text-outline" title="Archive"><span class="material-symbols-outlined text-[18px]">archive</span></button>
+</div>
+</div>
+</div>
+</div>
+<!-- Article Directory Table (desktop only) -->
+<div class="hidden md:block overflow-x-auto rounded-xl bg-surface-container-lowest">
 <table class="w-full text-left border-collapse">
 <thead>
 <tr class="bg-surface-container font-label-md text-label-md uppercase tracking-wider text-outline border-none">
