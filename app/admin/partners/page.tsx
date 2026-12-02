@@ -1,436 +1,248 @@
-// @ts-nocheck
-export const dynamic = 'force-dynamic'
+'use client'
+import { useState, useEffect } from 'react'
 
-const html = `<div class="flex flex-col w-full">
-<!-- Dynamic Route Script / State Simulation -->
+interface Partner {
+  id: number
+  name: string
+  tier: string
+  logo_url: string | null
+  website: string | null
+  active: boolean
+  sort_order: number
+}
 
-<!-- Top Context Header & Actions -->
-<div class="flex flex-col gap-space-md mb-space-lg">
-<!-- Breadcrumbs & Live Indicator -->
-<div class="flex items-center justify-between">
-<div class="flex items-center gap-space-xs font-label-md text-label-md text-on-surface-variant">
-<span>CMS Portal</span>
-<span class="material-symbols-outlined text-[16px] text-outline">chevron_right</span>
-<span class="font-semibold text-primary">Partners &amp; Sponsors</span>
-</div>
-<div class="flex items-center gap-space-sm">
-<span class="inline-flex items-center gap-space-xs px-space-sm py-1 rounded-full bg-surface-container-high text-on-surface text-label-sm font-label-sm">
-<span class="w-2 h-2 rounded-full bg-success"></span>
-<span>Directory Status: <strong>Live</strong></span>
-</span>
-<button class="flex items-center gap-space-xs px-space-md py-1.5 rounded-full bg-surface-container text-on-surface hover:bg-surface-container-high text-label-md font-label-md transition-colors shadow-sm">
-<span class="material-symbols-outlined text-[18px]">file_download</span>
-<span>Export Directory</span>
-</button>
-</div>
-</div>
-<!-- Page Title & High-impact CTA banner -->
-<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md">
-<div class="flex flex-col max-w-3xl">
-<div class="inline-flex items-center gap-space-xs mb-space-xs">
-<span class="text-primary font-label-sm text-label-sm font-semibold tracking-wider uppercase">Institutional Governance</span>
-<span class="w-1 h-1 rounded-full bg-outline"></span>
-<span class="text-outline font-label-sm text-label-sm">Zambia Fitness Ecosystem</span>
-</div>
-<h1 class="font-headline-lg text-headline-lg text-on-surface font-semibold tracking-tight">Verified Partners &amp; Institutional Collaborations</h1>
-<p class="font-body-md text-body-md text-on-surface-variant mt-space-xs">
-          Manage verified community organizations, corporate wellness partners, and athletic supporters. Verified profiles synchronize seamlessly with the public Defined Style directory.
-        </p>
-</div>
-<button class="inline-flex items-center gap-space-xs px-space-lg py-2.5 rounded-full bg-primary-container text-on-primary hover:opacity-95 text-label-lg font-label-lg shadow-md transition-all self-start md:self-auto shrink-0">
-<span class="material-symbols-outlined text-[20px]">add</span>
-<span>+ Add Verified Partner</span>
-</button>
-</div>
-</div>
-<!-- Telemetry / Status Strip Bento Cards -->
-<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-space-md mb-space-xl">
-<!-- Stat 1: Zero Profiles -->
-<div class="p-space-md rounded-xl bg-surface-container-low shadow-sm flex flex-col justify-between relative overflow-hidden">
-<div class="flex items-center justify-between mb-space-sm">
-<span class="font-label-md text-label-md text-on-surface-variant font-medium">Verified Partner Profiles</span>
-<span class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-primary">
-<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">handshake</span>
-</span>
-</div>
-<div class="flex items-baseline gap-space-xs">
-<span class="font-display-sm text-display-sm text-on-surface font-bold tracking-tight">0</span>
-<span class="font-label-sm text-label-sm text-outline">Active Records</span>
-</div>
-<div class="mt-space-sm flex items-center gap-space-xs text-outline font-label-sm text-label-sm">
-<span class="material-symbols-outlined text-[16px] text-success">sync_saved_locally</span>
-<span>Clean database sync initialized</span>
-</div>
-<div class="absolute -right-4 -bottom-4 w-20 h-20 rounded-full bg-primary/5 pointer-events-none"></div>
-</div>
-<!-- Stat 2: Pending Inquiries -->
-<div class="p-space-md rounded-xl bg-surface-container-low shadow-sm flex flex-col justify-between relative overflow-hidden">
-<div class="flex items-center justify-between mb-space-sm">
-<span class="font-label-md text-label-md text-on-surface-variant font-medium">Pending Inquiries</span>
-<span class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-tertiary">
-<span class="material-symbols-outlined text-[18px]">inbox</span>
-</span>
-</div>
-<div class="flex items-baseline gap-space-xs">
-<span class="font-display-sm text-display-sm text-on-surface font-bold tracking-tight">0</span>
-<span class="font-label-sm text-label-sm text-success font-medium">Zero-Inbox</span>
-</div>
-<div class="mt-space-sm flex items-center gap-space-xs text-outline font-label-sm text-label-sm">
-<span class="material-symbols-outlined text-[16px]">done_all</span>
-<span>All portal inquiries reviewed</span>
-</div>
-<div class="absolute -right-4 -bottom-4 w-20 h-20 rounded-full bg-secondary/5 pointer-events-none"></div>
-</div>
-<!-- Stat 3: Category Coverage -->
-<div class="p-space-md rounded-xl bg-surface-container-low shadow-sm flex flex-col justify-between relative overflow-hidden">
-<div class="flex items-center justify-between mb-space-sm">
-<span class="font-label-md text-label-md text-on-surface-variant font-medium">Classification Types</span>
-<span class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-primary">
-<span class="material-symbols-outlined text-[18px]">category</span>
-</span>
-</div>
-<div class="flex items-baseline gap-space-xs">
-<span class="font-display-sm text-display-sm text-on-surface font-bold tracking-tight">6</span>
-<span class="font-label-sm text-label-sm text-outline">Available Taxonomy</span>
-</div>
-<div class="mt-space-sm flex items-center gap-space-xs text-on-surface-variant font-label-sm text-label-sm truncate">
-<span class="text-primary font-semibold">Corporate, Community, Media +3</span>
-</div>
-<div class="absolute -right-4 -bottom-4 w-20 h-20 rounded-full bg-primary/5 pointer-events-none"></div>
-</div>
-<!-- Stat 4: Public Visibility -->
-<div class="p-space-md rounded-xl bg-surface-container-low shadow-sm flex flex-col justify-between relative overflow-hidden">
-<div class="flex items-center justify-between mb-space-sm">
-<span class="font-label-md text-label-md text-on-surface-variant font-medium">Directory Visibility</span>
-<span class="w-8 h-8 rounded-full bg-success/15 flex items-center justify-center text-success">
-<span class="material-symbols-outlined text-[18px]">visibility</span>
-</span>
-</div>
-<div class="flex items-baseline gap-space-xs">
-<span class="font-title-lg text-title-lg text-on-surface font-bold tracking-tight">Enabled</span>
-<span class="font-label-sm text-label-sm text-outline font-medium">Public Node</span>
-</div>
-<div class="mt-space-sm flex items-center gap-space-xs text-outline font-label-sm text-label-sm">
-<span class="material-symbols-outlined text-[16px] text-primary">cloud_done</span>
-<span>Clean fallback active on front-end</span>
-</div>
-<div class="absolute -right-4 -bottom-4 w-20 h-20 rounded-full bg-success/5 pointer-events-none"></div>
-</div>
-</div>
-<!-- Primary Workspace Canvas -->
-<div class="flex flex-col lg:flex-row gap-space-lg items-start">
-<!-- Left / Center: Partners Directory Management & Table/Empty Area -->
-<div class="flex-1 w-full flex flex-col gap-space-md">
-<!-- Search, Classification Filter Tabs, and Filter Bar -->
-<div class="p-space-sm rounded-xl bg-surface-container-low shadow-sm flex flex-col gap-space-sm">
-<div class="flex flex-col md:flex-row items-center justify-between gap-space-sm p-space-xs">
-<!-- Filter Tabs -->
-<div class="flex items-center gap-space-xs overflow-x-auto w-full md:w-auto pb-space-xs md:pb-0">
-<button class="px-space-md py-1.5 rounded-lg bg-secondary-container text-on-surface font-label-md text-label-md font-semibold whitespace-nowrap shadow-sm">
-              All Partners (0)
-            </button>
-<button class="px-space-md py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors font-label-md text-label-md whitespace-nowrap">
-              Corporate (0)
-            </button>
-<button class="px-space-md py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors font-label-md text-label-md whitespace-nowrap">
-              Community (0)
-            </button>
-<button class="px-space-md py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors font-label-md text-label-md whitespace-nowrap">
-              Event Supporters (0)
-            </button>
-<button class="px-space-md py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors font-label-md text-label-md whitespace-nowrap">
-              Wellness &amp; Nutrition (0)
-            </button>
-</div>
-<!-- Quick Search -->
-<div class="relative w-full md:w-72 shrink-0">
-<span class="material-symbols-outlined text-[18px] text-outline absolute left-3 top-2.5">search</span>
-<input class="w-full pl-9 pr-space-md py-1.5 rounded-full bg-surface text-on-surface placeholder:text-outline font-body-sm text-body-sm outline-none shadow-sm focus:bg-surface-container-lowest transition-all" placeholder="Search verified organizations..." type="text">
-</div>
-</div>
-</div>
-<!-- Main Directory View Container (Empty State) -->
-<div class="w-full rounded-2xl bg-surface-container-low p-space-xl md:py-16 flex flex-col items-center justify-center text-center shadow-sm relative overflow-hidden">
-<!-- Subtle Vector Aesthetic Backdrop -->
-<div class="absolute inset-0 flex items-center justify-center opacity-30 pointer-events-none">
-<svg class="w-96 h-96 text-primary-fixed-dim" fill="none" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-<circle cx="100" cy="100" r="90" stroke="currentColor" stroke-dasharray="4 6" stroke-width="1"></circle>
-<circle cx="100" cy="100" r="60" stroke="currentColor" stroke-width="1"></circle>
-<path d="M70 100L90 120L130 80" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path>
-</svg>
-</div>
-<div class="relative z-10 flex flex-col items-center max-w-lg">
-<!-- Rounded Handshake Emblem -->
-<div class="w-20 h-20 rounded-2xl bg-surface-container-high shadow-md flex items-center justify-center mb-space-lg text-primary">
-<span class="material-symbols-outlined text-[40px]" style="font-variation-settings: &#39;FILL&#39; 1;">assured_workload</span>
-</div>
-<span class="px-space-sm py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm mb-space-sm uppercase tracking-wider font-semibold">
-            Institutional Registry
-          </span>
-<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold mb-space-xs">
-            No Verified Partner Profiles Configured
-          </h2>
-<p class="font-body-md text-body-md text-on-surface-variant mb-space-lg leading-relaxed">
-            Only confirmed, verified institutional partners and community organizations will be displayed publicly. Defined Style maintains an authentic, relationship-first directory without placeholder companies or commercial sponsorship tier pricing.
-          </p>
-<div class="flex flex-col sm:flex-row items-center gap-space-sm w-full sm:w-auto">
-<button class="w-full sm:w-auto flex items-center justify-center gap-space-xs px-space-lg py-2.5 rounded-full bg-primary-container text-on-primary hover:opacity-95 font-label-lg text-label-lg shadow-md transition-all">
-<span class="material-symbols-outlined text-[20px]">add_business</span>
-<span>+ Add First Verified Partner Organization</span>
-</button>
-<button class="w-full sm:w-auto flex items-center justify-center gap-space-xs px-space-md py-2.5 rounded-full bg-surface-container-high text-on-surface hover:bg-surface-container-highest font-label-md text-label-md transition-all">
-<span class="material-symbols-outlined text-[18px]">verified</span>
-<span>Verification Criteria</span>
-</button>
-</div>
-</div>
-<!-- Footnote Metric Info -->
-<div class="mt-space-xl pt-space-md flex flex-wrap items-center justify-center gap-space-lg text-outline font-label-sm text-label-sm relative z-10">
-<span class="flex items-center gap-1">
-<span class="material-symbols-outlined text-[16px]">lock</span> Enterprise Supabase Auth
-          </span>
-<span class="flex items-center gap-1">
-<span class="material-symbols-outlined text-[16px]">folder_special</span> Storage Bucket: <code class="bg-surface-container px-1 py-0.5 rounded text-on-surface">partner-logos</code>
-</span>
-<span class="flex items-center gap-1">
-<span class="material-symbols-outlined text-[16px]">public</span> Sync Frequency: Real-Time
-          </span>
-</div>
-</div>
-<!-- Quick Guidance & Public Directory Guidelines Card -->
-<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
-<div class="p-space-md rounded-xl bg-surface-container-low shadow-sm flex flex-col gap-space-xs">
-<div class="flex items-center gap-space-sm text-primary mb-space-xs">
-<span class="material-symbols-outlined text-[20px]">policy</span>
-<span class="font-title-sm text-title-sm font-semibold">Integrity Standard</span>
-</div>
-<p class="font-body-sm text-body-sm text-on-surface-variant">
-            Partners must have an active Memorandum of Understanding (MoU) or demonstrated physical engagement with Defined Style Zambia.
-          </p>
-</div>
-<div class="p-space-md rounded-xl bg-surface-container-low shadow-sm flex flex-col gap-space-xs">
-<div class="flex items-center gap-space-sm text-primary mb-space-xs">
-<span class="material-symbols-outlined text-[20px]">image</span>
-<span class="font-title-sm text-title-sm font-semibold">Brand Assets</span>
-</div>
-<p class="font-body-sm text-body-sm text-on-surface-variant">
-            High-resolution vector SVG or transparent PNG logos ensure sharp presentation across mobile apps and widescreen stadium projections.
-          </p>
-</div>
-<div class="p-space-md rounded-xl bg-surface-container-low shadow-sm flex flex-col gap-space-xs">
-<div class="flex items-center gap-space-sm text-primary mb-space-xs">
-<span class="material-symbols-outlined text-[20px]">sync_alt</span>
-<span class="font-title-sm text-title-sm font-semibold">Live Web Projection</span>
-</div>
-<p class="font-body-sm text-body-sm text-on-surface-variant">
-            Profiles toggled with <strong class="text-on-surface">Show on Public Website</strong> instantly hydrate the public Partners directory at definedstylefitness.com.
-          </p>
-</div>
-</div>
-</div>
-<!-- Right Column / Embedded Quick Panel: Form Preview & Guidelines -->
-<div class="w-full lg:w-96 shrink-0 flex flex-col gap-space-md">
-<div class="p-space-md rounded-xl bg-surface-container-low shadow-sm flex flex-col gap-space-md">
-<div class="flex items-center justify-between">
-<div class="flex items-center gap-space-xs">
-<span class="material-symbols-outlined text-primary text-[20px]">edit_note</span>
-<h3 class="font-title-md text-title-md text-on-surface font-semibold">Fast Configuration</h3>
-</div>
-<span class="px-space-xs py-0.5 rounded bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-semibold uppercase">Drawer Ready</span>
-</div>
-<p class="font-body-sm text-body-sm text-on-surface-variant">
-          Click below to launch the partner onboarding workflow or inspect the complete entity schema.
-        </p>
-<button class="w-full flex items-center justify-center gap-space-xs py-2 rounded-xl bg-surface-container-high hover:bg-surface-container-highest text-primary font-label-md text-label-md font-semibold transition-colors">
-<span class="material-symbols-outlined text-[18px]">open_in_new</span>
-<span>Open Full Editor Drawer</span>
-</button>
-<div class="p-space-sm rounded-lg bg-surface flex flex-col gap-space-xs">
-<span class="font-label-sm text-label-sm text-outline font-semibold uppercase tracking-wider">Required Field Specs</span>
-<div class="flex flex-col gap-1 text-on-surface-variant font-body-sm text-body-sm">
-<div class="flex items-center justify-between">
-<span>Organization Name</span>
-<span class="text-error font-medium">* Required</span>
-</div>
-<div class="flex items-center justify-between">
-<span>Taxonomy Class</span>
-<span class="text-error font-medium">* 6 Options</span>
-</div>
-<div class="flex items-center justify-between">
-<span>Vector / Transparent Logo</span>
-<span class="text-outline">Max 5MB</span>
-</div>
-<div class="flex items-center justify-between">
-<span>Initiative Scope</span>
-<span class="text-outline">2-3 Sentences</span>
-</div>
-</div>
-</div>
-</div>
-<!-- Ecosystem Activity Card -->
-<div class="p-space-md rounded-xl bg-surface-container-low shadow-sm flex flex-col gap-space-sm">
-<span class="font-label-sm text-label-sm text-outline font-semibold uppercase tracking-wider">Audit &amp; Compliance Trail</span>
-<div class="flex items-start gap-space-sm py-space-xs">
-<span class="material-symbols-outlined text-success text-[18px] shrink-0 mt-0.5">check_circle</span>
-<div class="flex flex-col">
-<span class="font-label-md text-label-md text-on-surface font-medium leading-tight">Database Cleared for Onboarding</span>
-<span class="font-body-sm text-body-sm text-on-surface-variant">Prepared schema for Defined Style 2025 cycle.</span>
-<span class="font-label-sm text-label-sm text-outline mt-0.5">Today, 08:30 CAT</span>
-</div>
-</div>
-<div class="flex items-start gap-space-sm py-space-xs">
-<span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">dns</span>
-<div class="flex flex-col">
-<span class="font-label-md text-label-md text-on-surface font-medium leading-tight">Storage Bucket Linked</span>
-<span class="font-body-sm text-body-sm text-on-surface-variant">Supabase S3 storage \`partner-logos\` read/write online.</span>
-<span class="font-label-sm text-label-sm text-outline mt-0.5">System automated</span>
-</div>
-</div>
-</div>
-</div>
-</div>
-<!-- Slide-Over Drawer Backdrop -->
-<div class="fixed inset-0 bg-inverse-surface/40 backdrop-blur-xs z-50 transition-opacity duration-300 opacity-0 pointer-events-none" id="drawer-backdrop"></div>
-<!-- Add / Edit Partner Modal Drawer -->
-<div class="fixed right-0 top-0 bottom-0 w-full max-w-2xl bg-surface z-50 shadow-2xl transition-transform duration-300 transform translate-x-full flex flex-col justify-between overflow-hidden" id="partner-drawer">
-<!-- Drawer Header -->
-<div class="h-16 px-space-lg flex items-center justify-between bg-surface-container border-b-0 shadow-sm shrink-0">
-<div class="flex items-center gap-space-sm">
-<span class="w-9 h-9 rounded-full bg-primary-container text-on-primary flex items-center justify-center">
-<span class="material-symbols-outlined text-[20px]">add_business</span>
-</span>
-<div class="flex flex-col">
-<h2 class="font-title-md text-title-md text-on-surface font-semibold leading-tight">Add Verified Partner Organization</h2>
-<span class="font-label-sm text-label-sm text-on-surface-variant leading-tight">Defined Style Institutional Directory Registry</span>
-</div>
-</div>
-<button class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors">
-<span class="material-symbols-outlined text-[20px]">close</span>
-</button>
-</div>
-<!-- Drawer Body Form -->
-<div class="flex-1 overflow-y-auto p-space-lg flex flex-col gap-space-lg">
-<!-- Section 1: Core Entity Information -->
-<div class="flex flex-col gap-space-sm">
-<span class="font-label-sm text-label-sm text-primary uppercase font-bold tracking-wider">1. Entity Identification</span>
-<!-- Organization Name -->
-<div class="flex flex-col gap-1">
-<label class="font-label-md text-label-md text-on-surface font-medium flex items-center gap-1">
-<span>Organization / Institution Name</span>
-<span class="text-error">*</span>
-</label>
-<input class="w-full px-space-md py-2.5 rounded-xl bg-surface-container-high text-on-surface placeholder:text-outline font-body-md text-body-md outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary transition-all" placeholder="e.g. Lusaka Fitness Health Board, Stanbic Zambia, Ministry of Health" type="text">
-</div>
-<!-- Category Selector -->
-<div class="flex flex-col gap-1">
-<label class="font-label-md text-label-md text-on-surface font-medium flex items-center gap-1">
-<span>Partner Category</span>
-<span class="text-error">*</span>
-</label>
-<div class="relative">
-<select class="w-full appearance-none px-space-md py-2.5 rounded-xl bg-surface-container-high text-on-surface font-body-md text-body-md outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary transition-all cursor-pointer">
-<option disabled selected value>Select institutional category...</option>
-<option value="corporate">Corporate Wellness Partner</option>
-<option value="community">Community &amp; Civic Organization</option>
-<option value="event">Marathon &amp; Event Supporter</option>
-<option value="wellness">Wellness &amp; Clinical Nutrition Partner</option>
-<option value="media">Media &amp; Broadcasting Partner</option>
-<option value="equipment">Equipment &amp; Athletic Resource Supporter</option>
-</select>
-<span class="material-symbols-outlined text-[20px] text-outline absolute right-3 top-3 pointer-events-none">expand_more</span>
-</div>
-</div>
-</div>
-<!-- Section 2: Logo Asset Upload (Supabase Storage) -->
-<div class="flex flex-col gap-space-sm">
-<span class="font-label-sm text-label-sm text-primary uppercase font-bold tracking-wider">2. Digital Branding</span>
-<label class="font-label-md text-label-md text-on-surface font-medium flex items-center justify-between">
-<span>Official Logo</span>
-<span class="font-label-sm text-label-sm text-outline">Bucket: partner-logos</span>
-</label>
-<div class="p-space-lg rounded-xl bg-surface-container flex flex-col items-center justify-center text-center cursor-pointer hover:bg-surface-container-high transition-colors group">
-<div class="w-12 h-12 rounded-full bg-surface-container-highest flex items-center justify-center text-primary group-hover:scale-105 transition-transform mb-space-xs">
-<span class="material-symbols-outlined text-[24px]">cloud_upload</span>
-</div>
-<span class="font-label-lg text-label-lg text-on-surface font-semibold">Click to upload or drag logo here</span>
-<span class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">SVG or High-Res Transparent PNG (1:1 or 16:9 ratio, up to 5MB)</span>
-<span class="mt-space-sm inline-flex items-center gap-1 px-space-sm py-0.5 rounded bg-surface-container-highest text-outline font-label-sm text-label-sm">
-<span class="material-symbols-outlined text-[14px]">shield</span> Virus scanned via Supabase edge storage
-          </span>
-</div>
-</div>
-<!-- Section 3: Collaboration Narrative & Coordinates -->
-<div class="flex flex-col gap-space-sm">
-<span class="font-label-sm text-label-sm text-primary uppercase font-bold tracking-wider">3. Partnership Scope</span>
-<!-- Description -->
-<div class="flex flex-col gap-1">
-<div class="flex items-center justify-between">
-<label class="font-label-md text-label-md text-on-surface font-medium">Short Collaboration Description</label>
-<span class="font-label-sm text-label-sm text-outline">0 / 250 chars</span>
-</div>
-<textarea class="w-full p-space-md rounded-xl bg-surface-container-high text-on-surface placeholder:text-outline font-body-md text-body-md outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary transition-all resize-none" placeholder="Outline the joint health initiative, corporate sponsorship program, or community fitness outreach..." rows="3"></textarea>
-<span class="font-body-sm text-body-sm text-on-surface-variant">Recommended: 2-3 sentences providing authentic context for members.</span>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
-<!-- Website URL -->
-<div class="flex flex-col gap-1">
-<label class="font-label-md text-label-md text-on-surface font-medium">Official Website URL</label>
-<div class="relative">
-<span class="material-symbols-outlined text-[18px] text-outline absolute left-3 top-3">link</span>
-<input class="w-full pl-9 pr-space-md py-2.5 rounded-xl bg-surface-container-high text-on-surface placeholder:text-outline font-body-md text-body-md outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary transition-all" placeholder="https://example.zm" type="url">
-</div>
-</div>
-<!-- Collaboration Term / Year -->
-<div class="flex flex-col gap-1">
-<label class="font-label-md text-label-md text-on-surface font-medium">Inception Year / Term</label>
-<div class="relative">
-<span class="material-symbols-outlined text-[18px] text-outline absolute left-3 top-3">calendar_today</span>
-<input class="w-full pl-9 pr-space-md py-2.5 rounded-xl bg-surface-container-high text-on-surface placeholder:text-outline font-body-md text-body-md outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary transition-all" placeholder="e.g. 2024 - Present" type="text">
-</div>
-</div>
-</div>
-</div>
-<!-- Section 4: Visibility & Sync Controls -->
-<div class="p-space-md rounded-xl bg-surface-container flex items-center justify-between shadow-sm">
-<div class="flex items-center gap-space-sm">
-<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-primary shrink-0">
-<span class="material-symbols-outlined text-[20px]">public</span>
-</div>
-<div class="flex flex-col">
-<span class="font-title-sm text-title-sm text-on-surface font-semibold leading-tight">Public Directory Visibility</span>
-<span class="font-body-sm text-body-sm text-on-surface-variant leading-tight">Publish immediately to the live public portal upon saving.</span>
-</div>
-</div>
-<!-- Toggle Switch -->
-<label class="relative inline-flex items-center cursor-pointer shrink-0">
-<input checked class="sr-only peer" type="checkbox">
-<div class="w-12 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[&#39;&#39;] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container"></div>
-</label>
-</div>
-</div>
-<!-- Drawer Footer Actions -->
-<div class="p-space-md bg-surface-container flex items-center justify-between shadow-md shrink-0">
-<button class="px-space-md py-2 rounded-full text-on-surface-variant hover:bg-surface-container-high font-label-md text-label-md transition-colors">
-        Cancel
-      </button>
-<div class="flex items-center gap-space-sm">
-<button class="px-space-md py-2 rounded-full bg-secondary-container text-on-surface font-label-md text-label-md hover:bg-surface-container-highest transition-colors">
-          Save as Draft
-        </button>
-<button class="flex items-center gap-space-xs px-space-lg py-2 rounded-full bg-primary-container text-on-primary font-label-lg text-label-lg shadow-md hover:opacity-95 transition-all">
-<span class="material-symbols-outlined text-[18px]">publish</span>
-<span>Publish to Directory</span>
-</button>
-</div>
-</div>
-</div>
-</div>`
+const TIERS = ['institutional', 'corporate', 'community']
 
-export default function PartnersSponsorsPage() {
+const EMPTY: Omit<Partner, 'id'> = {
+  name: '', tier: 'community', logo_url: '', website: '', active: true, sort_order: 0,
+}
+
+export default function PartnersPage() {
+  const [partners, setPartners] = useState<Partner[]>([])
+  const [loading, setLoading] = useState(true)
+  const [drawerOpen, setDrawerOpen] = useState(false)
+  const [form, setForm] = useState({ ...EMPTY })
+  const [editId, setEditId] = useState<number | null>(null)
+  const [saving, setSaving] = useState(false)
+  const [error, setError] = useState('')
+
+  const load = () => {
+    setLoading(true)
+    fetch('/api/partners')
+      .then(r => r.json())
+      .then(d => { setPartners(Array.isArray(d) ? d : []); setLoading(false) })
+      .catch(() => setLoading(false))
+  }
+  useEffect(() => { load() }, [])
+
+  const openCreate = () => {
+    const nextOrder = partners.length > 0 ? Math.max(...partners.map(p => p.sort_order)) + 1 : 0
+    setForm({ ...EMPTY, sort_order: nextOrder }); setEditId(null); setError(''); setDrawerOpen(true)
+  }
+  const openEdit = (p: Partner) => {
+    setForm({ name: p.name, tier: p.tier, logo_url: p.logo_url || '', website: p.website || '', active: p.active, sort_order: p.sort_order })
+    setEditId(p.id); setError(''); setDrawerOpen(true)
+  }
+  const handleDelete = async (id: number) => {
+    if (!confirm('Delete this partner? This cannot be undone.')) return
+    await fetch(`/api/partners/${id}`, { method: 'DELETE' })
+    load()
+  }
+  const handleReorder = async (p: Partner, dir: 'up' | 'down') => {
+    const sorted = [...partners].sort((a, b) => a.sort_order - b.sort_order)
+    const idx = sorted.findIndex(x => x.id === p.id)
+    const swapIdx = dir === 'up' ? idx - 1 : idx + 1
+    if (swapIdx < 0 || swapIdx >= sorted.length) return
+    const swap = sorted[swapIdx]
+    await Promise.all([
+      fetch(`/api/partners/${p.id}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...p, sort_order: swap.sort_order }) }),
+      fetch(`/api/partners/${swap.id}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...swap, sort_order: p.sort_order }) }),
+    ])
+    load()
+  }
+  const handleSubmit = async (ev: React.FormEvent) => {
+    ev.preventDefault()
+    if (!form.name) { setError('Name is required.'); return }
+    setSaving(true); setError('')
+    const url = editId ? `/api/partners/${editId}` : '/api/partners'
+    const res = await fetch(url, {
+      method: editId ? 'PUT' : 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(form),
+    })
+    if (!res.ok) { setError('Save failed — check the console.'); setSaving(false); return }
+    setSaving(false); setDrawerOpen(false); load()
+  }
+
+  const field = (key: keyof typeof form, val: string | boolean | number) =>
+    setForm(f => ({ ...f, [key]: val }))
+
+  const tierColor = (t: string) => ({
+    institutional: 'bg-primary-container text-on-primary-container',
+    corporate: 'bg-secondary-container text-on-secondary-container',
+    community: 'bg-tertiary-container text-on-tertiary-container',
+  }[t] ?? 'bg-surface-container text-on-surface-variant')
+
+  const sortedPartners = [...partners].sort((a, b) => a.sort_order - b.sort_order)
+
   return (
-    <div
-      className="flex flex-col w-full pb-6"
-      dangerouslySetInnerHTML={{ __html: html }}
-    />
+    <div className="p-6 lg:p-8 max-w-5xl">
+      {/* Header */}
+      <div className="flex items-center justify-between mb-6">
+        <div>
+          <h1 className="text-display-sm font-display-sm text-on-surface">Partners & Sponsors</h1>
+          <p className="text-body-md text-on-surface-variant mt-1">{partners.length} partner{partners.length !== 1 ? 's' : ''} total</p>
+        </div>
+        <button
+          onClick={openCreate}
+          className="flex items-center gap-2 px-4 py-2 rounded-xl bg-primary text-on-primary font-semibold text-label-lg hover:bg-primary/90 transition-colors"
+        >
+          <span className="material-symbols-outlined text-[20px]">add</span>
+          Add Partner
+        </button>
+      </div>
+
+      {/* Stats by tier */}
+      <div className="grid grid-cols-3 gap-4 mb-8">
+        {TIERS.map(t => (
+          <div key={t} className="bg-surface-container rounded-2xl p-4">
+            <p className="text-display-sm font-bold text-on-surface">{partners.filter(p => p.tier === t).length}</p>
+            <p className="text-body-sm text-on-surface-variant capitalize">{t}</p>
+          </div>
+        ))}
+      </div>
+
+      {/* List */}
+      {loading ? (
+        <div className="text-on-surface-variant text-body-md">Loading…</div>
+      ) : sortedPartners.length === 0 ? (
+        <div className="text-center py-16 text-on-surface-variant">
+          <span className="material-symbols-outlined text-[48px] mb-3 block">handshake</span>
+          <p className="text-body-lg">No partners yet. Add your first one.</p>
+        </div>
+      ) : (
+        <div className="grid gap-3">
+          {sortedPartners.map((p, idx) => (
+            <div key={p.id} className="bg-surface-container rounded-2xl p-5 flex items-center gap-4">
+              {/* Logo */}
+              <div className="w-14 h-14 rounded-xl bg-surface-container-high flex items-center justify-center flex-shrink-0 overflow-hidden">
+                {p.logo_url ? (
+                  <img src={p.logo_url} alt={p.name} className="w-full h-full object-contain" />
+                ) : (
+                  <span className="material-symbols-outlined text-[28px] text-outline">domain</span>
+                )}
+              </div>
+
+              {/* Info */}
+              <div className="flex-1 min-w-0">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <h3 className="text-title-md font-semibold text-on-surface">{p.name}</h3>
+                  <span className={`px-2 py-0.5 rounded-full text-label-sm capitalize ${tierColor(p.tier)}`}>{p.tier}</span>
+                  {!p.active && <span className="px-2 py-0.5 rounded-full bg-error-container text-on-error-container text-label-sm">Inactive</span>}
+                </div>
+                {p.website && (
+                  <a href={p.website} target="_blank" rel="noreferrer" className="text-label-sm text-primary hover:underline mt-0.5 block truncate">{p.website}</a>
+                )}
+              </div>
+
+              {/* Actions */}
+              <div className="flex items-center gap-1 flex-shrink-0">
+                <button onClick={() => handleReorder(p, 'up')} disabled={idx === 0}
+                  className="p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors disabled:opacity-30" title="Move up">
+                  <span className="material-symbols-outlined text-[18px]">arrow_upward</span>
+                </button>
+                <button onClick={() => handleReorder(p, 'down')} disabled={idx === sortedPartners.length - 1}
+                  className="p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors disabled:opacity-30" title="Move down">
+                  <span className="material-symbols-outlined text-[18px]">arrow_downward</span>
+                </button>
+                <button onClick={() => openEdit(p)} className="p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" title="Edit">
+                  <span className="material-symbols-outlined text-[20px]">edit</span>
+                </button>
+                <button onClick={() => handleDelete(p.id)} className="p-2 rounded-lg text-error hover:bg-error-container transition-colors" title="Delete">
+                  <span className="material-symbols-outlined text-[20px]">delete</span>
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* Drawer */}
+      {drawerOpen && (
+        <div className="fixed inset-0 z-50 flex justify-end">
+          <div className="absolute inset-0 bg-black/40" onClick={() => setDrawerOpen(false)} />
+          <div className="relative w-full max-w-lg bg-surface h-full overflow-y-auto shadow-2xl flex flex-col">
+            <div className="flex items-center justify-between px-6 py-5 border-b border-outline-variant">
+              <h2 className="text-title-lg font-semibold text-on-surface">{editId ? 'Edit Partner' : 'New Partner'}</h2>
+              <button onClick={() => setDrawerOpen(false)} className="p-2 rounded-lg hover:bg-surface-container text-on-surface-variant">
+                <span className="material-symbols-outlined">close</span>
+              </button>
+            </div>
+            <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto px-6 py-6 space-y-5">
+              {error && <p className="text-error text-body-sm bg-error-container rounded-xl px-4 py-3">{error}</p>}
+
+              <div>
+                <label className="block text-label-md font-semibold text-on-surface mb-1.5">Name *</label>
+                <input value={form.name} onChange={e => field('name', e.target.value)} required
+                  className="w-full px-4 py-3 rounded-xl border border-outline bg-surface-container-low text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary"
+                  placeholder="Partner organisation name" />
+              </div>
+
+              <div>
+                <label className="block text-label-md font-semibold text-on-surface mb-1.5">Tier *</label>
+                <select value={form.tier} onChange={e => field('tier', e.target.value)}
+                  className="w-full px-4 py-3 rounded-xl border border-outline bg-surface-container-low text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary">
+                  {TIERS.map(t => <option key={t} value={t}>{t.charAt(0).toUpperCase() + t.slice(1)}</option>)}
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-label-md font-semibold text-on-surface mb-1.5">Logo URL</label>
+                <input value={form.logo_url || ''} onChange={e => field('logo_url', e.target.value)}
+                  className="w-full px-4 py-3 rounded-xl border border-outline bg-surface-container-low text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary"
+                  placeholder="https://example.com/logo.png" />
+                {form.logo_url && (
+                  <div className="mt-2 w-20 h-20 rounded-xl bg-surface-container-high flex items-center justify-center overflow-hidden">
+                    <img src={form.logo_url as string} alt="Preview" className="w-full h-full object-contain"
+                      onError={e => { (e.target as HTMLImageElement).style.display = 'none' }} />
+                  </div>
+                )}
+              </div>
+
+              <div>
+                <label className="block text-label-md font-semibold text-on-surface mb-1.5">Website</label>
+                <input value={form.website || ''} onChange={e => field('website', e.target.value)}
+                  className="w-full px-4 py-3 rounded-xl border border-outline bg-surface-container-low text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary"
+                  placeholder="https://partner.com" />
+              </div>
+
+              <div>
+                <label className="block text-label-md font-semibold text-on-surface mb-1.5">Display Order</label>
+                <input type="number" value={form.sort_order} onChange={e => field('sort_order', parseInt(e.target.value) || 0)}
+                  className="w-full px-4 py-3 rounded-xl border border-outline bg-surface-container-low text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary"
+                  min={0} />
+                <p className="text-label-sm text-on-surface-variant mt-1">Lower numbers appear first. Use the arrows on the list to reorder.</p>
+              </div>
+
+              <label className="flex items-center gap-3 cursor-pointer">
+                <input type="checkbox" checked={form.active} onChange={e => field('active', e.target.checked)}
+                  className="w-5 h-5 rounded accent-primary" />
+                <span className="text-body-md text-on-surface">Active (visible on website)</span>
+              </label>
+            </form>
+            <div className="px-6 py-5 border-t border-outline-variant flex gap-3">
+              <button type="button" onClick={() => setDrawerOpen(false)}
+                className="flex-1 px-4 py-3 rounded-xl border border-outline text-on-surface font-semibold hover:bg-surface-container transition-colors">
+                Cancel
+              </button>
+              <button onClick={handleSubmit} disabled={saving}
+                className="flex-1 px-4 py-3 rounded-xl bg-primary text-on-primary font-semibold hover:bg-primary/90 disabled:opacity-60 transition-colors">
+                {saving ? 'Saving…' : editId ? 'Save Changes' : 'Add Partner'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
   )
 }

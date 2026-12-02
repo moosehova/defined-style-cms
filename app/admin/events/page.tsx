@@ -1,346 +1,265 @@
-// @ts-nocheck
-export const dynamic = 'force-dynamic'
+'use client'
+import { useState, useEffect } from 'react'
 
-const html = `<div class="flex flex-col w-full">
-<!-- Interactive Script to Ensure Sidebar 'Events & Marathons' is marked Active -->
+interface Event {
+  id: number
+  title: string
+  description: string | null
+  event_date: string
+  event_time: string | null
+  location: string
+  type: string
+  image_url: string | null
+  free_entry: boolean
+  status: string
+}
 
-<!-- Top Context Navigation & Header Bar -->
-<div class="flex flex-col gap-space-sm mb-space-lg">
-<!-- Breadcrumb -->
-<nav class="flex items-center gap-space-xs text-on-surface-variant font-label-md text-label-md">
-<span class="hover:text-primary transition-colors cursor-pointer">CMS Portal</span>
-<span class="material-symbols-outlined text-[16px] text-outline">chevron_right</span>
-<span class="text-on-surface font-semibold">Events &amp; Marathons</span>
-</nav>
-<!-- Page Title & Header Actions -->
-<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-md">
-<div class="flex flex-col">
-<h1 class="font-headline-md text-headline-md font-bold text-on-surface tracking-tight">
-          Events &amp; Supported Road Races Manager
-        </h1>
-<p class="font-body-md text-body-md text-on-surface-variant mt-0.5">
-          Curate, track, and delineate Defined Style&#39;s operational role across Zambian athletic runs, community fitness walks, and marathons.
-        </p>
-</div>
-<div class="flex items-center flex-wrap gap-space-sm">
-<button class="flex items-center gap-space-xs h-10 px-space-md rounded-full bg-surface-container-high text-on-surface hover:bg-surface-container-highest transition-colors font-label-lg text-label-lg shadow-sm" id="export-btn">
-<span class="material-symbols-outlined text-[18px]">file_download</span>
-<span>Export Event Schedule (CSV)</span>
-</button>
-<button class="flex items-center gap-space-xs h-10 px-space-md rounded-full bg-surface-container-high text-on-surface hover:bg-surface-container-highest transition-colors font-label-lg text-label-lg shadow-sm" id="status-filter-btn">
-<span class="material-symbols-outlined text-[18px]">tune</span>
-<span>Filter by Status</span>
-</button>
-<button class="flex items-center gap-space-xs h-10 px-space-lg rounded-full bg-primary-container text-on-primary hover:opacity-95 active:scale-[0.98] transition-all font-label-lg text-label-lg shadow-md font-medium" id="open-event-drawer-btn">
-<span class="material-symbols-outlined text-[20px]">add</span>
-<span>+ Add New Event</span>
-</button>
-</div>
-</div>
-</div>
-<!-- Top Database-Driven Metrics Row (Clean Zero-State Live Counters) -->
-<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-space-md mb-space-xl">
-<!-- Card 1 -->
-<div class="p-space-lg rounded-xl bg-surface-container-low shadow-sm flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition-all">
-<div class="flex items-start justify-between">
-<span class="font-label-md text-label-md uppercase tracking-wider text-outline font-semibold">Total Supported Events</span>
-<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-primary">
-<span class="material-symbols-outlined text-[20px]">directions_run</span>
-</div>
-</div>
-<div class="mt-space-md">
-<div class="flex items-baseline gap-space-xs">
-<span class="font-display-sm text-display-sm font-bold text-on-surface">0</span>
-<span class="font-label-sm text-label-sm text-outline">verified</span>
-</div>
-<div class="flex items-center gap-space-xs mt-space-xs text-outline font-body-sm text-body-sm">
-<span class="w-2 h-2 rounded-full bg-success"></span>
-<span>Live Database Count</span>
-</div>
-</div>
-<div class="absolute -right-4 -bottom-4 w-20 h-20 bg-primary/5 rounded-full pointer-events-none group-hover:scale-125 transition-transform duration-500"></div>
-</div>
-<!-- Card 2 -->
-<div class="p-space-lg rounded-xl bg-surface-container-low shadow-sm flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition-all">
-<div class="flex items-start justify-between">
-<span class="font-label-md text-label-md uppercase tracking-wider text-outline font-semibold">Upcoming Road Races</span>
-<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-primary">
-<span class="material-symbols-outlined text-[20px]">event_upcoming</span>
-</div>
-</div>
-<div class="mt-space-md">
-<div class="flex items-baseline gap-space-xs">
-<span class="font-display-sm text-display-sm font-bold text-on-surface">0</span>
-<span class="font-label-sm text-label-sm text-outline">in pipeline</span>
-</div>
-<div class="flex items-center gap-space-xs mt-space-xs text-on-surface-variant font-body-sm text-body-sm">
-<span class="material-symbols-outlined text-[16px] text-outline">info</span>
-<span>No active dates scheduled</span>
-</div>
-</div>
-<div class="absolute -right-4 -bottom-4 w-20 h-20 bg-primary/5 rounded-full pointer-events-none group-hover:scale-125 transition-transform duration-500"></div>
-</div>
-<!-- Card 3 -->
-<div class="p-space-lg rounded-xl bg-surface-container-low shadow-sm flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition-all">
-<div class="flex items-start justify-between">
-<span class="font-label-md text-label-md uppercase tracking-wider text-outline font-semibold">Participatory Role</span>
-<div class="w-10 h-10 rounded-full bg-tertiary-fixed flex items-center justify-center text-tertiary">
-<span class="material-symbols-outlined text-[20px]">verified_user</span>
-</div>
-</div>
-<div class="mt-space-md">
-<div class="flex items-baseline gap-space-xs">
-<span class="font-title-lg text-title-lg font-bold text-primary">Defined Partner</span>
-</div>
-<div class="flex items-center gap-space-xs mt-space-xs text-on-surface-variant font-body-sm text-body-sm">
-<span class="material-symbols-outlined text-[16px] text-success">handshake</span>
-<span>Clear role delineation policy</span>
-</div>
-</div>
-<div class="absolute -right-4 -bottom-4 w-20 h-20 bg-tertiary/5 rounded-full pointer-events-none group-hover:scale-125 transition-transform duration-500"></div>
-</div>
-<!-- Card 4 -->
-<div class="p-space-lg rounded-xl bg-surface-container-low shadow-sm flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition-all">
-<div class="flex items-start justify-between">
-<span class="font-label-md text-label-md uppercase tracking-wider text-outline font-semibold">Historical Archive</span>
-<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant">
-<span class="material-symbols-outlined text-[20px]">history</span>
-</div>
-</div>
-<div class="mt-space-md">
-<div class="flex items-baseline gap-space-xs">
-<span class="font-display-sm text-display-sm font-bold text-on-surface">0</span>
-<span class="font-label-sm text-label-sm text-outline">Completed</span>
-</div>
-<div class="flex items-center gap-space-xs mt-space-xs text-outline font-body-sm text-body-sm">
-<span class="material-symbols-outlined text-[16px]">folder_off</span>
-<span>Awaiting archive entries</span>
-</div>
-</div>
-<div class="absolute -right-4 -bottom-4 w-20 h-20 bg-secondary/5 rounded-full pointer-events-none group-hover:scale-125 transition-transform duration-500"></div>
-</div>
-</div>
-<!-- Content & Data Management Container -->
-<div class="flex flex-col bg-surface-container-lowest rounded-xl shadow-sm p-space-lg">
-<!-- Filter, Tabs, & Search Bar Header -->
-<div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-space-md pb-space-lg">
-<!-- Tabs Segment -->
-<div class="flex items-center gap-space-xs p-1 rounded-xl bg-surface-container overflow-x-auto">
-<button class="px-space-md py-space-xs rounded-lg font-label-md text-label-md font-semibold bg-surface-container-lowest text-primary shadow-sm whitespace-nowrap">
-          All Events (0)
-        </button>
-<button class="px-space-md py-space-xs rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors whitespace-nowrap">
-          Upcoming (0)
-        </button>
-<button class="px-space-md py-space-xs rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors whitespace-nowrap">
-          Drafts (0)
-        </button>
-<button class="px-space-md py-space-xs rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors whitespace-nowrap">
-          Past &amp; Archived (0)
-        </button>
-</div>
-<!-- Controls: Search & Defined Style's Role Filter -->
-<div class="flex flex-col sm:flex-row items-center gap-space-sm w-full lg:w-auto">
-<!-- Search Input -->
-<div class="relative w-full sm:w-80">
-<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px]">search</span>
-<input class="w-full pl-9 pr-4 py-2 bg-surface-container rounded-lg font-body-sm text-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:bg-surface-container-low transition-colors" placeholder="Search events by title, organizer, or province..." type="text">
-</div>
-<!-- Role Select Dropdown -->
-<div class="relative w-full sm:w-auto">
-<select class="appearance-none w-full sm:w-60 bg-surface-container text-on-surface-variant font-label-md text-label-md px-space-md py-2.5 rounded-lg pr-9 focus:outline-none cursor-pointer">
-<option value="all">Defined Style&#39;s Role (All Roles)</option>
-<option value="organizer">Organizer</option>
-<option value="co_organizer">Co-organizer</option>
-<option value="supporting_partner">Supporting Partner</option>
-<option value="participant">Participant</option>
-<option value="warmup_support">Fitness &amp; Warm-up Support</option>
-</select>
-<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-outline text-[18px]">expand_more</span>
-</div>
-</div>
-</div>
-<!-- Zero / Empty State Display -->
-<div class="flex flex-col items-center justify-center text-center py-space-xl px-space-md rounded-xl bg-surface-container-low my-space-xs">
-<!-- Decorative Graphic Badge -->
-<div class="relative flex items-center justify-center w-28 h-28 rounded-full bg-secondary-container text-primary mb-space-lg shadow-sm">
-<svg class="w-14 h-14" fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-<path d="M6 18C6 14.6863 8.68629 12 12 12H36C39.3137 12 42 14.6863 42 18V36C42 39.3137 39.3137 42 36 42H12C8.68629 42 6 39.3137 6 36V18Z" stroke="currentColor" stroke-linejoin="round" stroke-width="2.5"></path>
-<path d="M14 6V12" stroke="currentColor" stroke-linecap="round" stroke-width="2.5"></path>
-<path d="M34 6V12" stroke="currentColor" stroke-linecap="round" stroke-width="2.5"></path>
-<path d="M6 20H42" stroke="currentColor" stroke-width="2.5"></path>
-<circle cx="24" cy="30" fill="currentColor" opacity="0.3" r="4"></circle>
-<path d="M22 28L26 32M26 28L22 32" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path>
-</svg>
-<div class="absolute -bottom-1 -right-1 w-9 h-9 rounded-full bg-primary-container text-on-primary flex items-center justify-center shadow-md">
-<span class="material-symbols-outlined text-[18px]">directions_run</span>
-</div>
-</div>
-<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface max-w-xl">
-        No Supported Events or Road Races Scheduled
-      </h2>
-<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl mt-space-xs leading-relaxed">
-        Events, road races, marathons, and community walks supported or co-organized by Defined Style will appear here once configured. Defined Style does not claim sole commercial ownership of external athletic events.
-      </p>
-<!-- Institutional Clarification Badge -->
-<div class="inline-flex items-center gap-space-xs px-space-md py-1.5 rounded-full bg-surface-container mt-space-md text-outline font-label-sm text-label-sm">
-<span class="material-symbols-outlined text-[16px] text-primary">policy</span>
-<span>Transparent athletic affiliation &amp; partner disclosure active for Zambia</span>
-</div>
-<!-- Action Buttons -->
-<div class="flex flex-col sm:flex-row items-center gap-space-md mt-space-lg">
-<button class="flex items-center gap-space-xs h-11 px-space-xl rounded-full bg-primary-container text-on-primary hover:opacity-95 active:scale-[0.98] transition-all font-label-lg text-label-lg shadow-md font-semibold" id="empty-create-btn">
-<span class="material-symbols-outlined text-[20px]">add_circle</span>
-<span>+ Create First Event Entry</span>
-</button>
-<button class="flex items-center gap-space-xs h-11 px-space-lg rounded-full bg-surface-container-high text-on-surface hover:bg-surface-container-highest transition-colors font-label-lg text-label-lg font-medium" id="import-archive-btn">
-<span class="material-symbols-outlined text-[20px] text-outline">history_edu</span>
-<span>Import Past Event Archive</span>
-</button>
-</div>
-</div>
-</div>
-<!-- Event Configuration Blueprint & Role Selector (Slide-Over Panel / Drawer) -->
-<div aria-labelledby="slide-over-title" aria-modal="true" class="fixed inset-0 z-50 overflow-hidden hidden" id="event-drawer" role="dialog">
-<!-- Backdrop -->
-<div class="fixed inset-0 bg-on-surface/40 backdrop-blur-sm transition-opacity opacity-0 duration-300" id="drawer-backdrop"></div>
-<div class="fixed inset-y-0 right-0 max-w-full flex pl-10">
-<div class="w-screen max-w-2xl transform translate-x-full transition-transform duration-300 ease-in-out bg-surface-container-lowest shadow-2xl flex flex-col justify-between" id="drawer-panel">
-<!-- Drawer Header -->
-<div class="p-space-lg bg-surface-container-low flex items-center justify-between">
-<div class="flex items-center gap-space-sm">
-<div class="w-10 h-10 rounded-full bg-primary-container text-on-primary flex items-center justify-center">
-<span class="material-symbols-outlined text-[20px]">flag_circle</span>
-</div>
-<div class="flex flex-col">
-<h3 class="font-title-lg text-title-lg font-bold text-on-surface" id="slide-over-title">
-                Event Configuration Blueprint
-              </h3>
-<span class="font-label-sm text-label-sm text-on-surface-variant">Role Selector &amp; Multi-Entity Compliance</span>
-</div>
-</div>
-<button class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-highest transition-colors" id="close-drawer-btn">
-<span class="material-symbols-outlined text-[20px]">close</span>
-</button>
-</div>
-<!-- Drawer Scrollable Form Content -->
-<div class="p-space-lg overflow-y-auto flex-1 space-y-space-lg">
-<!-- Important Notice Banner -->
-<div class="p-space-md rounded-xl bg-secondary-container text-on-secondary-container flex items-start gap-space-sm">
-<span class="material-symbols-outlined text-primary text-[20px] mt-0.5">verified</span>
-<div class="flex flex-col text-body-sm font-body-sm">
-<span class="font-bold">Affiliation Safeguard</span>
-<span>Clearly assign Defined Style’s exact role to avoid representing host partner runs as proprietary properties.</span>
-</div>
-</div>
-<!-- Section 1: Core Details -->
-<div class="flex flex-col gap-space-sm">
-<label class="font-label-lg text-label-lg font-semibold text-on-surface flex items-center justify-between">
-<span>Event Title <span class="text-error">*</span></span>
-<span class="font-label-sm text-label-sm text-outline">Public Name</span>
-</label>
-<input class="w-full px-space-md py-space-sm rounded-lg bg-surface-container text-on-surface font-body-md text-body-md placeholder:text-outline focus:outline-none focus:bg-surface-container-low transition-colors" placeholder="e.g. Lusaka City Community 10K Walk" type="text">
-</div>
-<!-- Section 2: Defined Style's Actual Role (Dropdown) -->
-<div class="flex flex-col gap-space-sm p-space-md rounded-xl bg-surface-container-low">
-<label class="font-label-lg text-label-lg font-semibold text-primary flex items-center gap-space-xs">
-<span class="material-symbols-outlined text-[18px]">verified_user</span>
-<span>Defined Style&#39;s Actual Role <span class="text-error">*</span></span>
-</label>
-<p class="font-body-sm text-body-sm text-on-surface-variant">
-              Specifies legal attribution and operational commitment on marketing collateral.
-            </p>
-<div class="relative">
-<select class="appearance-none w-full bg-surface-container-lowest text-on-surface font-title-sm text-title-sm px-space-md py-3 rounded-lg pr-10 focus:outline-none cursor-pointer">
-<option value="Organizer">Organizer (Sole Lead / Direct Production)</option>
-<option selected value="Co-organizer">Co-organizer (Joint Operational Leadership)</option>
-<option value="Supporting Partner">Supporting Partner (Branding &amp; Community Alignment)</option>
-<option value="Participant">Participant (Member Contingent Delegation)</option>
-<option value="Fitness &amp; Warm-up Support">Fitness &amp; Warm-up Support (Official Warm-up &amp; Recovery Partner)</option>
-</select>
-<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-primary text-[20px]">expand_more</span>
-</div>
-</div>
-<!-- Section 3: Date, Time & Venue -->
-<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
-<div class="flex flex-col gap-space-xs">
-<label class="font-label-md text-label-md font-semibold text-on-surface">Event Date &amp; Time <span class="text-error">*</span></label>
-<input class="w-full px-space-md py-2.5 rounded-lg bg-surface-container text-on-surface font-body-sm text-body-sm focus:outline-none" type="datetime-local">
-</div>
-<div class="flex flex-col gap-space-xs">
-<label class="font-label-md text-label-md font-semibold text-on-surface">Venue &amp; Town / Province <span class="text-error">*</span></label>
-<input class="w-full px-space-md py-2.5 rounded-lg bg-surface-container text-on-surface font-body-sm text-body-sm placeholder:text-outline focus:outline-none" placeholder="e.g. Lusaka Showgrounds, Lusaka, Zambia" type="text">
-</div>
-</div>
-<!-- Section 4: External Organizer / Host Name -->
-<div class="flex flex-col gap-space-sm">
-<label class="font-label-md text-label-md font-semibold text-on-surface">
-              External Organizer / Host Entity Name
-            </label>
-<input class="w-full px-space-md py-2.5 rounded-lg bg-surface-container text-on-surface font-body-sm text-body-sm placeholder:text-outline focus:outline-none" placeholder="e.g. Zambia Amateur Athletics Association / Stanbic Bank" type="text">
-<span class="font-label-sm text-label-sm text-outline">Credit will be visible across race cards and schedule widgets.</span>
-</div>
-<!-- Section 5: Supabase Storage Poster Upload -->
-<div class="flex flex-col gap-space-sm">
-<label class="font-label-md text-label-md font-semibold text-on-surface flex items-center justify-between">
-<span>Featured Poster / Graphic</span>
-<span class="font-label-sm text-label-sm text-outline">Supabase Storage Bucket: \`event-banners\`</span>
-</label>
-<div class="p-space-lg rounded-xl bg-surface-container-low flex flex-col items-center justify-center text-center cursor-pointer hover:bg-surface-container transition-colors">
-<div class="w-12 h-12 rounded-full bg-secondary-container text-primary flex items-center justify-center mb-space-sm">
-<span class="material-symbols-outlined text-[24px]">cloud_upload</span>
-</div>
-<p class="font-label-md text-label-md text-on-surface font-semibold">Click to upload poster or drag and drop</p>
-<p class="font-body-sm text-body-sm text-outline mt-0.5">PNG, JPG or WebP (Recommended 1200 x 675px, max 5MB)</p>
-</div>
-</div>
-<!-- Section 6: Event Description & Schedule Overview -->
-<div class="flex flex-col gap-space-sm">
-<label class="font-label-md text-label-md font-semibold text-on-surface">Event Description &amp; Schedule Overview</label>
-<textarea class="w-full p-space-md rounded-lg bg-surface-container text-on-surface font-body-sm text-body-sm placeholder:text-outline focus:outline-none resize-none" placeholder="Detail the itinerary, race categories (5K, 10K, Half Marathon), Defined Style warm-up timing, hydration checkpoints, and bib distribution locations..." rows="4"></textarea>
-</div>
-<!-- Section 7: External Link & Publication Status -->
-<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
-<div class="flex flex-col gap-space-xs">
-<label class="font-label-md text-label-md font-semibold text-on-surface">Registration / RSVP Link</label>
-<input class="w-full px-space-md py-2.5 rounded-lg bg-surface-container text-on-surface font-body-sm text-body-sm placeholder:text-outline focus:outline-none" placeholder="https://quicket.co.zm/events/..." type="url">
-</div>
-<div class="flex flex-col gap-space-xs">
-<label class="font-label-md text-label-md font-semibold text-on-surface">Publication Status</label>
-<div class="relative">
-<select class="appearance-none w-full bg-surface-container text-on-surface font-body-sm text-body-sm px-space-md py-2.5 rounded-lg pr-9 focus:outline-none cursor-pointer">
-<option value="Draft">Draft (Hidden)</option>
-<option value="Scheduled">Scheduled (Auto-Publish)</option>
-<option selected value="Published">Published (Live on Web)</option>
-<option value="Archived">Archived (Past Event)</option>
-</select>
-<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-outline text-[18px]">expand_more</span>
-</div>
-</div>
-</div>
-</div>
-<!-- Drawer Footer Actions -->
-<div class="p-space-lg bg-surface-container-low flex items-center justify-end gap-space-sm">
-<button class="h-10 px-space-lg rounded-full bg-surface-container-high text-on-surface hover:bg-surface-container-highest transition-colors font-label-lg text-label-lg font-medium" id="cancel-drawer-btn">
-            Cancel
-          </button>
-<button class="h-10 px-space-xl rounded-full bg-primary-container text-on-primary hover:opacity-95 active:scale-[0.98] transition-all font-label-lg text-label-lg shadow-md font-semibold flex items-center gap-space-xs" id="save-event-btn">
-<span class="material-symbols-outlined text-[18px]">save</span>
-<span>Save &amp; Publish Blueprint</span>
-</button>
-</div>
-</div>
-</div>
-</div>
-<!-- Interactive Slide-over Script -->
+const EMPTY: Omit<Event, 'id'> = {
+  title: '', description: '', event_date: '', event_time: '', location: '',
+  type: 'Co-organizer', image_url: '', free_entry: true, status: 'upcoming',
+}
 
-</div>`
+function fmtDate(d: string) {
+  if (!d) return ''
+  return new Date(d).toLocaleDateString('en-ZM', { day: 'numeric', month: 'short', year: 'numeric' })
+}
 
-export default function EventsMarathonsPage() {
+export default function EventsPage() {
+  const [events, setEvents] = useState<Event[]>([])
+  const [loading, setLoading] = useState(true)
+  const [drawerOpen, setDrawerOpen] = useState(false)
+  const [form, setForm] = useState({ ...EMPTY })
+  const [editId, setEditId] = useState<number | null>(null)
+  const [saving, setSaving] = useState(false)
+  const [error, setError] = useState('')
+
+  const load = () => {
+    setLoading(true)
+    fetch('/api/events').then(r => r.json()).then(d => { setEvents(Array.isArray(d) ? d : []); setLoading(false) }).catch(() => setLoading(false))
+  }
+
+  useEffect(() => { load() }, [])
+
+  const openCreate = () => { setForm({ ...EMPTY }); setEditId(null); setError(''); setDrawerOpen(true) }
+  const openEdit = (e: Event) => {
+    setForm({ title: e.title, description: e.description || '', event_date: e.event_date?.split('T')[0] || '', event_time: e.event_time || '', location: e.location, type: e.type, image_url: e.image_url || '', free_entry: e.free_entry, status: e.status })
+    setEditId(e.id); setError(''); setDrawerOpen(true)
+  }
+
+  const handleDelete = async (id: number) => {
+    if (!confirm('Delete this event? This cannot be undone.')) return
+    await fetch(`/api/events/${id}`, { method: 'DELETE' })
+    load()
+  }
+
+  const handleSubmit = async (ev: React.FormEvent) => {
+    ev.preventDefault()
+    if (!form.title || !form.event_date || !form.location) { setError('Title, date and location are required.'); return }
+    setSaving(true); setError('')
+    const url = editId ? `/api/events/${editId}` : '/api/events'
+    const res = await fetch(url, { method: editId ? 'PUT' : 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(form) })
+    if (!res.ok) { setError('Save failed — check the console.'); setSaving(false); return }
+    setSaving(false); setDrawerOpen(false); load()
+  }
+
+  const upcoming = events.filter(e => e.status === 'upcoming').length
+  const past = events.filter(e => e.status === 'past').length
+
+  const statusChip = (s: string) => {
+    const map: Record<string, string> = { upcoming: 'bg-primary-fixed text-primary', past: 'bg-surface-container text-on-surface-variant', draft: 'bg-secondary-container text-on-surface-variant' }
+    return map[s] || 'bg-surface-container text-on-surface-variant'
+  }
+
   return (
-    <div
-      className="flex flex-col w-full pb-6"
-      dangerouslySetInnerHTML={{ __html: html }}
-    />
+    <div className="flex flex-col w-full pb-6">
+      {/* Header */}
+      <div className="flex flex-col gap-space-sm mb-space-lg">
+        <nav className="flex items-center gap-space-xs text-on-surface-variant font-label-md text-label-md">
+          <span>CMS Portal</span>
+          <span className="material-symbols-outlined text-[16px] text-outline">chevron_right</span>
+          <span className="text-on-surface font-semibold">Events &amp; Marathons</span>
+        </nav>
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+          <div>
+            <h1 className="font-headline-md text-headline-md font-bold text-on-surface tracking-tight">Events &amp; Supported Road Races Manager</h1>
+            <p className="font-body-md text-body-md text-on-surface-variant mt-0.5">Curate and manage Defined Style&apos;s operational role across Zambian athletic runs, community walks and marathons.</p>
+          </div>
+          <button onClick={openCreate} className="flex items-center gap-space-xs h-10 px-space-lg rounded-full bg-primary-container text-on-primary hover:opacity-95 active:scale-[0.98] transition-all font-label-lg text-label-lg shadow-md font-medium shrink-0">
+            <span className="material-symbols-outlined text-[20px]">add</span>
+            <span>+ Add New Event</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Stats */}
+      <div className="grid grid-cols-2 xl:grid-cols-4 gap-space-md mb-space-xl">
+        {[
+          { label: 'Total Events', value: events.length, icon: 'directions_run' },
+          { label: 'Upcoming', value: upcoming, icon: 'event_upcoming' },
+          { label: 'Past / Archived', value: past, icon: 'history' },
+          { label: 'Free Entry', value: events.filter(e => e.free_entry).length, icon: 'confirmation_number' },
+        ].map(c => (
+          <div key={c.label} className="p-space-lg rounded-xl bg-surface-container-low shadow-sm flex flex-col gap-space-sm">
+            <div className="flex items-center justify-between">
+              <span className="font-label-md text-label-md uppercase tracking-wider text-outline font-semibold">{c.label}</span>
+              <span className="material-symbols-outlined text-primary text-[20px]">{c.icon}</span>
+            </div>
+            <span className="font-display-sm text-display-sm font-bold text-on-surface">{loading ? '—' : c.value}</span>
+          </div>
+        ))}
+      </div>
+
+      {/* Events list */}
+      <div className="bg-surface-container-lowest rounded-xl shadow-sm p-space-lg">
+        {loading ? (
+          <div className="flex items-center justify-center py-space-xl text-on-surface-variant font-body-md text-body-md gap-space-sm">
+            <span className="material-symbols-outlined animate-spin text-[20px]">progress_activity</span>
+            Loading events…
+          </div>
+        ) : events.length === 0 ? (
+          <div className="flex flex-col items-center justify-center text-center py-space-xl px-space-md rounded-xl bg-surface-container-low">
+            <span className="material-symbols-outlined text-[64px] text-outline mb-space-md">event_busy</span>
+            <h2 className="font-headline-sm text-headline-sm font-bold text-on-surface">No events yet</h2>
+            <p className="font-body-md text-body-md text-on-surface-variant max-w-md mt-space-xs">Create your first event to get started.</p>
+            <button onClick={openCreate} className="mt-space-lg flex items-center gap-space-xs h-11 px-space-xl rounded-full bg-primary-container text-on-primary font-label-lg text-label-lg shadow-md font-semibold">
+              <span className="material-symbols-outlined text-[20px]">add_circle</span>
+              Create First Event
+            </button>
+          </div>
+        ) : (
+          <div className="flex flex-col gap-space-md">
+            {events.map(e => (
+              <div key={e.id} className="flex flex-col sm:flex-row sm:items-center justify-between gap-space-md p-space-md rounded-xl bg-surface-container hover:bg-surface-container-low transition-colors">
+                <div className="flex items-start gap-space-md min-w-0">
+                  <div className="w-12 h-12 rounded-xl bg-primary-fixed text-primary flex items-center justify-center shrink-0">
+                    <span className="material-symbols-outlined">directions_run</span>
+                  </div>
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-space-xs mb-0.5">
+                      <h3 className="font-title-md font-semibold text-on-surface leading-tight">{e.title}</h3>
+                      <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${statusChip(e.status)}`}>{e.status}</span>
+                      {e.free_entry && <span className="px-2 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-700">Free</span>}
+                    </div>
+                    <div className="flex flex-wrap gap-x-space-md gap-y-0.5 text-sm text-on-surface-variant">
+                      {e.event_date && <span className="flex items-center gap-1"><span className="material-symbols-outlined text-[14px]">calendar_today</span>{fmtDate(e.event_date)}</span>}
+                      {e.location && <span className="flex items-center gap-1"><span className="material-symbols-outlined text-[14px]">location_on</span>{e.location}</span>}
+                      {e.type && <span className="flex items-center gap-1"><span className="material-symbols-outlined text-[14px]">verified_user</span>{e.type}</span>}
+                    </div>
+                  </div>
+                </div>
+                <div className="flex items-center gap-space-xs shrink-0">
+                  <button onClick={() => openEdit(e)} className="flex items-center gap-1 px-space-md py-1.5 rounded-full bg-secondary-container text-on-surface hover:bg-surface-container-high transition-colors font-label-sm text-label-sm font-medium">
+                    <span className="material-symbols-outlined text-[16px]">edit</span>Edit
+                  </button>
+                  <button onClick={() => handleDelete(e.id)} className="flex items-center gap-1 px-space-md py-1.5 rounded-full bg-error-container text-on-error-container hover:bg-error hover:text-on-error transition-colors font-label-sm text-label-sm font-medium">
+                    <span className="material-symbols-outlined text-[16px]">delete</span>Delete
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* Drawer */}
+      {drawerOpen && (
+        <div className="fixed inset-0 z-50 overflow-hidden">
+          <div className="fixed inset-0 bg-on-surface/40 backdrop-blur-sm" onClick={() => setDrawerOpen(false)} />
+          <div className="fixed inset-y-0 right-0 max-w-full flex pl-10">
+            <div className="w-screen max-w-2xl bg-surface-container-lowest shadow-2xl flex flex-col">
+              {/* Drawer header */}
+              <div className="p-space-lg bg-surface-container-low flex items-center justify-between shrink-0">
+                <div className="flex items-center gap-space-sm">
+                  <div className="w-10 h-10 rounded-full bg-primary-container text-on-primary flex items-center justify-center">
+                    <span className="material-symbols-outlined text-[20px]">flag_circle</span>
+                  </div>
+                  <div>
+                    <h3 className="font-title-lg text-title-lg font-bold text-on-surface">{editId ? 'Edit Event' : 'New Event'}</h3>
+                    <span className="font-label-sm text-label-sm text-on-surface-variant">Fill in the event details below</span>
+                  </div>
+                </div>
+                <button onClick={() => setDrawerOpen(false)} className="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-highest transition-colors">
+                  <span className="material-symbols-outlined text-[20px]">close</span>
+                </button>
+              </div>
+
+              {/* Form */}
+              <form onSubmit={handleSubmit} className="p-space-lg overflow-y-auto flex-1 flex flex-col gap-space-lg">
+                {error && <div className="p-space-md rounded-xl bg-error-container text-on-error-container font-body-sm text-body-sm">{error}</div>}
+
+                <div className="flex flex-col gap-space-xs">
+                  <label className="font-label-md text-label-md font-semibold text-on-surface">Event Title <span className="text-error">*</span></label>
+                  <input required value={form.title} onChange={e => setForm(f => ({ ...f, title: e.target.value }))} className="w-full px-space-md py-space-sm rounded-lg bg-surface-container text-on-surface font-body-md text-body-md placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary/30" placeholder="e.g. Lusaka City Community 10K Walk" />
+                </div>
+
+                <div className="flex flex-col gap-space-xs">
+                  <label className="font-label-md text-label-md font-semibold text-on-surface">Defined Style&apos;s Role <span className="text-error">*</span></label>
+                  <select value={form.type} onChange={e => setForm(f => ({ ...f, type: e.target.value }))} className="w-full px-space-md py-space-sm rounded-lg bg-surface-container text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary/30">
+                    <option>Organizer</option>
+                    <option>Co-organizer</option>
+                    <option>Supporting Partner</option>
+                    <option>Participant</option>
+                    <option>Fitness &amp; Warm-up Support</option>
+                  </select>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+                  <div className="flex flex-col gap-space-xs">
+                    <label className="font-label-md text-label-md font-semibold text-on-surface">Event Date <span className="text-error">*</span></label>
+                    <input required type="date" value={form.event_date} onChange={e => setForm(f => ({ ...f, event_date: e.target.value }))} className="w-full px-space-md py-space-sm rounded-lg bg-surface-container text-on-surface font-body-sm text-body-sm focus:outline-none focus:ring-2 focus:ring-primary/30" />
+                  </div>
+                  <div className="flex flex-col gap-space-xs">
+                    <label className="font-label-md text-label-md font-semibold text-on-surface">Start Time</label>
+                    <input type="time" value={form.event_time} onChange={e => setForm(f => ({ ...f, event_time: e.target.value }))} className="w-full px-space-md py-space-sm rounded-lg bg-surface-container text-on-surface font-body-sm text-body-sm focus:outline-none focus:ring-2 focus:ring-primary/30" />
+                  </div>
+                </div>
+
+                <div className="flex flex-col gap-space-xs">
+                  <label className="font-label-md text-label-md font-semibold text-on-surface">Venue &amp; Location <span className="text-error">*</span></label>
+                  <input required value={form.location} onChange={e => setForm(f => ({ ...f, location: e.target.value }))} className="w-full px-space-md py-space-sm rounded-lg bg-surface-container text-on-surface font-body-md text-body-md placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary/30" placeholder="e.g. Lusaka Showgrounds, Lusaka, Zambia" />
+                </div>
+
+                <div className="flex flex-col gap-space-xs">
+                  <label className="font-label-md text-label-md font-semibold text-on-surface">Description</label>
+                  <textarea value={form.description || ''} onChange={e => setForm(f => ({ ...f, description: e.target.value }))} rows={4} className="w-full p-space-md rounded-lg bg-surface-container text-on-surface font-body-sm text-body-sm placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary/30 resize-none" placeholder="Detail the itinerary, race categories, warm-up timing, etc." />
+                </div>
+
+                <div className="flex flex-col gap-space-xs">
+                  <label className="font-label-md text-label-md font-semibold text-on-surface">Featured Image URL</label>
+                  <input type="url" value={form.image_url || ''} onChange={e => setForm(f => ({ ...f, image_url: e.target.value }))} className="w-full px-space-md py-space-sm rounded-lg bg-surface-container text-on-surface font-body-md text-body-md placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary/30" placeholder="https://example.com/event-banner.jpg" />
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+                  <div className="flex flex-col gap-space-xs">
+                    <label className="font-label-md text-label-md font-semibold text-on-surface">Status</label>
+                    <select value={form.status} onChange={e => setForm(f => ({ ...f, status: e.target.value }))} className="w-full px-space-md py-space-sm rounded-lg bg-surface-container text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary/30">
+                      <option value="upcoming">Upcoming</option>
+                      <option value="past">Past</option>
+                      <option value="draft">Draft</option>
+                    </select>
+                  </div>
+                  <div className="flex flex-col gap-space-xs">
+                    <label className="font-label-md text-label-md font-semibold text-on-surface">Entry</label>
+                    <label className="flex items-center gap-space-sm mt-2 cursor-pointer">
+                      <input type="checkbox" checked={form.free_entry} onChange={e => setForm(f => ({ ...f, free_entry: e.target.checked }))} className="w-5 h-5 rounded accent-primary" />
+                      <span className="font-body-md text-body-md text-on-surface">Free entry</span>
+                    </label>
+                  </div>
+                </div>
+              </form>
+
+              {/* Footer */}
+              <div className="p-space-lg bg-surface-container-low flex items-center justify-end gap-space-sm shrink-0 border-t border-surface-container-highest">
+                <button type="button" onClick={() => setDrawerOpen(false)} className="h-10 px-space-lg rounded-full bg-surface-container-high text-on-surface hover:bg-surface-container-highest transition-colors font-label-lg text-label-lg font-medium">Cancel</button>
+                <button onClick={handleSubmit} disabled={saving} className="h-10 px-space-xl rounded-full bg-primary-container text-on-primary hover:opacity-95 active:scale-[0.98] transition-all font-label-lg text-label-lg shadow-md font-semibold flex items-center gap-space-xs disabled:opacity-60">
+                  <span className="material-symbols-outlined text-[18px]">{saving ? 'progress_activity' : 'save'}</span>
+                  {saving ? 'Saving…' : editId ? 'Save Changes' : 'Create Event'}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
   )
 }
