@@ -90,6 +90,7 @@ export default function AdminNav({ mobileOpen, onMobileClose }: {
                   <Link
                     key={link.href}
                     href={link.href}
+                    onClick={onMobileClose}
                     className={`flex items-center gap-space-sm px-space-md py-space-sm rounded-lg transition-colors text-label-lg font-label-lg ${
                       active
                         ? 'bg-primary-container text-on-primary font-bold'
