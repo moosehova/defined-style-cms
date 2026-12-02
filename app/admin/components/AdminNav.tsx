@@ -14,7 +14,7 @@ export default function AdminNav() {
   const router = useRouter()
   async function logout() {
     await fetch('/api/auth/logout', { method: 'POST' })
-    router.push('/admin/login')
+    router.push('/login')
   }
   return (
     <aside className="w-56 bg-blue-900 text-white flex flex-col min-h-screen shrink-0">
