@@ -58,7 +58,7 @@ export default function ActivityPage() {
     return true
   })
 
-  const modules = [...new Set(items.map(i => TYPE_META[i.type]?.module).filter(Boolean))]
+  const modules = Array.from(new Set(items.map(i => TYPE_META[i.type]?.module).filter(Boolean)))
 
   return (
     <div className="px-6 lg:px-8 py-6 flex flex-col gap-6 max-w-[1440px]">
