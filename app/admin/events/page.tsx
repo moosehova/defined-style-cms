@@ -1,5 +1,6 @@
 'use client'
 import { useState, useEffect } from 'react'
+import ImageUpload from '../components/ImageUpload'
 
 interface Event {
   id: number
@@ -131,9 +132,13 @@ export default function EventsPage() {
             {events.map(e => (
               <div key={e.id} className="flex flex-col sm:flex-row sm:items-center justify-between gap-space-md p-space-md rounded-xl bg-surface-container hover:bg-surface-container-low transition-colors">
                 <div className="flex items-start gap-space-md min-w-0">
-                  <div className="w-12 h-12 rounded-xl bg-primary-fixed text-primary flex items-center justify-center shrink-0">
-                    <span className="material-symbols-outlined">directions_run</span>
-                  </div>
+                  {e.image_url ? (
+                    <img src={e.image_url} alt={e.title} className="w-12 h-12 rounded-xl object-cover shrink-0" />
+                  ) : (
+                    <div className="w-12 h-12 rounded-xl bg-primary-fixed text-primary flex items-center justify-center shrink-0">
+                      <span className="material-symbols-outlined">directions_run</span>
+                    </div>
+                  )}
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-space-xs mb-0.5">
                       <h3 className="font-title-md font-semibold text-on-surface leading-tight">{e.title}</h3>
@@ -224,10 +229,11 @@ export default function EventsPage() {
                   <textarea value={form.description || ''} onChange={e => setForm(f => ({ ...f, description: e.target.value }))} rows={4} className="w-full p-space-md rounded-lg bg-surface-container text-on-surface font-body-sm text-body-sm placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary/30 resize-none" placeholder="Detail the itinerary, race categories, warm-up timing, etc." />
                 </div>
 
-                <div className="flex flex-col gap-space-xs">
-                  <label className="font-label-md text-label-md font-semibold text-on-surface">Featured Image URL</label>
-                  <input type="url" value={form.image_url || ''} onChange={e => setForm(f => ({ ...f, image_url: e.target.value }))} className="w-full px-space-md py-space-sm rounded-lg bg-surface-container text-on-surface font-body-md text-body-md placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary/30" placeholder="https://example.com/event-banner.jpg" />
-                </div>
+                <ImageUpload
+                  label="Featured Image"
+                  value={form.image_url || ''}
+                  onChange={url => setForm(f => ({ ...f, image_url: url }))}
+                />
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-space-md">
                   <div className="flex flex-col gap-space-xs">

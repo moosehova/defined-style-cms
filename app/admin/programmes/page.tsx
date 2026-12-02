@@ -1,5 +1,6 @@
 'use client'
 import { useState, useEffect } from 'react'
+import ImageUpload from '../components/ImageUpload'
 
 interface Programme {
   id: number
@@ -14,8 +15,8 @@ interface Programme {
 
 const TYPES = ['aerobics', 'corporate', 'outreach', 'endurance', 'nutrition']
 
-const EMPTY: Omit<Programme, 'id'> = {
-  name: '', description: '', type: 'aerobics', schedule: '', price: '', capacity: null, active: true,
+const EMPTY: Omit<Programme, 'id'> & { image_url: string } = {
+  name: '', description: '', type: 'aerobics', schedule: '', price: '', capacity: null, active: true, image_url: '',
 }
 
 export default function ProgrammesPage() {
@@ -37,11 +38,11 @@ export default function ProgrammesPage() {
   useEffect(() => { load() }, [])
 
   const openCreate = () => { setForm({ ...EMPTY }); setEditId(null); setError(''); setDrawerOpen(true) }
-  const openEdit = (p: Programme) => {
+  const openEdit = (p: Programme & { image_url?: string }) => {
     setForm({
       name: p.name, description: p.description || '', type: p.type,
       schedule: p.schedule || '', price: p.price || '',
-      capacity: p.capacity, active: p.active,
+      capacity: p.capacity, active: p.active, image_url: p.image_url || '',
     })
     setEditId(p.id); setError(''); setDrawerOpen(true)
   }
@@ -71,22 +72,17 @@ export default function ProgrammesPage() {
 
   return (
     <div className="p-6 lg:p-8 max-w-5xl">
-      {/* Header */}
       <div className="flex items-center justify-between mb-6">
         <div>
           <h1 className="text-display-sm font-display-sm text-on-surface">Programmes</h1>
           <p className="text-body-md text-on-surface-variant mt-1">{programmes.length} programme{programmes.length !== 1 ? 's' : ''} total</p>
         </div>
-        <button
-          onClick={openCreate}
-          className="flex items-center gap-2 px-4 py-2 rounded-xl bg-primary text-on-primary font-semibold text-label-lg hover:bg-primary/90 transition-colors"
-        >
+        <button onClick={openCreate} className="flex items-center gap-2 px-4 py-2 rounded-xl bg-primary text-on-primary font-semibold text-label-lg hover:bg-primary/90 transition-colors">
           <span className="material-symbols-outlined text-[20px]">add</span>
           Add Programme
         </button>
       </div>
 
-      {/* Stats */}
       <div className="grid grid-cols-2 sm:grid-cols-5 gap-4 mb-8">
         {TYPES.map(t => (
           <div key={t} className="bg-surface-container rounded-2xl p-4">
@@ -96,7 +92,6 @@ export default function ProgrammesPage() {
         ))}
       </div>
 
-      {/* List */}
       {loading ? (
         <div className="text-on-surface-variant text-body-md">Loading…</div>
       ) : programmes.length === 0 ? (
@@ -134,7 +129,6 @@ export default function ProgrammesPage() {
         </div>
       )}
 
-      {/* Drawer */}
       {drawerOpen && (
         <div className="fixed inset-0 z-50 flex justify-end">
           <div className="absolute inset-0 bg-black/40" onClick={() => setDrawerOpen(false)} />
@@ -191,6 +185,12 @@ export default function ProgrammesPage() {
                     placeholder="Max participants" min={1} />
                 </div>
               </div>
+
+              <ImageUpload
+                label="Programme Image"
+                value={form.image_url}
+                onChange={url => field('image_url', url)}
+              />
 
               <label className="flex items-center gap-3 cursor-pointer">
                 <input type="checkbox" checked={form.active} onChange={e => field('active', e.target.checked)}

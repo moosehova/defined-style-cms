@@ -1,5 +1,6 @@
 'use client'
 import { useState, useEffect } from 'react'
+import ImageUpload from '../components/ImageUpload'
 
 interface Partner {
   id: number
@@ -87,22 +88,17 @@ export default function PartnersPage() {
 
   return (
     <div className="p-6 lg:p-8 max-w-5xl">
-      {/* Header */}
       <div className="flex items-center justify-between mb-6">
         <div>
           <h1 className="text-display-sm font-display-sm text-on-surface">Partners & Sponsors</h1>
           <p className="text-body-md text-on-surface-variant mt-1">{partners.length} partner{partners.length !== 1 ? 's' : ''} total</p>
         </div>
-        <button
-          onClick={openCreate}
-          className="flex items-center gap-2 px-4 py-2 rounded-xl bg-primary text-on-primary font-semibold text-label-lg hover:bg-primary/90 transition-colors"
-        >
+        <button onClick={openCreate} className="flex items-center gap-2 px-4 py-2 rounded-xl bg-primary text-on-primary font-semibold text-label-lg hover:bg-primary/90 transition-colors">
           <span className="material-symbols-outlined text-[20px]">add</span>
           Add Partner
         </button>
       </div>
 
-      {/* Stats by tier */}
       <div className="grid grid-cols-3 gap-4 mb-8">
         {TIERS.map(t => (
           <div key={t} className="bg-surface-container rounded-2xl p-4">
@@ -112,7 +108,6 @@ export default function PartnersPage() {
         ))}
       </div>
 
-      {/* List */}
       {loading ? (
         <div className="text-on-surface-variant text-body-md">Loading…</div>
       ) : sortedPartners.length === 0 ? (
@@ -124,7 +119,6 @@ export default function PartnersPage() {
         <div className="grid gap-3">
           {sortedPartners.map((p, idx) => (
             <div key={p.id} className="bg-surface-container rounded-2xl p-5 flex items-center gap-4">
-              {/* Logo */}
               <div className="w-14 h-14 rounded-xl bg-surface-container-high flex items-center justify-center flex-shrink-0 overflow-hidden">
                 {p.logo_url ? (
                   <img src={p.logo_url} alt={p.name} className="w-full h-full object-contain" />
@@ -132,8 +126,6 @@ export default function PartnersPage() {
                   <span className="material-symbols-outlined text-[28px] text-outline">domain</span>
                 )}
               </div>
-
-              {/* Info */}
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 flex-wrap">
                   <h3 className="text-title-md font-semibold text-on-surface">{p.name}</h3>
@@ -144,8 +136,6 @@ export default function PartnersPage() {
                   <a href={p.website} target="_blank" rel="noreferrer" className="text-label-sm text-primary hover:underline mt-0.5 block truncate">{p.website}</a>
                 )}
               </div>
-
-              {/* Actions */}
               <div className="flex items-center gap-1 flex-shrink-0">
                 <button onClick={() => handleReorder(p, 'up')} disabled={idx === 0}
                   className="p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors disabled:opacity-30" title="Move up">
@@ -167,7 +157,6 @@ export default function PartnersPage() {
         </div>
       )}
 
-      {/* Drawer */}
       {drawerOpen && (
         <div className="fixed inset-0 z-50 flex justify-end">
           <div className="absolute inset-0 bg-black/40" onClick={() => setDrawerOpen(false)} />
@@ -196,22 +185,15 @@ export default function PartnersPage() {
                 </select>
               </div>
 
-              <div>
-                <label className="block text-label-md font-semibold text-on-surface mb-1.5">Logo URL</label>
-                <input value={form.logo_url || ''} onChange={e => field('logo_url', e.target.value)}
-                  className="w-full px-4 py-3 rounded-xl border border-outline bg-surface-container-low text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary"
-                  placeholder="https://example.com/logo.png" />
-                {form.logo_url && (
-                  <div className="mt-2 w-20 h-20 rounded-xl bg-surface-container-high flex items-center justify-center overflow-hidden">
-                    <img src={form.logo_url as string} alt="Preview" className="w-full h-full object-contain"
-                      onError={e => { (e.target as HTMLImageElement).style.display = 'none' }} />
-                  </div>
-                )}
-              </div>
+              <ImageUpload
+                label="Partner Logo"
+                value={form.logo_url as string || ''}
+                onChange={url => field('logo_url', url)}
+              />
 
               <div>
                 <label className="block text-label-md font-semibold text-on-surface mb-1.5">Website</label>
-                <input value={form.website || ''} onChange={e => field('website', e.target.value)}
+                <input value={form.website as string || ''} onChange={e => field('website', e.target.value)}
                   className="w-full px-4 py-3 rounded-xl border border-outline bg-surface-container-low text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary"
                   placeholder="https://partner.com" />
               </div>

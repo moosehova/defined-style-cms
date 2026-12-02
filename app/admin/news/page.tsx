@@ -1,5 +1,6 @@
 'use client'
 import { useState, useEffect } from 'react'
+import ImageUpload from '../components/ImageUpload'
 
 interface Article {
   id: number
@@ -211,11 +212,11 @@ export default function NewsPage() {
                   <textarea value={form.content || ''} onChange={e => setForm(f => ({ ...f, content: e.target.value }))} rows={8} className="w-full p-space-md rounded-lg bg-surface-container text-on-surface font-body-sm text-body-sm placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary/30 resize-none" placeholder="Write the full article content here…" />
                 </div>
 
-                <div className="flex flex-col gap-space-xs">
-                  <label className="font-label-md text-label-md font-semibold text-on-surface">Featured Image URL</label>
-                  <input type="url" value={form.image_url || ''} onChange={e => setForm(f => ({ ...f, image_url: e.target.value }))} className="w-full px-space-md py-space-sm rounded-lg bg-surface-container text-on-surface font-body-md text-body-md placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary/30" placeholder="https://example.com/article-banner.jpg" />
-                  {form.image_url && <img src={form.image_url} alt="preview" className="mt-2 w-full h-40 object-cover rounded-lg" onError={(e: React.SyntheticEvent<HTMLImageElement>) => { e.currentTarget.style.display = 'none' }} />}
-                </div>
+                <ImageUpload
+                  label="Featured Image"
+                  value={form.image_url || ''}
+                  onChange={url => setForm(f => ({ ...f, image_url: url }))}
+                />
 
                 <div className="flex items-center gap-space-md p-space-md rounded-xl bg-surface-container">
                   <label className="flex items-center gap-space-sm cursor-pointer flex-1">
