@@ -4,16 +4,24 @@ import { usePathname, useRouter } from 'next/navigation'
 
 const sections = [
   {
-    label: 'Content & Operations',
+    label: 'Page Editors',
     links: [
       { href: '/admin', label: 'Dashboard', icon: 'dashboard', exact: true },
       { href: '/admin/pages', label: 'Website Pages', icon: 'web' },
-      { href: '/admin/homepage', label: 'Homepage Manager', icon: 'view_quilt' },
+      { href: '/admin/homepage', label: 'Homepage', icon: 'view_quilt' },
+      { href: '/admin/about', label: 'About Us Page', icon: 'info' },
+      { href: '/admin/aerobics-page', label: 'Aerobics Page', icon: 'fitness_center' },
+    ],
+  },
+  {
+    label: 'Content Management',
+    links: [
       { href: '/admin/news', label: 'News & Media', icon: 'newspaper' },
-      { href: '/admin/aerobics', label: 'Aerobics Mania', icon: 'fitness_center' },
+      { href: '/admin/aerobics', label: 'Aerobics Sessions', icon: 'sports_gymnastics' },
       { href: '/admin/events', label: 'Events & Marathons', icon: 'directions_run' },
       { href: '/admin/wellness', label: 'Corporate Wellness', icon: 'corporate_fare' },
-      { href: '/admin/programmes', label: 'Programmes', icon: 'sports_gymnastics' },
+      { href: '/admin/programmes', label: 'Programmes', icon: 'sports' },
+      { href: '/admin/team', label: 'Team & Staff', icon: 'group' },
       { href: '/admin/partners', label: 'Partners & Sponsors', icon: 'handshake' },
       { href: '/admin/media', label: 'Media Library', icon: 'photo_library' },
     ],
