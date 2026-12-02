@@ -3,157 +3,220 @@ import { useState, useEffect } from 'react'
 
 interface Registration {
   id: number
-  event_id: number | null
-  event_title: string | null
-  event_name: string | null
   name: string
   email: string
-  phone: string | null
-  participants: number
-  notes: string | null
-  read: boolean
+  phone?: string
+  event_id?: number
+  event_name?: string
+  status?: string
   created_at: string
+  read: boolean
 }
 
 function fmtDate(d: string) {
-  return new Date(d).toLocaleDateString('en-ZM', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })
+  return new Date(d).toLocaleDateString('en-ZM', { day: 'numeric', month: 'short', year: 'numeric' })
+}
+
+function statusBadge(status?: string) {
+  switch (status) {
+    case 'waitlist': return 'bg-secondary-container text-on-secondary-fixed'
+    case 'cancelled': return 'bg-error-container text-on-error-container'
+    default: return 'bg-surface-container text-success'
+  }
 }
 
 export default function RegistrationsPage() {
-  const [items, setItems] = useState<Registration[]>([])
+  const [registrations, setRegistrations] = useState<Registration[]>([])
   const [loading, setLoading] = useState(true)
-  const [filter, setFilter] = useState<'all' | 'unread' | 'read'>('all')
-  const [expanded, setExpanded] = useState<number | null>(null)
+  const [search, setSearch] = useState('')
+  const [statusFilter, setStatusFilter] = useState('all')
 
-  const load = () => {
-    setLoading(true)
-    fetch('/api/registrations').then(r => r.json()).then(d => { setItems(Array.isArray(d) ? d : []); setLoading(false) }).catch(() => setLoading(false))
-  }
-  useEffect(() => { load() }, [])
+  useEffect(() => {
+    fetch('/api/registrations').then(r => r.json()).then(d => {
+      setRegistrations(Array.isArray(d) ? d : [])
+      setLoading(false)
+    }).catch(() => setLoading(false))
+  }, [])
 
-  const markRead = async (id: number, read: boolean) => {
-    await fetch(`/api/registrations/${id}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ read }) })
-    setItems(prev => prev.map(i => i.id === id ? { ...i, read } : i))
-  }
+  const filtered = registrations.filter(r => {
+    if (search && !r.name.toLowerCase().includes(search.toLowerCase()) && !(r.email || '').toLowerCase().includes(search.toLowerCase())) return false
+    if (statusFilter !== 'all' && r.status !== statusFilter) return false
+    return true
+  })
 
-  const handleDelete = async (id: number) => {
-    if (!confirm('Delete this registration? This cannot be undone.')) return
-    await fetch(`/api/registrations/${id}`, { method: 'DELETE' })
-    setItems(prev => prev.filter(i => i.id !== id))
-    if (expanded === id) setExpanded(null)
-  }
-
-  const toggle = (id: number, isRead: boolean) => {
-    setExpanded(prev => prev === id ? null : id)
-    if (!isRead) markRead(id, true)
-  }
-
-  const displayed = items.filter(i => filter === 'all' ? true : filter === 'unread' ? !i.read : i.read)
-  const unreadCount = items.filter(i => !i.read).length
-  const totalParticipants = items.reduce((acc, i) => acc + (i.participants || 1), 0)
+  const confirmed = registrations.filter(r => r.status === 'confirmed' || !r.status).length
+  const waitlisted = registrations.filter(r => r.status === 'waitlist').length
+  const cancelled = registrations.filter(r => r.status === 'cancelled').length
 
   return (
-    <div className="p-6 lg:p-8 max-w-4xl">
-      <div className="mb-6">
-        <div className="flex items-center gap-2 mb-1">
-          <h1 className="text-display-sm font-display-sm text-on-surface">Event Registrations</h1>
-          {unreadCount > 0 && (
-            <span className="px-2 py-0.5 rounded-full bg-primary text-on-primary text-label-sm font-bold">{unreadCount}</span>
-          )}
+    <div className="px-6 lg:px-8 py-6 flex flex-col gap-6 max-w-[1440px]">
+      {/* Header */}
+      <div className="flex flex-col gap-1">
+        <nav className="flex items-center gap-1 text-on-surface-variant text-label-sm">
+          <span>CMS Portal</span>
+          <span className="material-symbols-outlined text-[14px]">chevron_right</span>
+          <span>Interactions & Logs</span>
+          <span className="material-symbols-outlined text-[14px]">chevron_right</span>
+          <span className="text-primary font-semibold">Event Registrations</span>
+        </nav>
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pt-1">
+          <div className="flex flex-col gap-1">
+            <div className="flex items-center gap-2 text-outline text-label-sm uppercase tracking-wider">
+              <span className="inline-block w-2 h-2 rounded-full bg-primary animate-pulse" />
+              <span>Community Operations & Check-Ins</span>
+              <span>•</span>
+              <span className="text-primary font-semibold">Lusaka Hub</span>
+            </div>
+            <h1 className="text-headline-lg font-bold text-on-surface tracking-tight">Event Registrations</h1>
+            <p className="text-body-md text-on-surface-variant max-w-2xl">
+              Monitor participant registrations across free Aerobics Mania community sessions, road races, and fitness walks. Export participant data for on-the-ground check-ins.
+            </p>
+          </div>
+          <div className="flex items-center gap-2 flex-wrap self-start lg:self-auto">
+            <button className="h-10 px-4 bg-surface-container-low hover:bg-surface-container text-on-surface text-label-lg rounded-full flex items-center gap-2 transition-colors shadow-sm">
+              <span className="material-symbols-outlined text-[18px] text-primary">event</span>
+              <span>All Scheduled Events ({registrations.length})</span>
+              <span className="material-symbols-outlined text-[18px] text-outline">expand_more</span>
+            </button>
+            <button className="h-10 px-4 bg-surface-container-low hover:bg-surface-container text-on-surface text-label-lg rounded-full flex items-center gap-2 transition-colors shadow-sm">
+              <span className="material-symbols-outlined text-[18px] text-secondary">tune</span>
+              <span>Filter Status</span>
+              <span className="material-symbols-outlined text-[18px] text-outline">expand_more</span>
+            </button>
+            <button
+              disabled={registrations.length === 0}
+              className="h-10 px-5 bg-surface-container-high text-outline cursor-not-allowed text-label-lg rounded-full flex items-center gap-2 opacity-60"
+            >
+              <span className="material-symbols-outlined text-[18px]">file_download</span>
+              <span>Export CSV</span>
+            </button>
+          </div>
         </div>
-        <p className="text-body-md text-on-surface-variant">People who registered for Aerobics Mania and other events.</p>
       </div>
 
-      <div className="grid grid-cols-3 gap-4 mb-6">
-        <div className="bg-surface-container rounded-2xl p-4">
-          <p className="text-display-sm font-bold text-on-surface">{items.length}</p>
-          <p className="text-body-sm text-on-surface-variant">Registrations</p>
-        </div>
-        <div className="bg-surface-container rounded-2xl p-4">
-          <p className="text-display-sm font-bold text-on-surface">{totalParticipants}</p>
-          <p className="text-body-sm text-on-surface-variant">Total Participants</p>
-        </div>
-        <div className="bg-surface-container rounded-2xl p-4">
-          <p className="text-display-sm font-bold text-primary">{unreadCount}</p>
-          <p className="text-body-sm text-on-surface-variant">New</p>
-        </div>
-      </div>
-
-      <div className="flex items-center gap-2 p-1 rounded-xl bg-surface-container mb-5 max-w-full overflow-x-auto">
-        {(['all', 'unread', 'read'] as const).map(f => (
-          <button key={f} onClick={() => setFilter(f)}
-            className={`px-4 py-1.5 rounded-lg text-label-md whitespace-nowrap transition-colors ${filter === f ? 'bg-surface-container-lowest text-primary shadow-sm font-semibold' : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high'}`}>
-            {f === 'all' ? `All (${items.length})` : f === 'unread' ? `New (${unreadCount})` : `Reviewed (${items.filter(i => i.read).length})`}
-          </button>
+      {/* KPI Cards */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {[
+          { label: 'Total Registrations', value: loading ? '…' : String(registrations.length), sub: 'athletes', note: 'No registered participants yet', icon: 'how_to_reg', color: 'text-primary', bar: 'bg-primary', pct: Math.min(100, registrations.length) },
+          { label: 'Active Sessions', value: '0', sub: 'sessions', note: 'Awaiting scheduled events', icon: 'calendar_month', color: 'text-secondary', bar: 'bg-secondary', pct: 0 },
+          { label: 'Check-In Rate', value: '--%', sub: 'ground attendance', note: 'Calculated during live sessions', icon: 'fact_check', color: 'text-warning', bar: 'bg-warning', pct: 0 },
+          { label: 'Participation Model', value: '100% Free', sub: '', note: 'Default community access policy', icon: 'volunteer_activism', color: 'text-success', bar: 'bg-success', pct: 100 },
+        ].map((card, i) => (
+          <div key={i} className="bg-surface-container-low p-6 rounded-xl shadow-sm flex flex-col justify-between relative overflow-hidden hover:bg-surface-container transition-all">
+            <div className="flex items-center justify-between">
+              <span className="text-label-sm uppercase tracking-wider text-outline font-semibold">{card.label}</span>
+              <div className={`w-9 h-9 rounded-full bg-surface-container-high flex items-center justify-center ${card.color}`}>
+                <span className="material-symbols-outlined text-[20px]">{card.icon}</span>
+              </div>
+            </div>
+            <div className="mt-4 flex flex-col">
+              <div className="flex items-baseline gap-2">
+                <span className={`text-display-sm font-bold ${i === 3 ? 'text-success' : 'text-on-surface'}`}>{card.value}</span>
+                {card.sub && <span className="text-label-md text-outline">{card.sub}</span>}
+              </div>
+              <span className="text-body-sm text-on-surface-variant mt-1">{card.note}</span>
+            </div>
+            <div className="w-full bg-surface-container-highest h-1 rounded-full mt-4 overflow-hidden">
+              <div className={`${card.bar} h-full rounded-full`} style={{ width: `${card.pct}%` }} />
+            </div>
+          </div>
         ))}
       </div>
 
-      {loading ? (
-        <div className="text-on-surface-variant text-body-md flex items-center gap-2">
-          <span className="material-symbols-outlined animate-spin text-[20px]">progress_activity</span>Loading…
+      {/* Search + Status filter */}
+      <div className="bg-surface-container-lowest p-4 rounded-xl shadow-sm flex flex-col lg:flex-row gap-4 items-stretch lg:items-center justify-between">
+        <div className="relative flex-1 max-w-xl">
+          <span className="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-outline text-[20px]">search</span>
+          <input
+            className="w-full bg-surface-container-low hover:bg-surface-container focus:bg-surface-container-lowest pl-11 pr-4 py-2.5 rounded-xl text-body-sm text-on-surface placeholder:text-outline outline-none transition-all focus:ring-2 focus:ring-primary/20"
+            placeholder="Search participant by name, phone (+260...), or email..."
+            value={search}
+            onChange={e => setSearch(e.target.value)}
+          />
         </div>
-      ) : displayed.length === 0 ? (
-        <div className="text-center py-16 text-on-surface-variant">
-          <span className="material-symbols-outlined text-[48px] mb-3 block">how_to_reg</span>
-          <p className="text-body-lg">No registrations yet.</p>
-          <p className="text-body-sm mt-2">Registrations submitted from the website will appear here.</p>
-        </div>
-      ) : (
-        <div className="space-y-2">
-          {displayed.map(item => (
-            <div key={item.id} className={`rounded-2xl overflow-hidden transition-all ${item.read ? 'bg-surface-container opacity-80' : 'bg-surface-container-lowest shadow-sm border border-primary/10'}`}>
-              <button
-                onClick={() => toggle(item.id, item.read)}
-                className="w-full flex items-start gap-4 px-5 py-4 text-left hover:bg-surface-container/50 transition-colors">
-                <div className={`w-2 h-2 rounded-full mt-2 shrink-0 ${item.read ? 'bg-outline-variant' : 'bg-primary'}`} />
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <span className="text-title-sm font-semibold text-on-surface">{item.name}</span>
-                    {item.participants > 1 && (
-                      <span className="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-label-sm">{item.participants} people</span>
-                    )}
-                    {!item.read && <span className="px-2 py-0.5 rounded-full bg-primary/10 text-primary text-label-sm font-medium">New</span>}
-                  </div>
-                  <p className="text-label-sm text-on-surface-variant">{item.email}{item.phone ? ` · ${item.phone}` : ''}</p>
-                  {(item.event_name || item.event_title) && (
-                    <p className="text-body-sm text-primary mt-0.5 font-medium truncate flex items-center gap-1">
-                      <span className="material-symbols-outlined text-[14px]">event</span>
-                      {item.event_name || item.event_title}
-                    </p>
-                  )}
-                </div>
-                <span className="text-label-sm text-on-surface-variant shrink-0">{fmtDate(item.created_at)}</span>
-              </button>
-
-              {expanded === item.id && (
-                <div className="px-5 pb-5 border-t border-outline-variant/30 pt-4">
-                  {item.notes && (
-                    <div className="bg-surface-container rounded-xl px-4 py-3 mb-4">
-                      <p className="text-label-sm font-semibold text-on-surface-variant mb-1">Notes</p>
-                      <p className="text-body-md text-on-surface whitespace-pre-wrap">{item.notes}</p>
-                    </div>
-                  )}
-                  <div className="flex items-center gap-3 flex-wrap">
-                    <a href={`mailto:${item.email}`}
-                      className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary text-on-primary text-label-md font-medium hover:bg-primary/90 transition-colors">
-                      <span className="material-symbols-outlined text-[18px]">reply</span>Reply
-                    </a>
-                    <button onClick={() => markRead(item.id, !item.read)}
-                      className="flex items-center gap-1.5 px-4 py-2 rounded-xl border border-outline text-on-surface text-label-md font-medium hover:bg-surface-container transition-colors">
-                      <span className="material-symbols-outlined text-[18px]">{item.read ? 'mark_email_unread' : 'mark_email_read'}</span>
-                      {item.read ? 'Mark new' : 'Mark reviewed'}
-                    </button>
-                    <button onClick={() => handleDelete(item.id)}
-                      className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-error hover:bg-error-container text-label-md font-medium transition-colors">
-                      <span className="material-symbols-outlined text-[18px]">delete</span>Delete
-                    </button>
-                  </div>
-                </div>
-              )}
-            </div>
+        <div className="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0">
+          {[
+            { key: 'all', label: 'All', count: registrations.length },
+            { key: 'confirmed', label: 'Confirmed', count: confirmed },
+            { key: 'waitlist', label: 'Waitlist', count: waitlisted },
+            { key: 'cancelled', label: 'Cancelled', count: cancelled },
+          ].map(tab => (
+            <button
+              key={tab.key}
+              onClick={() => setStatusFilter(tab.key)}
+              className={`px-4 py-1.5 rounded-lg text-title-sm flex items-center gap-1.5 transition-colors whitespace-nowrap ${statusFilter === tab.key ? 'bg-secondary-container text-on-secondary-fixed' : 'bg-surface-container text-on-surface-variant hover:text-on-surface'}`}
+            >
+              <span>{tab.label}</span>
+              <span className={`px-1.5 py-0.5 rounded-full text-label-sm font-bold ${statusFilter === tab.key ? 'bg-surface-container-lowest text-on-surface' : 'bg-surface-container-low text-outline'}`}>{tab.count}</span>
+            </button>
           ))}
         </div>
-      )}
+      </div>
+
+      {/* Table */}
+      <div className="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+        <div className="bg-surface-container-low px-6 py-3 flex items-center text-outline text-label-sm uppercase tracking-wider">
+          <div className="w-10 flex items-center justify-center">
+            <span className="material-symbols-outlined text-[18px]">check_box_outline_blank</span>
+          </div>
+          <div className="flex-1 px-2">Participant Name</div>
+          <div className="w-40 hidden sm:block px-2">Contact</div>
+          <div className="w-32 hidden md:block px-2">Registered</div>
+          <div className="w-24 text-center px-2">Status</div>
+          <div className="w-12 text-center">Action</div>
+        </div>
+
+        {loading ? (
+          <div className="py-16 text-center text-on-surface-variant">
+            <span className="material-symbols-outlined animate-spin text-[28px]">progress_activity</span>
+            <p className="mt-2 text-body-sm">Loading registrations…</p>
+          </div>
+        ) : filtered.length === 0 ? (
+          <div className="py-20 flex flex-col items-center justify-center text-center px-6">
+            <div className="relative w-44 h-44 mb-6 flex items-center justify-center">
+              <div className="absolute inset-0 bg-primary/10 rounded-full blur-xl transform scale-110" />
+              <div className="relative w-36 h-36 rounded-full bg-surface-container-low flex items-center justify-center shadow-inner">
+                <span className="material-symbols-outlined text-[48px] text-primary/60">how_to_reg</span>
+              </div>
+            </div>
+            <h3 className="text-title-lg font-semibold text-on-surface max-w-md">No Registrations Yet</h3>
+            <p className="text-body-md text-on-surface-variant max-w-lg mt-2">
+              Participant registrations will appear here when community members sign up for events through the Defined Style Zambia website.
+            </p>
+          </div>
+        ) : filtered.map(r => (
+          <div key={r.id} className="flex items-center px-6 py-4 border-t border-outline-variant/10 hover:bg-surface-container-low transition-colors">
+            <div className="w-10 flex items-center justify-center">
+              <input type="checkbox" className="rounded" />
+            </div>
+            <div className="flex-1 px-2 flex items-center gap-3">
+              <div className="w-9 h-9 rounded-full bg-primary-container text-on-primary flex items-center justify-center text-label-lg font-bold flex-shrink-0">
+                {r.name.slice(0, 2).toUpperCase()}
+              </div>
+              <div className="flex flex-col min-w-0">
+                <span className="text-title-sm font-semibold text-on-surface">{r.name}</span>
+                <span className="text-body-sm text-outline truncate">{r.email}</span>
+              </div>
+            </div>
+            <div className="w-40 hidden sm:block px-2 text-body-sm text-on-surface">
+              {r.phone || r.email}
+            </div>
+            <div className="w-32 hidden md:block px-2 text-body-sm text-on-surface-variant">
+              {fmtDate(r.created_at)}
+            </div>
+            <div className="w-24 text-center px-2">
+              <span className={`px-2 py-0.5 rounded-full text-label-sm font-semibold ${statusBadge(r.status)}`}>
+                {r.status || 'Confirmed'}
+              </span>
+            </div>
+            <div className="w-12 text-center">
+              <button className="p-1.5 rounded-full hover:bg-surface-container-high text-on-surface-variant transition-colors">
+                <span className="material-symbols-outlined text-[18px]">more_vert</span>
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
     </div>
   )
 }
