@@ -466,42 +466,7 @@ export default function WebsiteSettingsPage() {
 </div>
 </div>
 {/* Interactive State Micro-Script */}
-<script>
-    (function() {
-      // Tab pill click interaction
-      const tabs = document.querySelectorAll('.tab-pill');
-      tabs.forEach(tab => {
-        tab.addEventListener('click', () => {
-          tabs.forEach(t => {
-            t.classList.remove('bg-surface-container-lowest', 'text-primary', 'font-bold', 'shadow-sm');
-            t.classList.add('text-on-surface-variant');
-          });
-          tab.classList.add('bg-surface-container-lowest', 'text-primary', 'font-bold', 'shadow-sm');
-          tab.classList.remove('text-on-surface-variant');
-        });
-      });
 
-      // Save confirmation micro-interaction
-      const saveBtn = document.getElementById('save-btn');
-      if (saveBtn) {
-        saveBtn.addEventListener('click', () => {
-          const originalHTML = saveBtn.innerHTML;
-          saveBtn.innerHTML = '<span className="material-symbols-outlined text-[18px] animate-spin">refresh</span><span>Publishing to Edge...</span>';
-          saveBtn.classList.add('opacity-90');
-          setTimeout(() => {
-            saveBtn.innerHTML = '<span className="material-symbols-outlined text-[18px]">check</span><span>Changes Synced!</span>';
-            saveBtn.classList.remove('bg-primary');
-            saveBtn.classList.add('bg-success');
-            setTimeout(() => {
-              saveBtn.innerHTML = originalHTML;
-              saveBtn.classList.remove('bg-success', 'opacity-90');
-              saveBtn.classList.add('bg-primary');
-            }, 2500);
-          }, 800);
-        });
-      }
-    })();
-  </script>
 </div>
     </div>
   )

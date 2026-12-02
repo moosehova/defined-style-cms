@@ -5,19 +5,7 @@ export default function AerobicsManiaPage() {
     <div className="flex flex-col w-full pb-6">
 <div className="flex flex-col w-full">
 {/* Dynamic Route Scripting for Sidebar Sync */}
-<script>
-    (function syncSidebar() {
-      const activeLink = document.querySelector('nav a[data-path="aerobics-mania"]');
-      if (activeLink) {
-        document.querySelectorAll('nav a').forEach(el => {
-          el.classList.remove('bg-primary-container', 'text-on-primary', 'font-bold');
-          el.classList.add('text-on-surface-variant');
-        });
-        activeLink.classList.remove('text-on-surface-variant');
-        activeLink.classList.add('bg-primary-container', 'text-on-primary', 'font-bold');
-      }
-    })();
-  </script>
+
 {/* Top Context Header Bar & Breadcrumb */}
 <div className="flex flex-col md:flex-row md:items-center justify-between gap-space-md mb-space-lg">
 <div className="flex flex-col gap-space-xs">
@@ -805,93 +793,7 @@ export default function AerobicsManiaPage() {
 <span className="font-body-sm text-body-sm font-medium" id="toast-message">Notification triggered</span>
 </div>
 {/* SCRIPT FOR CLIENT BEHAVIOR & INTERACTION */}
-<script>
-    function switchTab(tabKey) {
-      const tabs = ['upcoming', 'roster', 'archive', 'settings'];
-      tabs.forEach(t => {
-        const btn = document.getElementById(`tab-btn-${t}`);
-        const content = document.getElementById(`tab-content-${t}`);
-        if (t === tabKey) {
-          btn.className = 'h-9 px-space-md rounded-xl font-label-lg text-label-lg bg-surface-container-lowest text-primary font-semibold shadow-sm transition-all flex items-center gap-space-xs';
-          content.classList.remove('hidden');
-        } else {
-          btn.className = 'h-9 px-space-md rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-all flex items-center gap-space-xs';
-          content.classList.add('hidden');
-        }
-      });
-    }
 
-    function toggleCreateModal(show) {
-      const modal = document.getElementById('create-event-modal');
-      if (show) {
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-      } else {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-      }
-    }
-
-    function handleCreateSession(e) {
-      e.preventDefault();
-      toggleCreateModal(false);
-      showNotification('New Aerobics Session created and synced with live Defined Style website!');
-    }
-
-    function downloadCSVReport() {
-      showNotification('Preparing CSV download: AM_Attendees_Export_2026.csv...');
-      const dummyCsv = 'data:text/csv;charset=utf-8,TicketID,Full_Name,Phone,Email,Status\\nAM26-0842,Chileshe Mwewa,+260977418920,chileshe.m@zamtel.zm,Confirmed\\nAM26-0841,Mutale Nkonde,+260966120044,mnkonde@gmail.com,Confirmed';
-      const encodedUri = encodeURI(dummyCsv);
-      const link = document.createElement('a');
-      link.setAttribute('href', encodedUri);
-      link.setAttribute('download', 'Aerobics_Mania_2026_Lusaka_Roster.csv');
-      document.body.appendChild(link);
-      setTimeout(() => link.click(), 600);
-    }
-
-    function filterRosterTable() {
-      const input = document.getElementById('roster-search').value.toLowerCase();
-      const rows = document.querySelectorAll('#roster-table-body tr');
-      rows.forEach(row => {
-        const text = row.innerText.toLowerCase();
-        row.style.display = text.includes(input) ? '' : 'none';
-      });
-    }
-
-    function openEditModal() {
-      toggleCreateModal(true);
-    }
-
-    function confirmCloseReg() {
-      if (confirm('Are you sure you want to close public registrations for this mass aerobics session?')) {
-        showNotification('Registrations closed. Waiting list enabled.');
-      }
-    }
-
-    function confirmCompleteEvent() {
-      if (confirm('Mark Lusaka Independence Mass Aerobics 2026 as completed and archive?')) {
-        showNotification('Session marked completed and queued for photo archive.');
-      }
-    }
-
-    function editHighlightsModal(name) {
-      showNotification(`Opening media & highlight editor for: ${name}`);
-    }
-
-    function viewAttendeeCard(name) {
-      showNotification(`Showing verified participant badge for: ${name}`);
-    }
-
-    function showNotification(msg) {
-      const toast = document.getElementById('admin-toast');
-      const text = document.getElementById('toast-message');
-      text.textContent = msg;
-      toast.classList.remove('translate-y-24');
-      setTimeout(() => {
-        toast.classList.add('translate-y-24');
-      }, 3500);
-    }
-  </script>
 </div>
     </div>
   )

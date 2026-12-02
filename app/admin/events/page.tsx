@@ -5,19 +5,7 @@ export default function EventsMarathonsPage() {
     <div className="flex flex-col w-full pb-6">
 <div className="flex flex-col w-full">
 {/* Interactive Script to Ensure Sidebar 'Events & Marathons' is marked Active */}
-<script>
-    (function syncSidebar() {
-      const activeLink = document.querySelector('aside nav a[data-path="events-and-marathons"]');
-      if (activeLink) {
-        document.querySelectorAll('aside nav a').forEach(el => {
-          el.classList.remove('bg-primary-container', 'text-on-primary', 'font-bold');
-          el.classList.add('text-on-surface-variant');
-        });
-        activeLink.classList.remove('text-on-surface-variant');
-        activeLink.classList.add('bg-primary-container', 'text-on-primary', 'font-bold');
-      }
-    })();
-  </script>
+
 {/* Top Context Navigation & Header Bar */}
 <div className="flex flex-col gap-space-sm mb-space-lg">
 {/* Breadcrumb */}
@@ -347,51 +335,7 @@ export default function EventsMarathonsPage() {
 </div>
 </div>
 {/* Interactive Slide-over Script */}
-<script>
-    (function initEventDrawer() {
-      const drawer = document.getElementById('event-drawer');
-      const backdrop = document.getElementById('drawer-backdrop');
-      const panel = document.getElementById('drawer-panel');
-      const openBtn = document.getElementById('open-event-drawer-btn');
-      const emptyCreateBtn = document.getElementById('empty-create-btn');
-      const closeBtn = document.getElementById('close-drawer-btn');
-      const cancelBtn = document.getElementById('cancel-drawer-btn');
-      const saveBtn = document.getElementById('save-event-btn');
 
-      function openDrawer() {
-        drawer.classList.remove('hidden');
-        requestAnimationFrame(() => {
-          backdrop.classList.remove('opacity-0');
-          panel.classList.remove('translate-x-full');
-        });
-      }
-
-      function closeDrawer() {
-        backdrop.classList.add('opacity-0');
-        panel.classList.add('translate-x-full');
-        setTimeout(() => {
-          drawer.classList.add('hidden');
-        }, 300);
-      }
-
-      if (openBtn) openBtn.addEventListener('click', openDrawer);
-      if (emptyCreateBtn) emptyCreateBtn.addEventListener('click', openDrawer);
-      if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
-      if (cancelBtn) cancelBtn.addEventListener('click', closeDrawer);
-      if (backdrop) backdrop.addEventListener('click', closeDrawer);
-
-      if (saveBtn) {
-        saveBtn.addEventListener('click', () => {
-          const originalText = saveBtn.innerHTML;
-          saveBtn.innerHTML = `<span className="material-symbols-outlined animate-spin text-[18px]">progress_activity</span><span>Syncing with Supabase...</span>`;
-          setTimeout(() => {
-            saveBtn.innerHTML = originalText;
-            closeDrawer();
-          }, 800);
-        });
-      }
-    })();
-  </script>
 </div>
     </div>
   )

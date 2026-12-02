@@ -5,57 +5,7 @@ export default function ActivityLogPage() {
     <div className="flex flex-col w-full pb-6">
 <div className="flex flex-col w-full">
 {/* Interactive Script for Filtering & Drawer */}
-<script>
-    function toggleDrawer(id) {
-      const drawer = document.getElementById(id);
-      if (drawer.classList.contains('translate-x-full')) {
-        drawer.classList.remove('translate-x-full');
-        drawer.classList.add('translate-x-0');
-      } else {
-        drawer.classList.remove('translate-x-0');
-        drawer.classList.add('translate-x-full');
-      }
-    }
 
-    function resetFilters() {
-      const searchInput = document.getElementById('search-input');
-      const actionSelect = document.getElementById('action-filter');
-      const moduleSelect = document.getElementById('module-filter');
-      const dateSelect = document.getElementById('date-filter');
-      if (searchInput) searchInput.value = '';
-      if (actionSelect) actionSelect.selectedIndex = 0;
-      if (moduleSelect) moduleSelect.selectedIndex = 0;
-      if (dateSelect) dateSelect.selectedIndex = 0;
-      
-      const rows = document.querySelectorAll('.audit-row');
-      rows.forEach(r => r.classList.remove('hidden'));
-      const emptyNotice = document.getElementById('filter-empty-state');
-      if (emptyNotice) emptyNotice.classList.add('hidden');
-    }
-
-    function filterAuditRows() {
-      const q = (document.getElementById('search-input')?.value || '').toLowerCase();
-      const rows = document.querySelectorAll('.audit-row');
-      let visibleCount = 0;
-      rows.forEach(row => {
-        const text = row.innerText.toLowerCase();
-        if (text.includes(q)) {
-          row.classList.remove('hidden');
-          visibleCount++;
-        } else {
-          row.classList.add('hidden');
-        }
-      });
-      const emptyNotice = document.getElementById('filter-empty-state');
-      if (emptyNotice) {
-        if (visibleCount === 0) {
-          emptyNotice.classList.remove('hidden');
-        } else {
-          emptyNotice.classList.add('hidden');
-        }
-      }
-    }
-  </script>
 {/* Main Canvas Container */}
 <div className="px-margin-lg py-space-xl flex flex-col gap-space-lg max-w-[1440px] w-full mx-auto">
 {/* Header Section with Breadcrumbs & Top Utilities */}

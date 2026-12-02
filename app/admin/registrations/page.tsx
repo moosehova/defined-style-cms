@@ -348,57 +348,7 @@ export default function EventRegistrationsPage() {
 </div>
 </div>
 {/* Inline Vanilla Interactive Logic */}
-<script>
-    // Event Filter Dropdown Toggle
-    const eventDropdownBtn = document.getElementById('eventDropdownBtn');
-    const eventDropdownMenu = document.getElementById('eventDropdownMenu');
-    if (eventDropdownBtn && eventDropdownMenu) {
-      eventDropdownBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        eventDropdownMenu.classList.toggle('hidden');
-        if (statusDropdownMenu) statusDropdownMenu.classList.add('hidden');
-      });
-    }
 
-    // Status Filter Dropdown Toggle
-    const statusDropdownBtn = document.getElementById('statusDropdownBtn');
-    const statusDropdownMenu = document.getElementById('statusDropdownMenu');
-    if (statusDropdownBtn && statusDropdownMenu) {
-      statusDropdownBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        statusDropdownMenu.classList.toggle('hidden');
-        if (eventDropdownMenu) eventDropdownMenu.classList.add('hidden');
-      });
-    }
-
-    // Search input clear interaction
-    const participantSearchInput = document.getElementById('participantSearchInput');
-    const clearSearchBtn = document.getElementById('clearSearchBtn');
-    if (participantSearchInput && clearSearchBtn) {
-      participantSearchInput.addEventListener('input', (e) => {
-        if (e.target.value.length > 0) {
-          clearSearchBtn.classList.remove('hidden');
-        } else {
-          clearSearchBtn.classList.add('hidden');
-        }
-      });
-      clearSearchBtn.addEventListener('click', () => {
-        participantSearchInput.value = '';
-        clearSearchBtn.classList.add('hidden');
-        participantSearchInput.focus();
-      });
-    }
-
-    // Close floating menus on external click
-    document.addEventListener('click', () => {
-      if (eventDropdownMenu && !eventDropdownMenu.classList.contains('hidden')) {
-        eventDropdownMenu.classList.add('hidden');
-      }
-      if (statusDropdownMenu && !statusDropdownMenu.classList.contains('hidden')) {
-        statusDropdownMenu.classList.add('hidden');
-      }
-    });
-  </script>
 </div>
     </div>
   )

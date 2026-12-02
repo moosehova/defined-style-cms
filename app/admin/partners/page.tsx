@@ -5,21 +5,7 @@ export default function PartnersSponsorsPage() {
     <div className="flex flex-col w-full pb-6">
 <div className="flex flex-col w-full">
 {/* Dynamic Route Script / State Simulation */}
-<script>
-    function toggleDrawer(open) {
-      const drawer = document.getElementById('partner-drawer');
-      const backdrop = document.getElementById('drawer-backdrop');
-      if (open) {
-        backdrop.classList.remove('pointer-events-none', 'opacity-0');
-        backdrop.classList.add('opacity-100');
-        drawer.classList.remove('translate-x-full');
-      } else {
-        backdrop.classList.remove('opacity-100');
-        backdrop.classList.add('pointer-events-none', 'opacity-0');
-        drawer.classList.add('translate-x-full');
-      }
-    }
-  </script>
+
 {/* Top Context Header & Actions */}
 <div className="flex flex-col gap-space-md mb-space-lg">
 {/* Breadcrumbs & Live Indicator */}

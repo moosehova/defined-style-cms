@@ -552,58 +552,7 @@ export default function CorporateWellnessPage() {
 </div>
 </div>
 </div>
-<script>
-    function triggerSaveAnimation() {
-      const toast = document.getElementById('save-toast');
-      if (!toast) return;
-      toast.classList.remove('hidden');
-      setTimeout(() => {
-        toast.classList.add('hidden');
-      }, 3500);
-    }
 
-    function toggleSwitch(btn) {
-      const isChecked = btn.getAttribute('aria-checked') === 'true';
-      const thumb = btn.querySelector('span');
-      if (isChecked) {
-        btn.setAttribute('aria-checked', 'false');
-        btn.classList.remove('bg-primary');
-        btn.classList.add('bg-surface-container-highest');
-        thumb.classList.remove('translate-x-4', 'bg-on-primary');
-        thumb.classList.add('translate-x-0', 'bg-outline');
-        thumb.innerHTML = '';
-      } else {
-        btn.setAttribute('aria-checked', 'true');
-        btn.classList.remove('bg-surface-container-highest');
-        btn.classList.add('bg-primary');
-        thumb.classList.remove('translate-x-0', 'bg-outline');
-        thumb.classList.add('translate-x-4', 'bg-on-primary');
-        thumb.innerHTML = '<span className="material-symbols-outlined text-primary text-[14px]">check</span>';
-      }
-    }
-
-    function setFilter(activeBtn, filter) {
-      const container = document.getElementById('filter-tabs');
-      if (!container) return;
-      const buttons = container.querySelectorAll('button');
-      buttons.forEach(btn => {
-        btn.classList.remove('bg-secondary-container', 'text-on-surface');
-        btn.classList.add('hover:bg-surface-container-high', 'text-on-surface-variant');
-      });
-      activeBtn.classList.add('bg-secondary-container', 'text-on-surface');
-      activeBtn.classList.remove('hover:bg-surface-container-high', 'text-on-surface-variant');
-    }
-
-    function showModal(id) {
-      const el = document.getElementById(id);
-      if (el) el.classList.remove('hidden');
-    }
-
-    function hideModal(id) {
-      const el = document.getElementById(id);
-      if (el) el.classList.add('hidden');
-    }
-  </script>
 </div>
     </div>
   )

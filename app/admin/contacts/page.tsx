@@ -395,32 +395,7 @@ export default function ContactEnquiriesPage() {
 </div>
 </div>
 </div>
-<script>
-  // Simple interactive card selection simulation for CMS operator feel
-  document.addEventListener('DOMContentLoaded', () => {
-    const cards = document.querySelectorAll('#inboxCardStack article');
-    cards.forEach(card => {
-      card.addEventListener('click', () => {
-        cards.forEach(c => {
-          c.classList.remove('bg-surface-container-high', 'shadow-md');
-          c.classList.add('bg-surface-container-low', 'shadow-sm');
-          const bar = c.querySelector('.absolute.left-0');
-          if (bar) bar.remove();
-        });
 
-        card.classList.remove('bg-surface-container-low');
-        card.classList.add('bg-surface-container-high', 'shadow-md');
-        
-        // Add active accent bar if missing
-        if (!card.querySelector('.absolute.left-0')) {
-          const accent = document.createElement('div');
-          accent.className = 'absolute left-0 top-0 bottom-0 w-1.5 bg-primary';
-          card.prepend(accent);
-        }
-      });
-    });
-  });
-</script>
     </div>
   )
 }

@@ -611,34 +611,7 @@ export default function NewsMediaPage() {
 </div>
 </aside>
 {/* Interactive Script for Drawer & Dropdown states */}
-<script>
-    function toggleDrawer(open) {
-      const drawer = document.getElementById('editorDrawer');
-      const backdrop = document.getElementById('editorDrawerBackdrop');
-      if (open) {
-        drawer.classList.remove('translate-x-full');
-        backdrop.classList.remove('opacity-0', 'pointer-events-none');
-        backdrop.classList.add('opacity-100');
-      } else {
-        drawer.classList.add('translate-x-full');
-        backdrop.classList.add('opacity-0', 'pointer-events-none');
-        backdrop.classList.remove('opacity-100');
-      }
-    }
 
-    function handleSave() {
-      const saveBtn = event.currentTarget;
-      const originalHTML = saveBtn.innerHTML;
-      saveBtn.innerHTML = '<span className="material-symbols-outlined text-[18px] animate-spin">progress_activity</span><span>Saving...</span>';
-      setTimeout(() => {
-        saveBtn.innerHTML = '<span className="material-symbols-outlined text-[18px]">done</span><span>Updated!</span>';
-        setTimeout(() => {
-          saveBtn.innerHTML = originalHTML;
-          toggleDrawer(false);
-        }, 800);
-      }, 1000);
-    }
-  </script>
 </div>
     </div>
   )
