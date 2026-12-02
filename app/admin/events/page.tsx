@@ -215,7 +215,7 @@ export default function EventsPage() {
                   </div>
                   <div className="flex flex-col gap-space-xs">
                     <label className="font-label-md text-label-md font-semibold text-on-surface">Start Time</label>
-                    <input type="time" value={form.event_time} onChange={e => setForm(f => ({ ...f, event_time: e.target.value }))} className="w-full px-space-md py-space-sm rounded-lg bg-surface-container text-on-surface font-body-sm text-body-sm focus:outline-none focus:ring-2 focus:ring-primary/30" />
+                    <input type="time" value={form.event_time ?? ''} onChange={e => setForm(f => ({ ...f, event_time: e.target.value }))} className="w-full px-space-md py-space-sm rounded-lg bg-surface-container text-on-surface font-body-sm text-body-sm focus:outline-none focus:ring-2 focus:ring-primary/30" />
                   </div>
                 </div>
 
