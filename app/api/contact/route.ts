@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import sql from '@/lib/db'
 import { getSession } from '@/lib/auth'
+export const dynamic = 'force-dynamic'
 
-// Public: submit contact form
 export async function POST(req: NextRequest) {
   const { name, email, phone, subject, message } = await req.json()
   if (!name || !message) return NextResponse.json({ error: 'Name and message required' }, { status: 400 })
@@ -13,7 +13,6 @@ export async function POST(req: NextRequest) {
   return NextResponse.json({ ok: true, id: rows[0].id }, { status: 201 })
 }
 
-// Admin: list submissions
 export async function GET() {
   const session = await getSession()
   if (!session) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
