@@ -7,11 +7,11 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
   const session = await getSession()
   if (!session) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   const { id } = await params
-  const { name, description, type, schedule, price, capacity, active } = await req.json()
+  const { name, description, type, schedule, price, capacity, active, image_url } = await req.json()
   const rows = await sql`
     UPDATE programmes SET name=${name}, description=${description||null}, type=${type},
     schedule=${schedule||null}, price=${price||null}, capacity=${capacity||null},
-    active=${active !== false}, updated_at=NOW()
+    active=${active !== false}, image_url=${image_url||null}, updated_at=NOW()
     WHERE id=${id} RETURNING *`
   return NextResponse.json(rows[0])
 }

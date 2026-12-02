@@ -11,10 +11,10 @@ export async function GET() {
 export async function POST(req: NextRequest) {
   const session = await getSession()
   if (!session) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-  const { name, description, type, schedule, price, capacity } = await req.json()
+  const { name, description, type, schedule, price, capacity, image_url } = await req.json()
   const rows = await sql`
-    INSERT INTO programmes (name, description, type, schedule, price, capacity)
-    VALUES (${name}, ${description||null}, ${type||'aerobics'}, ${schedule||null}, ${price||null}, ${capacity||null})
+    INSERT INTO programmes (name, description, type, schedule, price, capacity, image_url)
+    VALUES (${name}, ${description||null}, ${type||'aerobics'}, ${schedule||null}, ${price||null}, ${capacity||null}, ${image_url||null})
     RETURNING *`
   return NextResponse.json(rows[0], { status: 201 })
 }
