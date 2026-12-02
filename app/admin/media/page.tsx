@@ -1,383 +1,187 @@
-// @ts-nocheck
-export const dynamic = 'force-dynamic'
+'use client'
+import { useState, useEffect, useRef } from 'react'
 
-const html = `<div class="flex flex-col w-full">
-<!-- Top Stats & Header Bar -->
-<div class="flex flex-col gap-space-md mb-space-lg">
-<!-- Breadcrumbs & Live Meta -->
-<div class="flex flex-wrap items-center justify-between gap-space-sm">
-<nav class="flex items-center gap-space-xs text-on-surface-variant font-label-md text-label-md">
-<a class="hover:text-primary transition-colors" href="#">CMS Portal</a>
-<span class="material-symbols-outlined text-[14px]">chevron_right</span>
-<span class="text-on-surface font-semibold">Media Library</span>
-</nav>
-<!-- Supabase Bucket Status Badge -->
-<div class="flex items-center gap-space-sm bg-surface-container-low px-space-md py-space-xs rounded-full shadow-sm">
-<div class="flex items-center gap-space-xs">
-<span class="w-2 h-2 rounded-full bg-success animate-pulse"></span>
-<span class="font-label-sm text-label-sm font-medium text-on-surface">Supabase: <span class="font-mono text-primary font-semibold">dsf-media-prod</span></span>
-</div>
-<span class="text-outline-variant font-light">•</span>
-<div class="flex items-center gap-space-xs">
-<span class="material-symbols-outlined text-[16px] text-outline">database</span>
-<span class="font-label-sm text-label-sm text-on-surface-variant">Storage: <strong class="text-on-surface font-semibold">14.8 MB</strong> / 10 GB</span>
-</div>
-<div class="w-16 h-1.5 rounded-full bg-surface-container-highest overflow-hidden ml-1">
-<div class="h-full bg-primary rounded-full" style="width: 2.4%;"></div>
-</div>
-</div>
-</div>
-<!-- Title & Main Actions Row -->
-<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
-<div>
-<h1 class="font-headline-lg text-headline-lg text-on-surface font-semibold tracking-tight">Central Media &amp; Asset Library</h1>
-<p class="font-body-md text-body-md text-on-surface-variant max-w-4xl mt-space-xs">
-          Centralized Supabase Storage asset repository. Upload, organize, tag, and reuse photography, event posters, brand marks, and video clips across all public website pages and CMS managers.
-        </p>
-</div>
-<!-- Action CTAs -->
-<div class="flex items-center gap-space-sm shrink-0">
-<button class="flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-surface-container-high text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-colors font-label-lg text-label-lg font-medium shadow-sm" type="button">
-<span class="material-symbols-outlined text-[18px]">checklist</span>
-<span>Bulk Actions</span>
-</button>
-<button class="flex items-center gap-space-sm px-space-lg py-space-xs rounded-full bg-primary text-on-primary hover:bg-primary-container transition-all font-label-lg text-label-lg font-semibold shadow-md active:scale-95" id="uploadBtn" type="button">
-<span class="material-symbols-outlined text-[20px]">cloud_upload</span>
-<span>+ Upload New Media</span>
-</button>
-</div>
-</div>
-</div>
-<!-- Search, Filter & Toolbar Band -->
-<div class="bg-surface-container-low p-space-md rounded-2xl shadow-sm flex flex-col gap-space-md mb-space-lg">
-<!-- Search Bar and Dropdown Controls -->
-<div class="flex flex-col md:flex-row items-center gap-space-md justify-between">
-<div class="relative w-full md:max-w-xl">
-<span class="material-symbols-outlined absolute left-space-md top-1/2 -translate-y-1/2 text-outline text-[20px]">search</span>
-<input class="w-full pl-11 pr-space-md py-space-sm bg-surface-container-lowest text-on-surface font-body-md text-body-md rounded-xl outline-none placeholder:text-outline shadow-sm transition-all focus:ring-2 focus:ring-primary/20" id="mediaSearchInput" placeholder="Search media by filename, alt text, or tag..." type="text">
-<button class="absolute right-space-sm top-1/2 -translate-y-1/2 text-outline hover:text-on-surface p-1">
-<span class="material-symbols-outlined text-[16px]">close</span>
-</button>
-</div>
-<!-- Filter Controls & View Modes -->
-<div class="flex flex-wrap items-center gap-space-sm w-full md:w-auto justify-end">
-<!-- Media Type Select -->
-<div class="flex items-center bg-surface-container-lowest rounded-xl px-space-md py-space-xs shadow-sm">
-<span class="material-symbols-outlined text-[18px] text-outline mr-space-xs">filter_alt</span>
-<select class="bg-transparent border-none text-on-surface font-label-md text-label-md outline-none cursor-pointer py-1">
-<option>All Types</option>
-<option>Images (PNG, JPG, WebP)</option>
-<option>Brand SVGs &amp; Icons</option>
-<option>Videos (MP4)</option>
-<option>Documents (PDF)</option>
-</select>
-</div>
-<!-- Sort Selector -->
-<div class="flex items-center bg-surface-container-lowest rounded-xl px-space-md py-space-xs shadow-sm">
-<span class="material-symbols-outlined text-[18px] text-outline mr-space-xs">sort</span>
-<select class="bg-transparent border-none text-on-surface font-label-md text-label-md outline-none cursor-pointer py-1">
-<option>Newest Uploads</option>
-<option>File Size (Largest)</option>
-<option>File Size (Smallest)</option>
-<option>Most Used In CMS</option>
-<option>Alphabetical (A-Z)</option>
-</select>
-</div>
-<!-- Layout Mode Toggle -->
-<div class="flex items-center bg-surface-container p-1 rounded-xl shadow-inner">
-<button class="p-space-xs rounded-lg bg-surface-container-lowest text-primary shadow-sm" title="Grid View">
-<span class="material-symbols-outlined text-[20px]">grid_view</span>
-</button>
-<button class="p-space-xs rounded-lg text-outline hover:text-on-surface transition-colors" title="Table List View">
-<span class="material-symbols-outlined text-[20px]">view_list</span>
-</button>
-</div>
-</div>
-</div>
-<!-- Category Chips Strip -->
-<div class="flex items-center gap-space-xs overflow-x-auto pb-1 text-nowrap">
-<button class="px-space-md py-1.5 rounded-lg bg-secondary-container text-on-secondary-fixed font-label-md text-label-md font-semibold shadow-xs flex items-center gap-space-xs">
-<span class="material-symbols-outlined text-[16px]">check</span>
-<span>All Assets (12)</span>
-</button>
-<button class="px-space-md py-1.5 rounded-lg bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-high transition-colors font-label-md text-label-md">
-        Brand Logos (2)
-      </button>
-<button class="px-space-md py-1.5 rounded-lg bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-high transition-colors font-label-md text-label-md">
-        Hero Banners (3)
-      </button>
-<button class="px-space-md py-1.5 rounded-lg bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-high transition-colors font-label-md text-label-md">
-        Aerobics Mania (4)
-      </button>
-<button class="px-space-md py-1.5 rounded-lg bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-high transition-colors font-label-md text-label-md">
-        Corporate Sessions (2)
-      </button>
-<button class="px-space-md py-1.5 rounded-lg bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-high transition-colors font-label-md text-label-md">
-        Event Posters (1)
-      </button>
-</div>
-</div>
-<!-- Workspace Split: Media Grid (Left 8 Cols) + Inspector Detail Drawer (Right 4 Cols) -->
-<div class="grid grid-cols-12 gap-space-lg items-start">
-<!-- Left: Gallery Grid (Col 12 -> Col 8) -->
-<div class="col-span-12 xl:col-span-8 flex flex-col gap-space-md">
-<!-- Media Cards Grid -->
-<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-space-md" id="mediaGridContainer">
-<!-- CARD 1: Selected / Inspected -->
-<div class="relative bg-surface-container-lowest rounded-2xl p-space-md shadow-md ring-2 ring-primary transition-all duration-200 cursor-pointer group flex flex-col justify-between" data-asset-id="1">
-<div class="absolute top-space-md right-space-md z-10 flex items-center gap-1 bg-surface-container-lowest/90 backdrop-blur-md px-2 py-1 rounded-full shadow-xs">
-<span class="material-symbols-outlined text-primary text-[18px]">verified</span>
-<span class="font-label-sm text-label-sm text-primary font-bold">Active</span>
-</div>
-<!-- Thumbnail Box -->
-<div class="w-full h-48 rounded-xl bg-surface-container-low flex items-center justify-center p-space-lg overflow-hidden relative group-hover:bg-surface-container transition-colors">
-<img alt="Defined Style official running logo mark" class="max-h-full max-w-full object-contain drop-shadow-sm group-hover:scale-105 transition-transform duration-300" src="/placeholder.jpg">
-<div class="absolute bottom-2 left-2 bg-inverse-surface/80 text-inverse-on-surface px-2 py-0.5 rounded font-mono font-label-sm text-label-sm">
-              PNG
-            </div>
-</div>
-<!-- Metadata Summary -->
-<div class="mt-space-md">
-<div class="flex items-start justify-between gap-2">
-<h3 class="font-title-sm text-title-sm text-on-surface font-semibold truncate" title="DSF Logo@4x.png">DSF Logo@4x.png</h3>
-<span class="bg-primary-fixed text-on-primary-fixed px-2 py-0.5 rounded text-[11px] font-bold uppercase tracking-wider shrink-0">Logo</span>
-</div>
-<p class="font-label-sm text-label-sm text-on-surface-variant mt-1 flex items-center gap-2">
-<span>1820 × 720</span>
-<span>•</span>
-<span>240 KB</span>
-<span>•</span>
-<span class="text-success font-medium">9 CMS pages</span>
-</p>
-<div class="mt-space-sm pt-space-xs border-t-0 flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
-<span class="flex items-center gap-1">
-<span class="material-symbols-outlined text-[14px]">link</span>
-                Used in Header, Footer, +7
-              </span>
-<span class="text-primary font-medium group-hover:underline">Inspecting</span>
-</div>
-</div>
-</div>
-<!-- CARD 2: Aerobics Mania Brand Asset -->
-<div class="relative bg-surface-container-lowest rounded-2xl p-space-md shadow-sm hover:shadow-md hover:bg-surface-container-low transition-all duration-200 cursor-pointer group flex flex-col justify-between" data-asset-id="2">
-<div class="w-full h-48 rounded-xl bg-surface-container-low flex items-center justify-center p-space-lg overflow-hidden relative group-hover:bg-surface-container transition-colors">
-<!-- Aerobics Mania Green Emblem Placeholder/Illustration -->
-<div class="w-28 h-28 rounded-full bg-gradient-to-tr from-success via-[#84cc16] to-[#a3e635] flex items-center justify-center shadow-lg transform group-hover:rotate-6 transition-transform">
-<span class="material-symbols-outlined text-surface-container-lowest text-[44px]">fitness_center</span>
-</div>
-<div class="absolute bottom-2 left-2 bg-inverse-surface/80 text-inverse-on-surface px-2 py-0.5 rounded font-mono font-label-sm text-label-sm">
-              PNG
-            </div>
-</div>
-<!-- Metadata Summary -->
-<div class="mt-space-md">
-<div class="flex items-start justify-between gap-2">
-<h3 class="font-title-sm text-title-sm text-on-surface font-semibold truncate" title="Asset 15@4x.png">Asset 15@4x.png</h3>
-<span class="bg-secondary-container text-on-secondary-fixed px-2 py-0.5 rounded text-[11px] font-bold uppercase tracking-wider shrink-0">Sub-brand</span>
-</div>
-<p class="font-label-sm text-label-sm text-on-surface-variant mt-1 flex items-center gap-2">
-<span>802 × 732</span>
-<span>•</span>
-<span>180 KB</span>
-<span>•</span>
-<span class="text-success font-medium">6 CMS pages</span>
-</p>
-<div class="mt-space-sm pt-space-xs flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
-<span class="flex items-center gap-1">
-<span class="material-symbols-outlined text-[14px]">link</span>
-                Aerobics Mania &amp; Settings
-              </span>
-<span class="text-outline group-hover:text-primary transition-colors font-medium">Click to Inspect</span>
-</div>
-</div>
-</div>
-<!-- CARD 3: Hero Aerobics Stadium -->
-<div class="relative bg-surface-container-lowest rounded-2xl p-space-md shadow-sm hover:shadow-md hover:bg-surface-container-low transition-all duration-200 cursor-pointer group flex flex-col justify-between" data-asset-id="3">
-<div class="w-full h-48 rounded-xl bg-surface-container overflow-hidden relative">
-<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Vibrant outdoor aerobics fitness session hosted at a sunny Lusaka athletic stadium in Zambia. Diverse energetic crowd exercising in unison led by high-energy fitness instructors on stage. Vivid blue sky and green turf with branded royal blue Defined Style banners in the background, sharp professional sports photography." src="/placeholder.jpg">
-<div class="absolute bottom-2 left-2 bg-inverse-surface/80 text-inverse-on-surface px-2 py-0.5 rounded font-mono font-label-sm text-label-sm">
-              WebP
-            </div>
-<div class="absolute top-2 right-2 bg-surface-container-lowest/80 backdrop-blur-xs px-2 py-0.5 rounded font-label-sm text-label-sm font-semibold text-on-surface">
-              1.2 MB
-            </div>
-</div>
-<!-- Metadata Summary -->
-<div class="mt-space-md">
-<div class="flex items-start justify-between gap-2">
-<h3 class="font-title-sm text-title-sm text-on-surface font-semibold truncate" title="hero_aerobics_stadium.webp">hero_aerobics_stadium.webp</h3>
-<span class="bg-surface-container-high text-on-surface-variant px-2 py-0.5 rounded text-[11px] font-bold uppercase tracking-wider shrink-0">Banner</span>
-</div>
-<p class="font-label-sm text-label-sm text-on-surface-variant mt-1 flex items-center gap-2">
-<span>1920 × 1080</span>
-<span>•</span>
-<span>High-Res</span>
-<span>•</span>
-<span class="text-success font-medium">Home, Aerobics</span>
-</p>
-<div class="mt-space-sm pt-space-xs flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
-<span class="flex items-center gap-1">
-<span class="material-symbols-outlined text-[14px]">link</span>
-                Home Hero &amp; Mania page
-              </span>
-<span class="text-outline group-hover:text-primary transition-colors font-medium">Click to Inspect</span>
-</div>
-</div>
-</div>
-<!-- CARD 4: Corporate Wellness Session -->
-<div class="relative bg-surface-container-lowest rounded-2xl p-space-md shadow-sm hover:shadow-md hover:bg-surface-container-low transition-all duration-200 cursor-pointer group flex flex-col justify-between" data-asset-id="4">
-<div class="w-full h-48 rounded-xl bg-surface-container overflow-hidden relative">
-<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Professional corporate wellness group stretching and yoga workshop inside a modern sunlit executive office conference room in Lusaka Zambia. Corporate team members in branded athletic wear guided by certified Defined Style wellness consultants, clean corporate ambiance, bright natural lighting with royal blue accents." src="/placeholder.jpg">
-<div class="absolute bottom-2 left-2 bg-inverse-surface/80 text-inverse-on-surface px-2 py-0.5 rounded font-mono font-label-sm text-label-sm">
-              WebP
-            </div>
-<div class="absolute top-2 right-2 bg-surface-container-lowest/80 backdrop-blur-xs px-2 py-0.5 rounded font-label-sm text-label-sm font-semibold text-on-surface">
-              650 KB
-            </div>
-</div>
-<!-- Metadata Summary -->
-<div class="mt-space-md">
-<div class="flex items-start justify-between gap-2">
-<h3 class="font-title-sm text-title-sm text-on-surface font-semibold truncate" title="corporate_wellness_session.webp">corporate_wellness_session.webp</h3>
-<span class="bg-surface-container-high text-on-surface-variant px-2 py-0.5 rounded text-[11px] font-bold uppercase tracking-wider shrink-0">Corporate</span>
-</div>
-<p class="font-label-sm text-label-sm text-on-surface-variant mt-1 flex items-center gap-2">
-<span>1200 × 800</span>
-<span>•</span>
-<span>Medium</span>
-<span>•</span>
-<span class="text-success font-medium">Corporate Wellness</span>
-</p>
-<div class="mt-space-sm pt-space-xs flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
-<span class="flex items-center gap-1">
-<span class="material-symbols-outlined text-[14px]">link</span>
-                Wellness Service Page
-              </span>
-<span class="text-outline group-hover:text-primary transition-colors font-medium">Click to Inspect</span>
-</div>
-</div>
-</div>
-</div>
-<!-- Quick CDN Health & Usage Footer -->
-<div class="bg-surface-container-high/60 rounded-2xl p-space-md flex flex-col md:flex-row items-center justify-between gap-space-sm mt-space-sm">
-<div class="flex items-center gap-space-sm">
-<span class="material-symbols-outlined text-primary text-[22px]">cloud_sync</span>
-<span class="font-body-sm text-body-sm text-on-surface">
-            Global CDN caching active on all Supabase endpoints. Images automatically served via edge nodes.
-          </span>
-</div>
-<a class="font-label-sm text-label-sm text-primary font-bold hover:underline shrink-0" href="#">Purge CDN Cache</a>
-</div>
-</div>
-<!-- Right: Asset Inspector & Metadata Editor Drawer (Col 12 -> Col 4) -->
-<div class="col-span-12 xl:col-span-4 bg-surface-container-low rounded-3xl p-space-lg shadow-sm flex flex-col gap-space-lg sticky top-20">
-<!-- Drawer Header -->
-<div class="flex items-center justify-between pb-space-xs">
-<div class="flex items-center gap-space-xs">
-<span class="material-symbols-outlined text-primary text-[22px]">info</span>
-<h2 class="font-title-md text-title-md text-on-surface font-semibold">Asset Details &amp; Metadata</h2>
-</div>
-<span class="font-label-sm text-label-sm bg-success/10 text-success px-2 py-0.5 rounded-full font-bold">Public CDN</span>
-</div>
-<!-- Live Asset Preview Window -->
-<div class="flex flex-col gap-space-xs">
-<div class="w-full h-44 rounded-2xl bg-surface-container-lowest flex items-center justify-center p-space-md shadow-inner relative overflow-hidden group">
-<img alt="Defined Style Brandmark" class="max-h-full max-w-full object-contain" id="inspectorPreviewImg" src="/placeholder.jpg">
-<div class="absolute inset-0 bg-inverse-surface/40 backdrop-blur-xs opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-space-sm">
-<a class="p-space-xs rounded-full bg-surface-container-lowest text-on-surface shadow hover:scale-110 transition-transform" href="https://lh3.googleusercontent.com/aida/ALJJyrCY0Cdevg546lu-fMfRbKlFncFoH5sxpaqMe_0Mogr5SK6Zwr8wl2EMbQE_pNNMkFl3XRXR2F43dtARJmx71T-NwzheS1r1Dtfz043G7sB3SSIVL-0AsdZ_l2eccxOWPbOAWab-aYoNeynXcIVyOZeImMWF4YDx-vU1fGdFSoW2iciJeHZdvVs4GHOTJxu219OHVzc_gerM3KHnf_VfMFH-1F6cESSHjVsRNizN3HrCbYvPg9TVCHfXFT4" target="_blank">
-<span class="material-symbols-outlined text-[18px]">zoom_in</span>
-</a>
-</div>
-</div>
-<!-- File System Specs Table -->
-<div class="grid grid-cols-2 gap-x-space-md gap-y-1 bg-surface-container p-space-md rounded-xl text-on-surface-variant font-label-sm text-label-sm mt-space-xs">
-<div><span class="text-outline">File:</span> <strong class="text-on-surface font-semibold font-mono" id="inspectorFileName">DSF Logo@4x.png</strong></div>
-<div><span class="text-outline">Size:</span> <span class="text-on-surface" id="inspectorFileSize">240.4 KB</span></div>
-<div><span class="text-outline">MIME:</span> <span class="text-on-surface font-mono" id="inspectorFileMime">image/png</span></div>
-<div><span class="text-outline">Dimensions:</span> <span class="text-on-surface" id="inspectorFileDimensions">1820 × 720</span></div>
-<div class="col-span-2"><span class="text-outline">Uploaded:</span> <span class="text-on-surface font-medium" id="inspectorUploadDate">Today at 10:14 AM by Makungo M.</span></div>
-</div>
-</div>
-<!-- Public CDN URL Field with Copy Button -->
-<div class="flex flex-col gap-1">
-<label class="font-label-md text-label-md text-on-surface font-semibold">Supabase Storage CDN URL</label>
-<div class="flex items-center bg-surface-container-lowest rounded-xl p-1 shadow-sm">
-<input class="bg-transparent border-none outline-none font-mono text-[11px] text-on-surface-variant px-space-sm w-full truncate" id="supabaseUrlInput" readonly type="text" value="https://qmbvzyjtsptawpzkbcvf.supabase.co/storage/v1/object/public/dsf-media-prod/branding/DSF-Logo-4x.png">
-<button class="shrink-0 flex items-center gap-1 bg-secondary-container hover:bg-surface-container-high text-on-secondary-fixed px-space-md py-1.5 rounded-lg font-label-sm text-label-sm font-semibold transition-colors" type="button">
-<span class="material-symbols-outlined text-[14px]">content_copy</span>
-<span>Copy</span>
-</button>
-</div>
-</div>
-<!-- Editable Content Form -->
-<form class="flex flex-col gap-space-md">
-<!-- Asset Title -->
-<div class="flex flex-col gap-1">
-<label class="font-label-md text-label-md text-on-surface font-semibold">Asset Title</label>
-<input class="w-full px-space-md py-space-xs rounded-xl bg-surface-container-lowest text-on-surface font-body-sm text-body-sm outline-none shadow-sm focus:ring-2 focus:ring-primary/20 transition-all" type="text" value="Defined Style Primary Corporate Logo">
-</div>
-<!-- Alt Text -->
-<div class="flex flex-col gap-1">
-<div class="flex items-center justify-between">
-<label class="font-label-md text-label-md text-on-surface font-semibold">Alt Text (Accessibility &amp; SEO)</label>
-<span class="font-label-sm text-label-sm text-outline">Recommended</span>
-</div>
-<textarea class="w-full px-space-md py-space-xs rounded-xl bg-surface-container-lowest text-on-surface font-body-sm text-body-sm outline-none shadow-sm focus:ring-2 focus:ring-primary/20 transition-all resize-none" rows="2">Defined Style Health &amp; Fitness Zambia official logo with running silhouette</textarea>
-</div>
-<!-- Caption / Usage Note -->
-<div class="flex flex-col gap-1">
-<label class="font-label-md text-label-md text-on-surface font-semibold">Caption / Usage Note</label>
-<input class="w-full px-space-md py-space-xs rounded-xl bg-surface-container-lowest text-on-surface font-body-sm text-body-sm outline-none shadow-sm focus:ring-2 focus:ring-primary/20 transition-all" type="text" value="Primary dual-color corporate mark">
-</div>
-<!-- Category Dropdown -->
-<div class="flex flex-col gap-1">
-<label class="font-label-md text-label-md text-on-surface font-semibold">CMS Category</label>
-<div class="relative bg-surface-container-lowest rounded-xl shadow-sm">
-<select class="w-full appearance-none bg-transparent px-space-md py-space-xs text-on-surface font-body-sm text-body-sm outline-none cursor-pointer">
-<option selected>Brand Logos</option>
-<option>Hero Banners</option>
-<option>Aerobics Mania</option>
-<option>Corporate Sessions</option>
-<option>Event Posters</option>
-</select>
-<span class="material-symbols-outlined absolute right-space-sm top-1/2 -translate-y-1/2 text-outline pointer-events-none text-[18px]">expand_more</span>
-</div>
-</div>
-<!-- Save Metadata CTA -->
-<button class="w-full mt-space-xs py-space-xs rounded-full bg-primary text-on-primary hover:bg-primary-container font-label-lg text-label-lg font-semibold shadow-sm transition-all" type="submit">
-          Save Metadata
-        </button>
-</form>
-<!-- Storage Operations & Danger Zone -->
-<div class="pt-space-md flex flex-col gap-space-xs">
-<p class="font-label-sm text-label-sm uppercase tracking-wider text-outline font-semibold mb-1">Asset Actions</p>
-<div class="grid grid-cols-2 gap-space-xs">
-<button class="flex items-center justify-center gap-space-xs py-space-xs px-space-sm rounded-xl bg-surface-container-highest hover:bg-surface-container text-on-surface font-label-md text-label-md transition-colors" type="button">
-<span class="material-symbols-outlined text-[16px]">sync</span>
-<span>Replace Asset</span>
-</button>
-<button class="flex items-center justify-center gap-space-xs py-space-xs px-space-sm rounded-xl bg-surface-container-highest hover:bg-surface-container text-on-surface font-label-md text-label-md transition-colors" type="button">
-<span class="material-symbols-outlined text-[16px]">download</span>
-<span>Download</span>
-</button>
-</div>
-<!-- Danger Delete Button -->
-<button class="w-full mt-space-xs flex items-center justify-center gap-space-xs py-space-xs px-space-sm rounded-xl bg-error-container/60 hover:bg-error-container text-on-error-container font-label-md text-label-md font-semibold transition-colors" type="button">
-<span class="material-symbols-outlined text-[18px]">delete_forever</span>
-<span>Delete from Storage</span>
-</button>
-</div>
-</div>
-</div>
-<!-- Interactive JavaScript for CMS Selection & Quick Search Feedback -->
+interface MediaItem {
+  id: number
+  filename: string
+  url: string
+  content_type: string
+  size_bytes: number | null
+  folder: string
+  alt_text: string | null
+  created_at: string
+}
 
-</div>`
+const FOLDERS = ['general', 'events', 'news', 'team', 'partners', 'backgrounds']
 
-export default function MediaLibraryPage() {
+function fmtSize(bytes: number | null) {
+  if (!bytes) return ''
+  if (bytes < 1024) return `${bytes} B`
+  if (bytes < 1048576) return `${(bytes / 1024).toFixed(1)} KB`
+  return `${(bytes / 1048576).toFixed(1)} MB`
+}
+
+export default function MediaPage() {
+  const [items, setItems] = useState<MediaItem[]>([])
+  const [loading, setLoading] = useState(true)
+  const [uploading, setUploading] = useState(false)
+  const [uploadError, setUploadError] = useState('')
+  const [dragging, setDragging] = useState(false)
+  const [folder, setFolder] = useState('general')
+  const [filterFolder, setFilterFolder] = useState('all')
+  const [copied, setCopied] = useState<number | null>(null)
+  const inputRef = useRef<HTMLInputElement>(null)
+
+  const load = () => {
+    setLoading(true)
+    fetch('/api/media')
+      .then(r => r.json())
+      .then(d => { setItems(Array.isArray(d) ? d : []); setLoading(false) })
+      .catch(() => setLoading(false))
+  }
+  useEffect(() => { load() }, [])
+
+  const uploadFile = async (file: File) => {
+    setUploading(true); setUploadError('')
+    const form = new FormData()
+    form.append('file', file)
+    form.append('folder', folder)
+    const res = await fetch('/api/media', { method: 'POST', body: form })
+    const json = await res.json()
+    setUploading(false)
+    if (!res.ok) { setUploadError(json.error || 'Upload failed'); return }
+    load()
+  }
+
+  const handleFiles = (files: FileList | null) => {
+    if (!files || files.length === 0) return
+    uploadFile(files[0])
+  }
+
+  const handleDrop = (e: React.DragEvent) => {
+    e.preventDefault(); setDragging(false)
+    handleFiles(e.dataTransfer.files)
+  }
+
+  const handleDelete = async (id: number) => {
+    if (!confirm('Delete this media item? The file URL will stop working.')) return
+    await fetch(`/api/media/${id}`, { method: 'DELETE' })
+    setItems(prev => prev.filter(i => i.id !== id))
+  }
+
+  const copyUrl = (item: MediaItem) => {
+    navigator.clipboard.writeText(item.url)
+    setCopied(item.id)
+    setTimeout(() => setCopied(null), 2000)
+  }
+
+  const displayed = filterFolder === 'all' ? items : items.filter(i => i.folder === filterFolder)
+  const totalSize = items.reduce((acc, i) => acc + (i.size_bytes || 0), 0)
+
   return (
-    <div
-      className="flex flex-col w-full pb-6"
-      dangerouslySetInnerHTML={{ __html: html }}
-    />
+    <div className="p-6 lg:p-8 max-w-6xl">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+        <div>
+          <h1 className="text-display-sm font-display-sm text-on-surface">Media Library</h1>
+          <p className="text-body-md text-on-surface-variant mt-1">
+            {items.length} file{items.length !== 1 ? 's' : ''} · {fmtSize(totalSize)} used · stored on Cloudflare R2
+          </p>
+        </div>
+        <button onClick={() => inputRef.current?.click()}
+          className="flex items-center gap-2 px-4 py-2 rounded-xl bg-primary text-on-primary font-semibold text-label-lg hover:bg-primary/90 transition-colors shrink-0">
+          <span className="material-symbols-outlined text-[20px]">cloud_upload</span>
+          Upload New Media
+        </button>
+      </div>
+
+      {/* Upload zone */}
+      <div
+        onDragOver={e => { e.preventDefault(); setDragging(true) }}
+        onDragLeave={() => setDragging(false)}
+        onDrop={handleDrop}
+        onClick={() => !uploading && inputRef.current?.click()}
+        className={`mb-6 rounded-2xl border-2 border-dashed p-8 text-center cursor-pointer transition-all ${dragging ? 'border-primary bg-primary/5' : 'border-outline-variant hover:border-primary/40 hover:bg-surface-container'}`}>
+        <input ref={inputRef} type="file" accept="image/*" className="hidden" onChange={e => handleFiles(e.target.files)} />
+        {uploading ? (
+          <div className="flex flex-col items-center gap-3 text-on-surface-variant">
+            <span className="material-symbols-outlined animate-spin text-[36px] text-primary">progress_activity</span>
+            <p className="text-body-md">Uploading…</p>
+          </div>
+        ) : (
+          <div className="flex flex-col items-center gap-3 text-on-surface-variant">
+            <span className="material-symbols-outlined text-[36px] text-outline">cloud_upload</span>
+            <div>
+              <p className="text-body-md font-medium text-on-surface">Drop an image here or click to browse</p>
+              <p className="text-label-sm mt-1">JPEG, PNG, WebP, GIF, SVG · max 10 MB</p>
+            </div>
+            <div className="flex items-center gap-2 mt-1">
+              <label className="text-label-sm text-on-surface-variant">Upload to:</label>
+              <select value={folder} onChange={e => { e.stopPropagation(); setFolder(e.target.value) }}
+                className="px-3 py-1.5 rounded-lg border border-outline bg-surface text-label-sm focus:outline-none focus:ring-2 focus:ring-primary"
+                onClick={e => e.stopPropagation()}>
+                {FOLDERS.map(f => <option key={f} value={f}>{f}</option>)}
+              </select>
+            </div>
+          </div>
+        )}
+        {uploadError && <p className="mt-3 text-error text-body-sm">{uploadError}</p>}
+      </div>
+
+      {/* Folder filter */}
+      <div className="flex items-center gap-2 p-1 rounded-xl bg-surface-container mb-5 w-fit overflow-x-auto">
+        {(['all', ...FOLDERS] as const).map(f => (
+          <button key={f} onClick={() => setFilterFolder(f)}
+            className={`px-4 py-1.5 rounded-lg text-label-md whitespace-nowrap transition-colors ${filterFolder === f ? 'bg-surface-container-lowest text-primary shadow-sm font-semibold' : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high'}`}>
+            {f === 'all' ? `All (${items.length})` : `${f} (${items.filter(i => i.folder === f).length})`}
+          </button>
+        ))}
+      </div>
+
+      {loading ? (
+        <div className="text-on-surface-variant text-body-md flex items-center gap-2">
+          <span className="material-symbols-outlined animate-spin text-[20px]">progress_activity</span>Loading…
+        </div>
+      ) : displayed.length === 0 ? (
+        <div className="text-center py-16 text-on-surface-variant">
+          <span className="material-symbols-outlined text-[48px] mb-3 block">perm_media</span>
+          <p className="text-body-lg">No media yet. Upload your first image.</p>
+        </div>
+      ) : (
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+          {displayed.map(item => (
+            <div key={item.id} className="group relative bg-surface-container rounded-xl overflow-hidden">
+              <div className="aspect-square bg-surface-container-high overflow-hidden">
+                {item.content_type === 'image/svg+xml' ? (
+                  <div className="w-full h-full flex items-center justify-center">
+                    <img src={item.url} alt={item.alt_text || item.filename} className="w-3/4 h-3/4 object-contain" />
+                  </div>
+                ) : (
+                  <img src={item.url} alt={item.alt_text || item.filename} className="w-full h-full object-cover" loading="lazy" />
+                )}
+              </div>
+              <div className="p-2">
+                <p className="text-label-sm text-on-surface truncate">{item.filename}</p>
+                <p className="text-label-sm text-on-surface-variant">{fmtSize(item.size_bytes)} · {item.folder}</p>
+              </div>
+              <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
+                <button onClick={() => copyUrl(item)}
+                  className={`p-2 rounded-lg ${copied === item.id ? 'bg-success text-white' : 'bg-white/20 text-white hover:bg-white/30'} transition-colors`}
+                  title="Copy URL">
+                  <span className="material-symbols-outlined text-[20px]">{copied === item.id ? 'check' : 'content_copy'}</span>
+                </button>
+                <a href={item.url} target="_blank" rel="noreferrer"
+                  className="p-2 rounded-lg bg-white/20 text-white hover:bg-white/30 transition-colors" title="Open in new tab">
+                  <span className="material-symbols-outlined text-[20px]">open_in_new</span>
+                </a>
+                <button onClick={() => handleDelete(item.id)}
+                  className="p-2 rounded-lg bg-error/80 text-white hover:bg-error transition-colors" title="Delete">
+                  <span className="material-symbols-outlined text-[20px]">delete</span>
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
   )
 }
