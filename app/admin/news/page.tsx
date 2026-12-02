@@ -174,7 +174,7 @@ const html = `<div class="flex flex-col w-full gap-space-lg">
 <div class="p-space-md flex flex-col gap-space-sm bg-surface-container-lowest">
 <div class="flex items-center gap-space-sm">
 <input class="w-4 h-4 rounded accent-primary-container flex-shrink-0" type="checkbox">
-<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-semibold">Aerobics Mania</span>
+<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-semibold whitespace-nowrap">Aerobics Mania</span>
 <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary-container/15 text-primary-container font-label-sm text-label-sm font-bold ml-auto"><span class="material-symbols-outlined text-[14px]">schedule</span>Scheduled</span>
 </div>
 <div class="flex gap-space-md">
@@ -186,9 +186,9 @@ const html = `<div class="flex flex-col w-full gap-space-lg">
 </div>
 </div>
 <div class="flex items-center justify-between pt-space-xs border-t border-surface-container">
-<div class="flex items-center gap-space-xs">
-<div class="w-7 h-7 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-label-sm text-label-sm font-bold">MM</div>
-<div class="flex flex-col"><span class="font-label-md text-label-md text-on-surface font-medium leading-none">Makungo Muyembe</span><span class="font-label-sm text-label-sm text-outline">Admin • Queued for 09:00</span></div>
+<div class="flex items-center gap-space-xs flex-1 min-w-0">
+<div class="w-7 h-7 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-label-sm text-label-sm font-bold flex-shrink-0">MM</div>
+<div class="flex flex-col min-w-0"><span class="font-label-md text-label-md text-on-surface font-medium leading-none truncate">Makungo Muyembe</span><span class="font-label-sm text-label-sm text-outline truncate">Admin • Queued for 09:00</span></div>
 </div>
 <div class="inline-flex items-center gap-1">
 <button class="p-1.5 rounded-full hover:bg-surface-container-high text-on-surface-variant" title="Edit"><span class="material-symbols-outlined text-[18px]">edit</span></button>
@@ -202,7 +202,7 @@ const html = `<div class="flex flex-col w-full gap-space-lg">
 <div class="p-space-md flex flex-col gap-space-sm bg-surface-container-lowest">
 <div class="flex items-center gap-space-sm">
 <input class="w-4 h-4 rounded accent-primary-container flex-shrink-0" type="checkbox">
-<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-semibold">Corporate Wellness</span>
+<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-semibold whitespace-nowrap">Corporate Wellness</span>
 <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success/15 text-success font-label-sm text-label-sm font-bold ml-auto"><span class="material-symbols-outlined text-[14px]">check_circle</span>Published</span>
 </div>
 <div class="flex gap-space-md">
@@ -214,9 +214,9 @@ const html = `<div class="flex flex-col w-full gap-space-lg">
 </div>
 </div>
 <div class="flex items-center justify-between pt-space-xs border-t border-surface-container">
-<div class="flex items-center gap-space-xs">
-<div class="w-7 h-7 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-label-sm text-label-sm font-bold">ET</div>
-<div class="flex flex-col"><span class="font-label-md text-label-md text-on-surface font-medium leading-none">Editorial Team</span><span class="font-label-sm text-label-sm text-outline">Contributor • 12,480 reads</span></div>
+<div class="flex items-center gap-space-xs flex-1 min-w-0">
+<div class="w-7 h-7 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-label-sm text-label-sm font-bold flex-shrink-0">ET</div>
+<div class="flex flex-col min-w-0"><span class="font-label-md text-label-md text-on-surface font-medium leading-none truncate">Editorial Team</span><span class="font-label-sm text-label-sm text-outline truncate">Contributor • 12,480 reads</span></div>
 </div>
 <div class="inline-flex items-center gap-1">
 <button class="p-1.5 rounded-full hover:bg-surface-container-high text-on-surface-variant" title="Edit"><span class="material-symbols-outlined text-[18px]">edit</span></button>
@@ -230,7 +230,7 @@ const html = `<div class="flex flex-col w-full gap-space-lg">
 <div class="p-space-md flex flex-col gap-space-sm bg-surface-container-lowest">
 <div class="flex items-center gap-space-sm">
 <input class="w-4 h-4 rounded accent-primary-container flex-shrink-0" type="checkbox">
-<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm font-semibold">Events &amp; Marathons</span>
+<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm font-semibold whitespace-nowrap">Events &amp; Marathons</span>
 <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success/15 text-success font-label-sm text-label-sm font-bold ml-auto"><span class="material-symbols-outlined text-[14px]">check_circle</span>Published</span>
 </div>
 <div class="flex gap-space-md">
@@ -242,9 +242,9 @@ const html = `<div class="flex flex-col w-full gap-space-lg">
 </div>
 </div>
 <div class="flex items-center justify-between pt-space-xs border-t border-surface-container">
-<div class="flex items-center gap-space-xs">
-<div class="w-7 h-7 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-label-sm text-label-sm font-bold">MM</div>
-<div class="flex flex-col"><span class="font-label-md text-label-md text-on-surface font-medium leading-none">Makungo Muyembe</span><span class="font-label-sm text-label-sm text-outline">Admin • 24,310 reads</span></div>
+<div class="flex items-center gap-space-xs flex-1 min-w-0">
+<div class="w-7 h-7 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-label-sm text-label-sm font-bold flex-shrink-0">MM</div>
+<div class="flex flex-col min-w-0"><span class="font-label-md text-label-md text-on-surface font-medium leading-none truncate">Makungo Muyembe</span><span class="font-label-sm text-label-sm text-outline truncate">Admin • 24,310 reads</span></div>
 </div>
 <div class="inline-flex items-center gap-1">
 <button class="p-1.5 rounded-full hover:bg-surface-container-high text-on-surface-variant" title="Edit"><span class="material-symbols-outlined text-[18px]">edit</span></button>
@@ -258,7 +258,7 @@ const html = `<div class="flex flex-col w-full gap-space-lg">
 <div class="p-space-md flex flex-col gap-space-sm bg-surface-container-lowest">
 <div class="flex items-center gap-space-sm">
 <input class="w-4 h-4 rounded accent-primary-container flex-shrink-0" type="checkbox">
-<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold">Community Activities</span>
+<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold whitespace-nowrap">Community Activities</span>
 <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-warning/15 text-warning font-label-sm text-label-sm font-bold ml-auto"><span class="material-symbols-outlined text-[14px]">pending</span>Draft</span>
 </div>
 <div class="flex gap-space-md">
@@ -270,9 +270,9 @@ const html = `<div class="flex flex-col w-full gap-space-lg">
 </div>
 </div>
 <div class="flex items-center justify-between pt-space-xs border-t border-surface-container">
-<div class="flex items-center gap-space-xs">
-<div class="w-7 h-7 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-label-sm text-label-sm font-bold">ET</div>
-<div class="flex flex-col"><span class="font-label-md text-label-md text-on-surface font-medium leading-none">Editorial Team</span><span class="font-label-sm text-label-sm text-outline">Writer • Unpublished</span></div>
+<div class="flex items-center gap-space-xs flex-1 min-w-0">
+<div class="w-7 h-7 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-label-sm text-label-sm font-bold flex-shrink-0">ET</div>
+<div class="flex flex-col min-w-0"><span class="font-label-md text-label-md text-on-surface font-medium leading-none truncate">Editorial Team</span><span class="font-label-sm text-label-sm text-outline truncate">Writer • Unpublished</span></div>
 </div>
 <div class="inline-flex items-center gap-1">
 <button class="p-1.5 rounded-full hover:bg-surface-container-high text-on-surface-variant" title="Edit"><span class="material-symbols-outlined text-[18px]">edit</span></button>

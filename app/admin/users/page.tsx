@@ -160,7 +160,33 @@ const html = `<div class="flex flex-col w-full">
 </div>
 </div>
 <!-- Users Table -->
-<div class="overflow-x-auto rounded-xl bg-surface-container-low/50">
+<!-- Mobile User Cards (md:hidden) -->
+<div class="md:hidden flex flex-col divide-y divide-surface-container-highest rounded-xl bg-surface-container-low/50 overflow-hidden">
+<div class="p-space-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-title-sm text-title-sm font-bold shadow-sm">MM</div>
+<div class="flex flex-col"><span class="font-title-sm text-title-sm text-on-surface font-semibold flex items-center gap-1.5">Makungo Muyembe <span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: 'FILL' 1;">verified</span></span><span class="font-body-sm text-body-sm text-outline">Executive Director &amp; Lead</span></div>
+</div>
+<button class="p-2 rounded-full hover:bg-surface-container-high text-on-surface-variant"><span class="material-symbols-outlined text-[20px]">more_vert</span></button>
+</div>
+<div class="grid grid-cols-2 gap-space-sm">
+<div class="flex flex-col gap-0.5 bg-surface-container rounded-lg p-space-sm">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Role</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary/10 text-primary font-label-sm text-label-sm font-semibold w-fit"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span>Super Administrator</span>
+</div>
+<div class="flex flex-col gap-0.5 bg-surface-container rounded-lg p-space-sm">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Status</span>
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-surface-container text-success font-label-sm text-label-sm font-semibold w-fit"><span class="w-2 h-2 rounded-full bg-success"></span>Active</span>
+</div>
+</div>
+<div class="flex flex-col gap-0.5">
+<div class="flex items-center gap-1.5 font-body-sm text-body-sm text-on-surface"><span class="material-symbols-outlined text-[16px] text-outline">mail</span><span>makungo@definedstyle.co.zm</span></div>
+<div class="flex items-center gap-1.5 font-body-sm text-body-sm text-outline"><span class="material-symbols-outlined text-[16px] text-outline">schedule</span><span>Last login: Today, 10:14 AM — Lusaka Central (102.148.x)</span></div>
+</div>
+</div>
+</div>
+<div class="hidden md:block overflow-x-auto rounded-xl bg-surface-container-low/50">
 <table class="w-full text-left border-collapse">
 <thead>
 <tr class="bg-surface-container-high text-on-surface-variant font-label-md text-label-md uppercase tracking-wider">

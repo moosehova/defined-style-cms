@@ -271,7 +271,44 @@ const html = `<div class="flex flex-col w-full">
 </select>
 </div>
 <!-- Table Container -->
-<div class="overflow-x-auto rounded-xl bg-surface-container">
+<!-- Mobile Participant Cards (md:hidden) -->
+<div class="md:hidden flex flex-col divide-y divide-surface-container-highest rounded-xl bg-surface-container overflow-hidden">
+<div class="p-space-sm flex flex-col gap-2">
+<div class="flex items-center justify-between py-1.5 px-1">
+<div class="flex flex-col"><span class="font-label-md text-label-md text-on-surface font-semibold">Chileshe Mwewa</span><span class="font-label-sm text-label-sm text-outline">Lusaka • Woodlands Gym</span></div>
+<div class="flex items-center gap-2"><span class="px-2 py-0.5 rounded-full bg-success/15 text-success font-label-sm text-label-sm font-semibold inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-success"></span>Confirmed</span><button class="p-1 rounded-lg hover:bg-surface-container-highest text-primary"><span class="material-symbols-outlined text-[18px]">visibility</span></button></div>
+</div>
+<div class="flex items-center gap-2 text-label-sm font-label-sm text-outline px-1"><span class="material-symbols-outlined text-[14px]">phone</span><span>+260 97 741 8920</span><span class="text-outline">•</span><span>chileshe.m@zamtel.zm</span></div>
+</div>
+<div class="p-space-sm flex flex-col gap-2">
+<div class="flex items-center justify-between py-1.5 px-1">
+<div class="flex flex-col"><span class="font-label-md text-label-md text-on-surface font-semibold">Mutale Nkonde</span><span class="font-label-sm text-label-sm text-outline">Lusaka • Independent</span></div>
+<div class="flex items-center gap-2"><span class="px-2 py-0.5 rounded-full bg-success/15 text-success font-label-sm text-label-sm font-semibold inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-success"></span>Confirmed</span><button class="p-1 rounded-lg hover:bg-surface-container-highest text-primary"><span class="material-symbols-outlined text-[18px]">visibility</span></button></div>
+</div>
+<div class="flex items-center gap-2 text-label-sm font-label-sm text-outline px-1"><span class="material-symbols-outlined text-[14px]">phone</span><span>+260 96 612 0044</span><span class="text-outline">•</span><span>mnkonde@gmail.com</span></div>
+</div>
+<div class="p-space-sm flex flex-col gap-2">
+<div class="flex items-center justify-between py-1.5 px-1">
+<div class="flex flex-col"><span class="font-label-md text-label-md text-on-surface font-semibold">Kabwe Bwalya</span><span class="font-label-sm text-label-sm text-outline">Copperbelt • Ndola Run Club</span></div>
+<div class="flex items-center gap-2"><span class="px-2 py-0.5 rounded-full bg-success/15 text-success font-label-sm text-label-sm font-semibold inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-success"></span>Confirmed</span><button class="p-1 rounded-lg hover:bg-surface-container-highest text-primary"><span class="material-symbols-outlined text-[18px]">visibility</span></button></div>
+</div>
+<div class="flex items-center gap-2 text-label-sm font-label-sm text-outline px-1"><span class="material-symbols-outlined text-[14px]">phone</span><span>+260 95 588 3192</span><span class="text-outline">•</span><span>kabwe.b@outlook.com</span></div>
+</div>
+<div class="p-space-sm flex flex-col gap-2">
+<div class="flex items-center justify-between py-1.5 px-1">
+<div class="flex flex-col"><span class="font-label-md text-label-md text-on-surface font-semibold">Thandiwe Zulu</span><span class="font-label-sm text-label-sm text-outline">Lusaka • Rhodes Park Club</span></div>
+<div class="flex items-center gap-2"><span class="px-2 py-0.5 rounded-full bg-success/15 text-success font-label-sm text-label-sm font-semibold inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-success"></span>Confirmed</span><button class="p-1 rounded-lg hover:bg-surface-container-highest text-primary"><span class="material-symbols-outlined text-[18px]">visibility</span></button></div>
+</div>
+<div class="flex items-center gap-2 text-label-sm font-label-sm text-outline px-1"><span class="material-symbols-outlined text-[14px]">phone</span><span>+260 97 329 1104</span><span class="text-outline">•</span><span>tzulu@mtn.zm</span></div>
+</div>
+<div class="p-space-sm flex flex-col gap-2">
+<div class="flex items-center justify-between py-1.5 px-1">
+<div class="flex flex-col"><span class="font-label-md text-label-md text-on-surface font-semibold">Lombe Sinkala</span><span class="font-label-sm text-label-sm text-outline">Lusaka • UNZA Wellness</span></div>
+<div class="flex items-center gap-2"><span class="px-2 py-0.5 rounded-full bg-success/15 text-success font-label-sm text-label-sm font-semibold inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-success"></span>Confirmed</span><button class="p-1 rounded-lg hover:bg-surface-container-highest text-primary"><span class="material-symbols-outlined text-[18px]">visibility</span></button></div>
+</div>
+</div>
+</div>
+<div class="hidden md:block overflow-x-auto rounded-xl bg-surface-container">
 <table class="w-full text-left font-body-sm text-body-sm">
 <thead class="bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">
 <tr>
@@ -581,7 +618,28 @@ const html = `<div class="flex flex-col w-full">
 </select>
 </div>
 </div>
-<div class="overflow-x-auto rounded-xl bg-surface-container">
+<!-- Mobile Ticket Cards (md:hidden) -->
+<div class="md:hidden flex flex-col divide-y divide-surface-container-highest rounded-xl bg-surface-container overflow-hidden">
+<div class="p-space-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between"><span class="font-mono text-primary font-semibold font-label-md text-label-md">#AM26-0842</span><span class="px-2 py-0.5 rounded-full bg-success/15 text-success font-label-sm text-label-sm font-semibold inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-success"></span>Confirmed</span></div>
+<div class="flex flex-col gap-0.5"><span class="font-title-sm text-title-sm text-on-surface font-semibold">Chileshe Mwewa</span><span class="font-label-sm text-label-sm text-outline">Lusaka (Woodlands) • Today, 09:14 CAT</span></div>
+<div class="flex items-center gap-space-md text-label-sm font-label-sm text-outline"><span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">phone</span>+260 97 741 8920</span><span>chileshe.m@zamtel.zm</span></div>
+<div class="self-end"><button class="p-1 text-primary hover:bg-surface-container-highest rounded-lg"><span class="material-symbols-outlined text-[18px]">more_vert</span></button></div>
+</div>
+<div class="p-space-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between"><span class="font-mono text-primary font-semibold font-label-md text-label-md">#AM26-0841</span><span class="px-2 py-0.5 rounded-full bg-success/15 text-success font-label-sm text-label-sm font-semibold inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-success"></span>Confirmed</span></div>
+<div class="flex flex-col gap-0.5"><span class="font-title-sm text-title-sm text-on-surface font-semibold">Mutale Nkonde</span><span class="font-label-sm text-label-sm text-outline">Lusaka (Kabulonga) • Today, 08:52 CAT</span></div>
+<div class="flex items-center gap-space-md text-label-sm font-label-sm text-outline"><span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">phone</span>+260 96 612 0044</span><span>mnkonde@gmail.com</span></div>
+<div class="self-end"><button class="p-1 text-primary hover:bg-surface-container-highest rounded-lg"><span class="material-symbols-outlined text-[18px]">more_vert</span></button></div>
+</div>
+<div class="p-space-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between"><span class="font-mono text-primary font-semibold font-label-md text-label-md">#AM26-0840</span><span class="px-2 py-0.5 rounded-full bg-success/15 text-success font-label-sm text-label-sm font-semibold inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-success"></span>Confirmed</span></div>
+<div class="flex flex-col gap-0.5"><span class="font-title-sm text-title-sm text-on-surface font-semibold">Kabwe Bwalya</span><span class="font-label-sm text-label-sm text-outline">Ndola (Copperbelt) • Yesterday, 21:04 CAT</span></div>
+<div class="flex items-center gap-space-md text-label-sm font-label-sm text-outline"><span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">phone</span>+260 95 588 3192</span><span>kabwe.b@outlook.com</span></div>
+<div class="self-end"><button class="p-1 text-primary hover:bg-surface-container-highest rounded-lg"><span class="material-symbols-outlined text-[18px]">more_vert</span></button></div>
+</div>
+</div>
+<div class="hidden md:block overflow-x-auto rounded-xl bg-surface-container">
 <table class="w-full text-left font-body-sm text-body-sm">
 <thead class="bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">
 <tr>

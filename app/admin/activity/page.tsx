@@ -162,7 +162,76 @@ const html = `<div class="flex flex-col w-full">
 </div>
 </div>
 <!-- Main Responsive Table -->
-<div class="overflow-x-auto">
+<!-- Mobile Audit Cards (md:hidden) -->
+<div class="md:hidden flex flex-col divide-y divide-surface-container-highest rounded-xl bg-surface-container-lowest overflow-hidden">
+<!-- Audit Card 1: Login -->
+<div class="p-space-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex flex-col"><span class="font-title-sm text-title-sm text-on-surface font-semibold">Today 10:14 CAT</span><span class="font-label-sm text-label-sm text-outline">18 May 2024 • 08:14 UTC</span></div>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-semibold"><span class="material-symbols-outlined text-[14px]">login</span>Login</span>
+</div>
+<div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold font-label-sm text-label-sm">MM</div><div class="flex flex-col"><span class="font-title-sm text-title-sm text-on-surface font-semibold">Makungo Muyembe</span><span class="font-label-sm text-label-sm text-primary font-medium">Super Admin</span></div></div>
+<div class="flex flex-col gap-0.5 bg-surface-container rounded-lg p-space-sm">
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Admin Workstation</span>
+<span class="font-label-sm text-label-sm text-outline">Authenticated session established</span>
+<span class="font-label-sm text-label-sm text-outline font-mono">102.148.16.24 (2FA: OK)</span>
+</div>
+<div class="flex items-center justify-between"><span class="font-label-sm text-label-sm text-outline">Lusaka Secure Node</span><button class="p-1 rounded hover:bg-surface-container text-outline hover:text-primary" title="Inspect Hash"><span class="material-symbols-outlined text-[18px]">fingerprint</span></button></div>
+</div>
+<!-- Audit Card 2: Content Published -->
+<div class="p-space-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex flex-col"><span class="font-title-sm text-title-sm text-on-surface font-semibold">Today 10:02 CAT</span><span class="font-label-sm text-label-sm text-outline">18 May 2024 • 08:02 UTC</span></div>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-fixed font-label-sm text-label-sm font-semibold"><span class="material-symbols-outlined text-[14px]">check_circle</span>Published</span>
+</div>
+<div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold font-label-sm text-label-sm">MM</div><div class="flex flex-col"><span class="font-title-sm text-title-sm text-on-surface font-semibold">Makungo Muyembe</span><span class="font-label-sm text-label-sm text-primary font-medium">Super Admin</span></div></div>
+<div class="flex flex-col gap-0.5 bg-surface-container rounded-lg p-space-sm">
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Website Settings — contact-page-settings</span>
+<span class="font-label-sm text-label-sm text-outline">Updated official public helpline and contact dispatch desk</span>
+</div>
+<div class="flex items-center justify-between"><span class="font-label-sm text-label-sm text-outline">Verified CMS Console</span><button class="p-1 rounded hover:bg-surface-container text-outline hover:text-primary" title="Inspect Hash"><span class="material-symbols-outlined text-[18px]">fingerprint</span></button></div>
+</div>
+<!-- Audit Card 3: Content Edited -->
+<div class="p-space-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex flex-col"><span class="font-title-sm text-title-sm text-on-surface font-semibold">Yesterday 16:45 CAT</span><span class="font-label-sm text-label-sm text-outline">17 May 2024 • 14:45 UTC</span></div>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm font-semibold"><span class="material-symbols-outlined text-[14px]">edit_note</span>Content Edited</span>
+</div>
+<div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold font-label-sm text-label-sm">MM</div><div class="flex flex-col"><span class="font-title-sm text-title-sm text-on-surface font-semibold">Makungo Muyembe</span><span class="font-label-sm text-label-sm text-primary font-medium">Super Admin</span></div></div>
+<div class="flex flex-col gap-0.5 bg-surface-container rounded-lg p-space-sm">
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Page Editor: About Us — /about-defined-style</span>
+<span class="font-label-sm text-label-sm text-outline">Updated founder ethos narrative block (v1.2) • +124 words / -38 words</span>
+</div>
+<div class="flex items-center justify-between"><span class="font-label-sm text-label-sm text-outline">Staged to Draft</span><button class="p-1 rounded hover:bg-surface-container text-outline hover:text-primary" title="Inspect Hash"><span class="material-symbols-outlined text-[18px]">fingerprint</span></button></div>
+</div>
+<!-- Audit Card 4: Media Uploaded -->
+<div class="p-space-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex flex-col"><span class="font-title-sm text-title-sm text-on-surface font-semibold">Yesterday 14:20 CAT</span><span class="font-label-sm text-label-sm text-outline">17 May 2024 • 12:20 UTC</span></div>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-semibold"><span class="material-symbols-outlined text-[14px]">cloud_upload</span>Media Uploaded</span>
+</div>
+<div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold font-label-sm text-label-sm">MM</div><div class="flex flex-col"><span class="font-title-sm text-title-sm text-on-surface font-semibold">Makungo Muyembe</span><span class="font-label-sm text-label-sm text-primary font-medium">Super Admin</span></div></div>
+<div class="flex flex-col gap-0.5 bg-surface-container rounded-lg p-space-sm">
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Media Library — PNG 1200×480</span>
+<span class="font-label-sm text-label-sm text-outline">DSF Logo@4x.png • SHA256: e8b9c4f... (2.4 MB)</span>
+</div>
+<div class="flex items-center justify-between"><span class="font-label-sm text-label-sm text-outline">Storage: brand-assets</span><button class="p-1 rounded hover:bg-surface-container text-outline hover:text-primary" title="Inspect Hash"><span class="material-symbols-outlined text-[18px]">fingerprint</span></button></div>
+</div>
+<!-- Audit Card 5: Schema Initialized -->
+<div class="p-space-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex flex-col"><span class="font-title-sm text-title-sm text-on-surface font-semibold">3 days ago</span><span class="font-label-sm text-label-sm text-outline">15 May 2024 • 06:00 UTC</span></div>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm font-semibold"><span class="material-symbols-outlined text-[14px]">database</span>Schema Init</span>
+</div>
+<div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded-full bg-surface-container-high text-on-surface flex items-center justify-center"><span class="material-symbols-outlined text-[16px]">dns</span></div><div class="flex flex-col"><span class="font-title-sm text-title-sm text-on-surface font-semibold">System Architecture</span><span class="font-label-sm text-label-sm text-outline font-medium">Genesis Daemon</span></div></div>
+<div class="flex flex-col gap-0.5 bg-surface-container rounded-lg p-space-sm">
+<span class="font-body-sm text-body-sm text-on-surface font-medium">PostgreSQL — prod-db-zambia-01</span>
+<span class="font-label-sm text-label-sm text-outline">Core tables + RLS policies active • Migration: 20240515_001_init</span>
+</div>
+<div class="flex items-center justify-between"><span class="font-label-sm text-label-sm text-outline">Supabase Primary Node</span><button class="p-1 rounded hover:bg-surface-container text-outline hover:text-primary" title="Inspect Hash"><span class="material-symbols-outlined text-[18px]">fingerprint</span></button></div>
+</div>
+</div>
+<div class="hidden md:block overflow-x-auto">
 <table class="w-full text-left font-body-sm text-body-sm text-on-surface border-collapse">
 <thead>
 <tr class="bg-surface-container-high/40 text-outline font-label-sm text-label-sm uppercase tracking-wider select-none">
