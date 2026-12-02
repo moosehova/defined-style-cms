@@ -275,28 +275,28 @@ export default function SettingsPage() {
           {/* Global SEO */}
           {(activeTab === 'seo') && (
             <section className="p-6 rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col gap-6">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <span className="material-symbols-outlined text-primary text-[24px]">search</span>
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div className="flex items-start gap-3">
+                  <span className="material-symbols-outlined text-primary text-[24px] shrink-0 mt-0.5">search</span>
                   <div>
                     <h2 className="text-title-lg font-semibold text-on-surface">Global SEO &amp; Social Graph Engine</h2>
                     <p className="text-body-sm text-on-surface-variant">Default fallback meta tags for search engines and rich preview cards on WhatsApp, LinkedIn &amp; Facebook.</p>
                   </div>
                 </div>
-                <span className="px-3 py-1 rounded-full bg-surface-container-high text-on-surface text-label-sm font-semibold">Lighthouse 98/100</span>
+                <span className="px-3 py-1 rounded-full bg-surface-container-high text-on-surface text-label-sm font-semibold self-start sm:self-auto shrink-0">Lighthouse 98/100</span>
               </div>
               <div className="flex flex-col gap-1.5">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-x-2">
                   <label className="text-label-md text-on-surface-variant font-medium">Default Meta Title Template</label>
-                  <span className="text-label-sm text-outline">{(settings.meta_title || '').length} / 70 optimal characters</span>
+                  <span className="text-label-sm text-outline shrink-0">{(settings.meta_title || '').length} / 70 optimal characters</span>
                 </div>
                 <input type="text" value={settings.meta_title || ''} onChange={e => update('meta_title', e.target.value)}
                   className="w-full px-4 py-2.5 rounded-xl bg-surface-container-low text-on-surface text-body-md outline-none focus:bg-surface-container-highest transition-colors shadow-inner font-medium" />
               </div>
               <div className="flex flex-col gap-1.5">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-x-2">
                   <label className="text-label-md text-on-surface-variant font-medium">Default Meta Description</label>
-                  <span className="text-label-sm text-outline">{(settings.meta_description || '').length} / 160 optimal characters</span>
+                  <span className="text-label-sm text-outline shrink-0">{(settings.meta_description || '').length} / 160 optimal characters</span>
                 </div>
                 <textarea rows={3} value={settings.meta_description || ''} onChange={e => update('meta_description', e.target.value)}
                   className="w-full px-4 py-2.5 rounded-xl bg-surface-container-low text-on-surface text-body-md outline-none focus:bg-surface-container-highest transition-colors shadow-inner resize-none" />
@@ -304,9 +304,9 @@ export default function SettingsPage() {
 
               {/* OG Preview Card */}
               <div className="flex flex-col gap-2">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
                   <span className="text-label-md text-on-surface-variant font-medium">Global OpenGraph &amp; Twitter Card Preview (1200 x 630 px)</span>
-                  <span className="text-label-sm text-primary font-medium cursor-pointer hover:underline">Download Current Asset</span>
+                  <span className="text-label-sm text-primary font-medium cursor-pointer hover:underline shrink-0">Download Current Asset</span>
                 </div>
                 <div className="relative w-full rounded-2xl overflow-hidden bg-surface-container-highest shadow-md">
                   <div className="w-full h-64 bg-gradient-to-br from-primary to-primary-container flex flex-col justify-end p-6 relative">
