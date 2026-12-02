@@ -70,7 +70,7 @@ export default function SettingsPage() {
               Control global identity, verified public contact information, metadata, social links, and live synchronization across the Defined Style Zambia digital ecosystem.
             </p>
           </div>
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex flex-wrap gap-2">
             <button className="h-10 px-4 rounded-full bg-surface-container-high text-on-surface text-label-lg flex items-center gap-2 hover:bg-surface-variant transition-colors shadow-sm">
               <span className="material-symbols-outlined text-[18px]">history</span>
               <span>Revert to Live</span>
