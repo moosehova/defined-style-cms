@@ -36,7 +36,10 @@ const sections = [
   },
 ]
 
-export default function AdminNav() {
+export default function AdminNav({ mobileOpen, onMobileClose }: {
+  mobileOpen?: boolean
+  onMobileClose?: () => void
+}) {
   const path = usePathname()
   const router = useRouter()
 
@@ -51,8 +54,18 @@ export default function AdminNav() {
   }
 
   return (
-    <aside className="fixed left-0 top-0 h-screen w-72 bg-surface-container-low shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between overflow-y-auto">
+    <aside className={`fixed left-0 top-0 h-screen w-72 bg-surface-container-low shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between overflow-y-auto transition-transform duration-300 lg:translate-x-0 ${mobileOpen ? 'translate-x-0' : '-translate-x-full'}`}>
       <div className="flex flex-col">
+        {/* Mobile close button */}
+        <div className="flex justify-end px-4 pt-3 lg:hidden">
+          <button
+            onClick={onMobileClose}
+            className="p-1.5 rounded-lg bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors"
+            aria-label="Close menu"
+          >
+            <span className="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
         {/* Logo */}
         <div className="h-16 px-space-md flex items-center gap-space-sm bg-surface-container-low border-b border-outline-variant/30">
           <img alt="DSF Logo" className="h-8 w-auto object-contain" src="/logo.png" />
