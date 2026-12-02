@@ -1,4 +1,4 @@
-'use client'
+﻿'use client'
 import { useState, useEffect } from 'react'
 import ImageUpload from '../components/ImageUpload'
 
@@ -94,7 +94,7 @@ export default function WellnessPage() {
         ))}
       </div>
 
-      <div className="flex items-center gap-2 p-1 rounded-xl bg-surface-container mb-5 w-fit overflow-x-auto">
+      <div className="flex items-center gap-2 p-1 rounded-xl bg-surface-container mb-5 max-w-full overflow-x-auto">
         {(['all', ...WELLNESS_TYPES] as const).map(t => (
           <button key={t} onClick={() => setActiveType(t)}
             className={`px-4 py-1.5 rounded-lg text-label-md whitespace-nowrap transition-colors ${activeType === t ? 'bg-surface-container-lowest text-primary shadow-sm font-semibold' : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high'}`}>

@@ -7,7 +7,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   const [mobileOpen, setMobileOpen] = useState(false)
 
   return (
-    <div className="min-h-screen bg-surface">
+    <div className="min-h-screen bg-surface overflow-x-hidden">
       {mobileOpen && (
         <div
           className="fixed inset-0 bg-black/40 z-40 lg:hidden"
@@ -15,9 +15,9 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
         />
       )}
       <AdminNav mobileOpen={mobileOpen} onMobileClose={() => setMobileOpen(false)} />
-      <div className="lg:pl-72">
+      <div className="lg:pl-72 overflow-x-hidden">
         <AdminHeader onMobileMenuToggle={() => setMobileOpen(o => !o)} />
-        <main className="relative pt-16 bg-surface min-h-screen w-full px-4 lg:px-8 py-6">
+        <main className="relative pt-16 bg-surface min-h-screen w-full max-w-full overflow-x-hidden px-4 lg:px-8 py-6">
           {children}
         </main>
       </div>

@@ -1,4 +1,4 @@
-'use client'
+﻿'use client'
 import { useState, useEffect, useRef } from 'react'
 
 interface MediaItem {
@@ -128,7 +128,7 @@ export default function MediaPage() {
       </div>
 
       {/* Folder filter */}
-      <div className="flex items-center gap-2 p-1 rounded-xl bg-surface-container mb-5 w-fit overflow-x-auto">
+      <div className="flex items-center gap-2 p-1 rounded-xl bg-surface-container mb-5 max-w-full overflow-x-auto">
         {(['all', ...FOLDERS] as const).map(f => (
           <button key={f} onClick={() => setFilterFolder(f)}
             className={`px-4 py-1.5 rounded-lg text-label-md whitespace-nowrap transition-colors ${filterFolder === f ? 'bg-surface-container-lowest text-primary shadow-sm font-semibold' : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high'}`}>

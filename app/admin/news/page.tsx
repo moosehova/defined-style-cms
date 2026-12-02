@@ -1,4 +1,4 @@
-'use client'
+﻿'use client'
 import { useState, useEffect } from 'react'
 import ImageUpload from '../components/ImageUpload'
 
@@ -103,7 +103,7 @@ export default function NewsPage() {
         ))}
       </div>
 
-      <div className="flex items-center gap-space-xs p-1 rounded-xl bg-surface-container mb-space-md w-fit">
+      <div className="flex items-center gap-space-xs p-1 rounded-xl bg-surface-container mb-space-md max-w-full overflow-x-auto">
         {(['all', 'published', 'draft'] as const).map(t => (
           <button key={t} onClick={() => setFilter(t)} className={`px-space-md py-space-xs rounded-lg font-label-md text-label-md whitespace-nowrap transition-colors ${filter === t ? 'bg-surface-container-lowest text-primary shadow-sm font-semibold' : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high'}`}>
             {t === 'all' ? `All (${articles.length})` : t === 'published' ? `Published (${articles.filter(a => a.published).length})` : `Drafts (${articles.filter(a => !a.published).length})`}
