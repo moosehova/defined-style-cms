@@ -115,32 +115,81 @@ export default function WellnessPage() {
       ) : (
         <div className="grid gap-3">
           {displayed.map(p => (
-            <div key={p.id} className="bg-surface-container rounded-2xl p-5 flex items-start gap-4">
-              <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-2 flex-wrap">
-                  <h3 className="text-title-md font-semibold text-on-surface">{p.name}</h3>
-                  <span className="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-label-sm">{TYPE_LABELS[p.type] || p.type}</span>
-                  {!p.active && <span className="px-2 py-0.5 rounded-full bg-error-container text-on-error-container text-label-sm">Inactive</span>}
-                </div>
-                {p.description && <p className="text-body-sm text-on-surface-variant mt-1 line-clamp-2">{p.description}</p>}
-                <div className="flex items-center gap-4 mt-2 flex-wrap">
-                  {p.schedule && <span className="text-label-sm text-on-surface-variant flex items-center gap-1"><span className="material-symbols-outlined text-[14px]">schedule</span>{p.schedule}</span>}
-                  {p.price && <span className="text-label-sm text-on-surface-variant flex items-center gap-1"><span className="material-symbols-outlined text-[14px]">payments</span>{p.price}</span>}
-                  {p.capacity && <span className="text-label-sm text-on-surface-variant flex items-center gap-1"><span className="material-symbols-outlined text-[14px]">group</span>{p.capacity} max</span>}
+            <div key={p.id} className="bg-surface-container rounded-2xl p-5">
+              <div className="flex items-start gap-4">
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <h3 className="text-title-md font-semibold text-on-surface">{p.name}</h3>
+                    <span className="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-label-sm">{TYPE_LABELS[p.type] || p.type}</span>
+                    <span className={`px-2 py-0.5 rounded-full text-label-sm ${p.active ? 'bg-success/10 text-success' : 'bg-error-container text-on-error-container'}`}>
+                      {p.active ? 'Published' : 'Unpublished'}
+                    </span>
+                  </div>
+                  {p.description && <p className="text-body-sm text-on-surface-variant mt-1 line-clamp-2">{p.description}</p>}
+                  <div className="flex items-center gap-4 mt-2 flex-wrap">
+                    {p.schedule && <span className="text-label-sm text-on-surface-variant flex items-center gap-1"><span className="material-symbols-outlined text-[14px]">schedule</span>{p.schedule}</span>}
+                    {p.price && <span className="text-label-sm text-on-surface-variant flex items-center gap-1"><span className="material-symbols-outlined text-[14px]">payments</span>{p.price}</span>}
+                    {p.capacity && <span className="text-label-sm text-on-surface-variant flex items-center gap-1"><span className="material-symbols-outlined text-[14px]">group</span>{p.capacity} max</span>}
+                  </div>
                 </div>
               </div>
-              <div className="flex items-center gap-2 shrink-0">
-                <button onClick={() => openEdit(p)} className="p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors">
-                  <span className="material-symbols-outlined text-[20px]">edit</span>
+              <div className="flex flex-wrap gap-2 mt-4">
+                <button onClick={() => openEdit(p)} className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-secondary-container text-on-surface text-label-sm font-medium hover:bg-surface-container-high transition-colors">
+                  <span className="material-symbols-outlined text-[16px]">edit</span>Edit Content
                 </button>
-                <button onClick={() => handleDelete(p.id)} className="p-2 rounded-lg text-error hover:bg-error-container transition-colors">
-                  <span className="material-symbols-outlined text-[20px]">delete</span>
+                <button onClick={() => openEdit(p)} className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-high text-on-surface text-label-sm font-medium hover:bg-surface-container-highest transition-colors">
+                  <span className="material-symbols-outlined text-[16px]">photo_camera</span>Replace Image
+                </button>
+                <button onClick={async () => { await fetch(`/api/programmes/${p.id}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...p, active: !p.active }) }); load() }}
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-high text-on-surface-variant text-label-sm font-medium hover:bg-surface-container-highest transition-colors">
+                  <span className="material-symbols-outlined text-[16px]">{p.active ? 'visibility_off' : 'visibility'}</span>{p.active ? 'Hide' : 'Show'}
+                </button>
+                {p.active && (
+                  <button onClick={async () => { await fetch(`/api/programmes/${p.id}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...p, active: false }) }); load() }}
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-high text-on-surface-variant text-label-sm font-medium hover:bg-surface-container-highest transition-colors">
+                    <span className="material-symbols-outlined text-[16px]">unpublished</span>Unpublish
+                  </button>
+                )}
+                <button onClick={() => handleDelete(p.id)} className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-error-container text-on-error-container text-label-sm font-medium hover:bg-error hover:text-on-error transition-colors">
+                  <span className="material-symbols-outlined text-[16px]">delete</span>Delete
                 </button>
               </div>
             </div>
           ))}
         </div>
       )}
+
+      {/* Corporate Booking Enquiry Form Settings */}
+      <div className="mt-8 bg-surface-container rounded-2xl p-6">
+        <div className="flex items-center gap-3 mb-5">
+          <div className="w-10 h-10 rounded-xl bg-secondary-container flex items-center justify-center">
+            <span className="material-symbols-outlined text-[22px] text-on-secondary-container">corporate_fare</span>
+          </div>
+          <div>
+            <h2 className="text-title-md font-semibold text-on-surface">Corporate Booking Enquiry Form Settings</h2>
+            <p className="text-body-sm text-on-surface-variant">Configure the corporate wellness enquiry form on the public website.</p>
+          </div>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div className="bg-surface-container-low rounded-xl p-4 flex items-start gap-3">
+            <span className="material-symbols-outlined text-[20px] text-primary mt-0.5">settings</span>
+            <div>
+              <p className="text-label-md font-semibold text-on-surface">Enquiry Form</p>
+              <p className="text-body-sm text-on-surface-variant mt-0.5">The corporate booking form is active and accepting new enquiries from companies.</p>
+              <span className="inline-flex items-center gap-1 mt-2 px-2 py-0.5 rounded-full bg-success/10 text-success text-label-sm font-medium">
+                <span className="w-1.5 h-1.5 rounded-full bg-success" />Active
+              </span>
+            </div>
+          </div>
+          <div className="bg-surface-container-low rounded-xl p-4 flex items-start gap-3">
+            <span className="material-symbols-outlined text-[20px] text-secondary mt-0.5">notifications</span>
+            <div>
+              <p className="text-label-md font-semibold text-on-surface">Enquiry Notifications</p>
+              <p className="text-body-sm text-on-surface-variant mt-0.5">New corporate enquiries are logged under <strong>Partnership Enquiries</strong> in Interactions &amp; Logs.</p>
+            </div>
+          </div>
+        </div>
+      </div>
 
       {drawerOpen && (
         <div className="fixed inset-0 z-50 flex justify-end">

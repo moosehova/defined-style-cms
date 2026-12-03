@@ -153,7 +153,19 @@ export default function NewsPage() {
                     {a.excerpt && <p className="font-body-sm text-body-sm text-on-surface-variant mt-1 line-clamp-2">{a.excerpt}</p>}
                   </div>
                 </div>
-                <div className="flex items-center gap-space-xs shrink-0">
+                <div className="flex items-center gap-space-xs shrink-0 flex-wrap">
+                  {!a.published && (
+                    <button onClick={async () => { await fetch(`/api/news/${a.id}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ published: true }) }); load() }}
+                      className="flex items-center gap-1 px-space-md py-1.5 rounded-full bg-primary text-on-primary hover:bg-primary/90 transition-colors font-label-sm text-label-sm font-semibold">
+                      <span className="material-symbols-outlined text-[16px]">publish</span>Fast Publish
+                    </button>
+                  )}
+                  {a.published && (
+                    <button onClick={async () => { await fetch(`/api/news/${a.id}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ published: false }) }); load() }}
+                      className="flex items-center gap-1 px-space-md py-1.5 rounded-full bg-surface-container-high text-on-surface-variant hover:bg-surface-container-highest transition-colors font-label-sm text-label-sm font-medium">
+                      <span className="material-symbols-outlined text-[16px]">draft</span>Instant Draft
+                    </button>
+                  )}
                   <button onClick={() => openEdit(a)} className="flex items-center gap-1 px-space-md py-1.5 rounded-full bg-secondary-container text-on-surface hover:bg-surface-container-high transition-colors font-label-sm text-label-sm font-medium">
                     <span className="material-symbols-outlined text-[16px]">edit</span>Edit
                   </button>

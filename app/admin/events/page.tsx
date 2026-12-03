@@ -67,7 +67,12 @@ export default function EventsPage() {
   const past = events.filter(e => e.status === 'past').length
 
   const statusChip = (s: string) => {
-    const map: Record<string, string> = { upcoming: 'bg-primary-fixed text-primary', past: 'bg-surface-container text-on-surface-variant', draft: 'bg-secondary-container text-on-surface-variant' }
+    const map: Record<string, string> = {
+      upcoming: 'bg-primary-fixed text-primary',
+      published: 'bg-success/10 text-success',
+      past: 'bg-surface-container text-on-surface-variant',
+      draft: 'bg-secondary-container text-on-surface-variant',
+    }
     return map[s] || 'bg-surface-container text-on-surface-variant'
   }
 
@@ -239,9 +244,10 @@ export default function EventsPage() {
                   <div className="flex flex-col gap-space-xs">
                     <label className="font-label-md text-label-md font-semibold text-on-surface">Status</label>
                     <select value={form.status} onChange={e => setForm(f => ({ ...f, status: e.target.value }))} className="w-full px-space-md py-space-sm rounded-lg bg-surface-container text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary/30">
-                      <option value="upcoming">Upcoming</option>
-                      <option value="past">Past</option>
                       <option value="draft">Draft</option>
+                      <option value="upcoming">Scheduled / Upcoming</option>
+                      <option value="published">Published</option>
+                      <option value="past">Past / Archived</option>
                     </select>
                   </div>
                   <div className="flex flex-col gap-space-xs">

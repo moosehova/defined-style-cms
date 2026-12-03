@@ -43,6 +43,7 @@ export default function ActivityPage() {
   const [search, setSearch] = useState('')
   const [actionFilter, setActionFilter] = useState('all')
   const [moduleFilter, setModuleFilter] = useState('all')
+  const [dateRange, setDateRange] = useState('all')
 
   useEffect(() => {
     fetch('/api/activity').then(r => r.json()).then(d => {
@@ -55,6 +56,13 @@ export default function ActivityPage() {
     if (search && !item.name.toLowerCase().includes(search.toLowerCase()) && !item.type.includes(search.toLowerCase())) return false
     if (actionFilter !== 'all' && item.action !== actionFilter) return false
     if (moduleFilter !== 'all' && TYPE_META[item.type]?.module !== moduleFilter) return false
+    if (dateRange !== 'all') {
+      const now = Date.now()
+      const itemTime = new Date(item.at).getTime()
+      if (dateRange === 'today' && itemTime < new Date().setHours(0, 0, 0, 0)) return false
+      if (dateRange === '7d' && now - itemTime > 7 * 86400000) return false
+      if (dateRange === '30d' && now - itemTime > 30 * 86400000) return false
+    }
     return true
   })
 
@@ -116,7 +124,7 @@ export default function ActivityPage() {
 
       {/* Filters Bar */}
       <div className="bg-surface-container-lowest p-4 rounded-xl shadow-sm grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
-        <div className="md:col-span-5 relative">
+        <div className="md:col-span-4 relative">
           <span className="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-outline text-[20px]">search</span>
           <input
             id="search-input"
@@ -126,14 +134,14 @@ export default function ActivityPage() {
             onChange={e => setSearch(e.target.value)}
           />
         </div>
-        <div className="md:col-span-3 relative">
+        <div className="md:col-span-2 relative">
           <select
             id="action-filter"
             value={actionFilter}
             onChange={e => setActionFilter(e.target.value)}
             className="w-full appearance-none bg-surface-container-low px-4 py-2.5 rounded-xl text-label-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary pr-9"
           >
-            <option value="all">Action: All Actions</option>
+            <option value="all">Action: All</option>
             <option value="created">Created</option>
             <option value="updated">Updated</option>
             <option value="received">Received</option>
@@ -141,20 +149,33 @@ export default function ActivityPage() {
           </select>
           <span className="material-symbols-outlined absolute right-3 top-3 text-outline text-[18px] pointer-events-none">expand_more</span>
         </div>
-        <div className="md:col-span-3 relative">
+        <div className="md:col-span-2 relative">
           <select
             id="module-filter"
             value={moduleFilter}
             onChange={e => setModuleFilter(e.target.value)}
             className="w-full appearance-none bg-surface-container-low px-4 py-2.5 rounded-xl text-label-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary pr-9"
           >
-            <option value="all">Module: All Modules</option>
+            <option value="all">Module: All</option>
             {modules.map(m => <option key={m} value={m}>{m}</option>)}
           </select>
           <span className="material-symbols-outlined absolute right-3 top-3 text-outline text-[18px] pointer-events-none">expand_more</span>
         </div>
-        <div className="md:col-span-1 flex justify-end">
-          <span className="text-body-sm text-outline">{filtered.length}</span>
+        <div className="md:col-span-3 relative">
+          <select
+            value={dateRange}
+            onChange={e => setDateRange(e.target.value)}
+            className="w-full appearance-none bg-surface-container-low px-4 py-2.5 rounded-xl text-label-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary pr-9"
+          >
+            <option value="all">Date: All Time</option>
+            <option value="today">Today Only</option>
+            <option value="7d">Past 7 Days</option>
+            <option value="30d">Past 30 Days</option>
+          </select>
+          <span className="material-symbols-outlined absolute right-3 top-3 text-outline text-[18px] pointer-events-none">calendar_today</span>
+        </div>
+        <div className="md:col-span-1 flex justify-end items-center">
+          <span className="text-body-sm text-outline">{filtered.length} records</span>
         </div>
       </div>
 
@@ -162,10 +183,11 @@ export default function ActivityPage() {
       <div className="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
         <div className="bg-surface-container-low px-6 py-3 flex items-center text-outline text-label-sm uppercase tracking-wider">
           <div className="w-8 mr-4" />
-          <div className="flex-1 px-2">Entity / Name</div>
+          <div className="flex-1 px-2">Target Entity</div>
           <div className="w-28 hidden sm:block px-2">Module</div>
-          <div className="w-24 hidden md:block px-2">Action</div>
-          <div className="w-32 px-2">When</div>
+          <div className="w-24 hidden md:block px-2">Action Type</div>
+          <div className="w-36 hidden lg:block px-2">Administrator</div>
+          <div className="w-32 px-2">Timestamp</div>
         </div>
 
         {loading ? (
@@ -202,6 +224,12 @@ export default function ActivityPage() {
               <div className="w-24 hidden md:block px-2">
                 <span className={`px-2 py-0.5 rounded-full text-label-sm font-semibold capitalize ${ACTION_COLORS[item.action] || 'bg-surface-container text-outline'}`}>
                   {item.action}
+                </span>
+              </div>
+              <div className="w-36 hidden lg:block px-2 text-body-sm text-on-surface-variant">
+                <span className="flex items-center gap-1">
+                  <span className="material-symbols-outlined text-[14px]">person</span>
+                  admin
                 </span>
               </div>
               <div className="w-32 px-2 text-body-sm text-on-surface-variant">{fmtTime(item.at)}</div>

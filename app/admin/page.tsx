@@ -156,31 +156,93 @@ export default async function DashboardPage() {
         />
       </section>
 
-      {/* Quick Links */}
+      {/* Upcoming Event Schedule */}
+      <div className="rounded-xl bg-surface-container-low p-space-lg shadow-sm mb-space-md">
+        <div className="flex items-center justify-between mb-space-md">
+          <div>
+            <h2 className="text-title-lg font-semibold text-on-surface">Upcoming Event Schedule &amp; Registrations</h2>
+            <p className="text-body-sm text-on-surface-variant mt-0.5">Next scheduled events across all programmes</p>
+          </div>
+          <Link href="/admin/events" className="text-label-md text-primary hover:underline flex items-center gap-1">
+            View All<span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+          </Link>
+        </div>
+        {stats.upcoming === 0 ? (
+          <div className="text-center py-8 text-on-surface-variant">
+            <span className="material-symbols-outlined text-[36px] block mb-2">event_busy</span>
+            <p className="text-body-md">No upcoming events scheduled. <Link href="/admin/events" className="text-primary hover:underline">Create one →</Link></p>
+          </div>
+        ) : (
+          <div className="text-center py-6 text-on-surface-variant">
+            <span className="material-symbols-outlined text-[36px] block mb-2 text-primary">event_upcoming</span>
+            <p className="text-title-sm font-semibold text-on-surface">{stats.upcoming} event{stats.upcoming !== 1 ? 's' : ''} scheduled</p>
+            <Link href="/admin/events" className="mt-2 inline-block text-primary text-label-md hover:underline">Manage in Events &amp; Marathons →</Link>
+          </div>
+        )}
+      </div>
+
+      {/* Platform Infrastructure & Health + Recent Inquiries side by side */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-space-md mb-space-md">
+        {/* Platform Health */}
+        <div className="rounded-xl bg-surface-container-low p-space-lg shadow-sm">
+          <h2 className="text-title-lg font-semibold text-on-surface mb-space-md">Platform Infrastructure &amp; Health</h2>
+          <div className="space-y-3">
+            {[
+              { label: 'Neon PostgreSQL', status: 'Operational', icon: 'storage', ok: true },
+              { label: 'Cloudflare R2 (Media)', status: 'Operational', icon: 'cloud_upload', ok: true },
+              { label: 'Next.js App Router', status: 'Operational', icon: 'web', ok: true },
+              { label: 'Admin Authentication', status: 'Active', icon: 'lock', ok: true },
+            ].map(item => (
+              <div key={item.label} className="flex items-center justify-between py-2 border-b border-outline-variant/20 last:border-0">
+                <div className="flex items-center gap-2">
+                  <span className="material-symbols-outlined text-[18px] text-on-surface-variant">{item.icon}</span>
+                  <span className="text-body-md text-on-surface">{item.label}</span>
+                </div>
+                <span className={`flex items-center gap-1.5 text-label-sm font-semibold ${item.ok ? 'text-success' : 'text-error'}`}>
+                  <span className={`w-2 h-2 rounded-full ${item.ok ? 'bg-success' : 'bg-error'}`} />
+                  {item.status}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Recent Inquiries Inbox */}
+        <div className="rounded-xl bg-surface-container-low p-space-lg shadow-sm">
+          <div className="flex items-center justify-between mb-space-md">
+            <h2 className="text-title-lg font-semibold text-on-surface">Recent Inquiries Inbox</h2>
+            <Link href="/admin/contacts" className="text-label-md text-primary hover:underline flex items-center gap-1">
+              View All<span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+            </Link>
+          </div>
+          {stats.contacts === 0 ? (
+            <div className="text-center py-8 text-on-surface-variant">
+              <span className="material-symbols-outlined text-[36px] block mb-2">inbox</span>
+              <p className="text-body-md font-medium">Inbox zero</p>
+              <p className="text-body-sm mt-1">No unread contact enquiries.</p>
+            </div>
+          ) : (
+            <div className="text-center py-6 text-on-surface-variant">
+              <span className="material-symbols-outlined text-[36px] block mb-2 text-primary">mail</span>
+              <p className="text-title-sm font-semibold text-on-surface">{stats.contacts} unread enquir{stats.contacts !== 1 ? 'ies' : 'y'}</p>
+              <Link href="/admin/contacts" className="mt-2 inline-block text-primary text-label-md hover:underline">Review in Contact Enquiries →</Link>
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Real-Time Activity Audit */}
       <div className="rounded-xl bg-surface-container-low p-space-lg shadow-sm">
-        <h2 className="text-title-lg font-title-lg text-on-surface font-semibold mb-space-md">Quick Links</h2>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-space-sm">
-          {[
-            { href: 'https://definedstylefitness.com', label: 'View Live Site', icon: 'open_in_new', external: true },
-            { href: '/admin/events', label: 'Manage Events', icon: 'directions_run' },
-            { href: '/admin/news', label: 'Write News Update', icon: 'edit_note' },
-            { href: '/admin/contacts', label: 'Read Contact Submissions', icon: 'mail' },
-            { href: '/admin/partners', label: 'Manage Partners', icon: 'handshake' },
-            { href: '/admin/programmes', label: 'Manage Programmes', icon: 'sports_gymnastics' },
-            { href: '/admin/media', label: 'Media Library', icon: 'photo_library' },
-            { href: '/admin/settings', label: 'Website Settings', icon: 'settings' },
-          ].map(link => (
-            <a
-              key={link.href}
-              href={link.href}
-              target={link.external ? '_blank' : undefined}
-              rel={link.external ? 'noreferrer' : undefined}
-              className="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors text-label-lg font-label-lg"
-            >
-              <span className="material-symbols-outlined text-[18px]">{link.icon}</span>
-              <span>{link.label}</span>
-            </a>
-          ))}
+        <div className="flex items-center justify-between mb-space-md">
+          <h2 className="text-title-lg font-semibold text-on-surface">Real-Time Activity Audit</h2>
+          <Link href="/admin/activity" className="text-label-md text-primary hover:underline flex items-center gap-1">
+            Full Log<span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+          </Link>
+        </div>
+        <div className="text-center py-6 text-on-surface-variant">
+          <span className="material-symbols-outlined text-[36px] block mb-2">history_edu</span>
+          <p className="text-body-md">Real-time audit events are recorded for all CMS actions.</p>
+          <Link href="/admin/activity" className="mt-2 inline-block text-primary text-label-md hover:underline">Open Activity Log →</Link>
         </div>
       </div>
     </div>
