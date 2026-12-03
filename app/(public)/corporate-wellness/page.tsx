@@ -1,145 +1,176 @@
+'use client'
+import { useState } from 'react'
 import Link from 'next/link'
 
-export const metadata = { title: 'Corporate Wellness — Defined Style Fitness' }
-
-const packages = [
-  { name: 'Starter', desc: 'Perfect for small teams', features: ['Monthly fitness session', 'Wellness assessment', 'Health tips newsletter', 'Up to 20 employees'] },
-  { name: 'Growth', desc: 'For growing organisations', features: ['Weekly fitness sessions', 'Nutrition workshops', 'Stress management seminars', 'Health screenings', 'Up to 100 employees'], highlight: true },
-  { name: 'Enterprise', desc: 'Full corporate wellness', features: ['Dedicated wellness coordinator', 'Daily fitness programming', 'Ergonomics assessment', 'Mental health support', 'Unlimited employees'] },
-]
-
-const benefits = [
-  { icon: 'trending_up', label: 'Increased Productivity', desc: 'Healthier employees perform better and stay focused longer' },
-  { icon: 'health_and_safety', label: 'Reduced Sick Days', desc: 'Regular exercise strengthens immunity and reduces absenteeism' },
-  { icon: 'sentiment_very_satisfied', label: 'Better Morale', desc: 'Team fitness activities build camaraderie and boost satisfaction' },
-  { icon: 'savings', label: 'Lower Healthcare Costs', desc: 'Prevention is cheaper than cure — invest in wellness upfront' },
-  { icon: 'star', label: 'Talent Attraction', desc: 'Top professionals choose employers who invest in their wellbeing' },
-  { icon: 'diversity_3', label: 'Team Bonding', desc: 'Shared fitness goals unite diverse teams around a common purpose' },
-]
-
 export default function CorporateWellnessPage() {
+  const [submitted, setSubmitted] = useState(false)
+
   return (
-    <>
+    <main className="w-full pt-20 bg-surface min-h-screen">
       {/* Hero */}
-      <section className="bg-primary text-on-primary py-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
-            <span className="inline-block px-3 py-1 bg-on-primary/10 rounded-full text-sm font-medium mb-6">
-              For Organisations
-            </span>
-            <h1 className="text-4xl sm:text-5xl font-bold mb-4">Corporate Wellness Solutions</h1>
-            <p className="text-xl text-on-primary/80 mb-8">
-              Invest in your most valuable asset — your people. Defined Style brings professional fitness and wellness programming directly to your workplace.
+      <div className="relative w-full overflow-hidden">
+        <div className="absolute -top-24 right-1/4 w-96 h-96 bg-primary-fixed rounded-full blur-3xl opacity-40 pointer-events-none" />
+        <div className="absolute top-1/2 -left-20 w-80 h-80 bg-secondary-container rounded-full blur-2xl opacity-50 pointer-events-none" />
+        <div className="max-w-[1280px] mx-auto px-margin-lg pt-space-xl pb-space-lg">
+          <div className="flex flex-col items-center text-center max-w-3xl mx-auto">
+            <div className="inline-flex items-center gap-space-xs px-space-md py-1 rounded-full bg-secondary-container shadow-sm mb-space-md">
+              <span className="material-symbols-outlined text-primary text-[18px]">vital_signs</span>
+              <span className="font-label-md text-label-md text-on-secondary-fixed tracking-wide uppercase font-semibold">Healthier People. Stronger Workplaces.</span>
+            </div>
+            <h1 className="font-headline-lg text-headline-lg md:text-[40px] md:leading-[48px] text-on-surface font-semibold tracking-tight">
+              Corporate Wellness
+            </h1>
+            <p className="font-body-lg text-body-lg text-on-surface-variant mt-space-sm max-w-2xl">
+              Submit corporate wellness enquiries and workplace fitness booking requests for your organization.
             </p>
-            <Link href="/contact" className="inline-flex items-center gap-2 px-6 py-3 bg-white text-primary font-semibold rounded-full hover:bg-white/90 transition-colors">
-              Request a Proposal
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Benefits */}
-      <section className="py-16 lg:py-20 bg-surface">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-on-surface">Why Corporate Wellness Matters</h2>
-            <p className="text-on-surface-variant mt-2 text-lg">The business case for investing in your team&apos;s health</p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {benefits.map(b => (
-              <div key={b.label} className="bg-surface-container-low rounded-xl p-6 border border-outline-variant">
-                <span className="material-symbols-outlined text-3xl text-primary mb-4">{b.icon}</span>
-                <h3 className="text-lg font-semibold text-on-surface mb-2">{b.label}</h3>
-                <p className="text-on-surface-variant text-sm leading-relaxed">{b.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* What we offer */}
-      <section className="py-16 bg-surface-container-low">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-on-surface">What We Offer</h2>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {[
-              { icon: 'fitness_center', title: 'On-Site Fitness Sessions', desc: 'Professional instructors come to your workplace to run group fitness classes — before work, during lunch, or after hours. We adapt to your schedule.' },
-              { icon: 'restaurant', title: 'Nutrition Workshops', desc: 'Interactive seminars on healthy eating, meal planning, and nutrition science — practical advice your team can apply immediately.' },
-              { icon: 'psychology', title: 'Mental Wellness Programmes', desc: 'Stress management, mindfulness, and resilience training to help your team thrive under pressure and maintain work-life balance.' },
-              { icon: 'monitor_heart', title: 'Health Screenings', desc: 'Blood pressure, BMI, glucose, and fitness assessments to give your team a clear picture of their health and areas to improve.' },
-              { icon: 'sports_score', title: 'Corporate Fitness Challenges', desc: 'Team-based step challenges, weight-loss competitions, and wellness milestones to build culture and keep motivation high.' },
-              { icon: 'school', title: 'Health Education', desc: 'Monthly newsletters, lunch-and-learn sessions, and digital resources keeping your team informed and inspired year-round.' },
-            ].map(item => (
-              <div key={item.title} className="flex gap-4 p-6 bg-white rounded-xl border border-outline-variant">
-                <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center shrink-0">
-                  <span className="material-symbols-outlined text-primary text-2xl">{item.icon}</span>
+            <div className="grid grid-cols-3 gap-space-md w-full max-w-2xl mt-space-lg p-space-md rounded-2xl bg-surface-container-low shadow-sm">
+              {[
+                { stat: '120+', label: 'Corporate Clients' },
+                { stat: '98.4%', label: 'Staff Engagement' },
+                { stat: 'Lusaka & Beyond', label: 'Nationwide Reach' },
+              ].map(s => (
+                <div key={s.label} className="flex flex-col items-center">
+                  <span className="font-title-lg text-title-lg text-primary font-bold">{s.stat}</span>
+                  <span className="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">{s.label}</span>
                 </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Main Content */}
+      <div className="max-w-[1280px] mx-auto px-margin-lg pb-space-xl w-full">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-start">
+          {/* Booking Form */}
+          <div className="lg:col-span-8 bg-surface-container-lowest rounded-2xl p-space-lg md:p-space-xl shadow-md">
+            <div className="flex items-center gap-space-sm pb-space-md border-b border-outline-variant/20">
+              <div className="w-10 h-10 rounded-xl bg-primary-fixed flex items-center justify-center text-primary">
+                <span className="material-symbols-outlined">corporate_fare</span>
+              </div>
+              <div>
+                <h2 className="font-title-lg text-title-lg text-on-surface font-semibold">Corporate Wellness Booking Request</h2>
+                <p className="font-body-sm text-body-sm text-on-surface-variant">Tailored on-site fitness, group aerobics, and health diagnostics for your team.</p>
+              </div>
+            </div>
+
+            {submitted ? (
+              <div className="mt-space-lg p-space-lg rounded-2xl bg-primary/5 border border-primary/20 flex items-start gap-space-md">
+                <span className="material-symbols-outlined text-primary text-3xl shrink-0">check_circle</span>
                 <div>
-                  <h3 className="font-semibold text-on-surface mb-1">{item.title}</h3>
-                  <p className="text-sm text-on-surface-variant leading-relaxed">{item.desc}</p>
+                  <p className="font-title-md text-title-md font-bold text-on-surface">Request Submitted!</p>
+                  <p className="font-body-md text-body-md text-on-surface-variant mt-1">Thank you for your enquiry. Our corporate wellness team will contact you within 24 business hours.</p>
                 </div>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Packages */}
-      <section className="py-16 bg-surface">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-on-surface">Wellness Packages</h2>
-            <p className="text-on-surface-variant mt-2">Flexible plans built around your organisation&apos;s size and goals</p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {packages.map(pkg => (
-              <div key={pkg.name} className={`rounded-xl overflow-hidden border ${pkg.highlight ? 'border-primary shadow-lg shadow-primary/10' : 'border-outline-variant'}`}>
-                {pkg.highlight && (
-                  <div className="bg-primary text-on-primary text-center py-2 text-sm font-medium">Most Popular</div>
-                )}
-                <div className={`p-6 ${pkg.highlight ? 'bg-primary/5' : 'bg-white'}`}>
-                  <h3 className="text-xl font-bold text-on-surface">{pkg.name}</h3>
-                  <p className="text-on-surface-variant text-sm mb-5">{pkg.desc}</p>
-                  <ul className="space-y-3 mb-6">
-                    {pkg.features.map(f => (
-                      <li key={f} className="flex items-start gap-2 text-sm text-on-surface-variant">
-                        <span className="material-symbols-outlined text-primary text-base mt-0.5">check</span>
-                        {f}
-                      </li>
-                    ))}
-                  </ul>
-                  <Link href="/contact" className={`block text-center py-2.5 rounded-full font-medium text-sm transition-colors ${
-                    pkg.highlight ? 'bg-primary text-on-primary hover:bg-primary/90' : 'border border-primary text-primary hover:bg-primary/5'
-                  }`}>
-                    Get a Quote
-                  </Link>
+            ) : (
+              <form className="flex flex-col gap-space-lg mt-space-md" onSubmit={e => { e.preventDefault(); setSubmitted(true) }}>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+                  {[
+                    { id: 'companyName', label: 'Company Name', required: true, placeholder: 'e.g. First Quantum Minerals' },
+                    { id: 'contactPerson', label: 'Contact Person', required: true, placeholder: 'Full Name' },
+                    { id: 'email', label: 'Work Email', required: true, placeholder: 'name@company.com', type: 'email' },
+                    { id: 'phone', label: 'Phone / WhatsApp', required: false, placeholder: '+260 ...', type: 'tel' },
+                  ].map(field => (
+                    <div key={field.id} className="flex flex-col gap-1.5">
+                      <label className="font-label-lg text-label-lg text-on-surface font-medium flex items-center gap-1" htmlFor={field.id}>
+                        {field.label} {field.required && <span className="text-error">*</span>}
+                      </label>
+                      <input
+                        id={field.id}
+                        type={field.type || 'text'}
+                        required={field.required}
+                        placeholder={field.placeholder}
+                        className="w-full bg-surface-container-low text-on-surface rounded-xl px-space-md py-3 font-body-md border border-outline-variant/40 focus:outline-none focus:ring-2 focus:ring-primary shadow-sm"
+                      />
+                    </div>
+                  ))}
                 </div>
-              </div>
-            ))}
-          </div>
-          <p className="text-center text-sm text-on-surface-variant mt-6">All packages are customisable. Contact us for tailored pricing.</p>
-        </div>
-      </section>
 
-      {/* CTA */}
-      <section className="py-16 bg-primary text-on-primary">
-        <div className="max-w-3xl mx-auto px-4 text-center">
-          <h2 className="text-2xl font-bold mb-3">Ready to Transform Your Workplace?</h2>
-          <p className="text-on-primary/80 mb-8">
-            Let&apos;s design a wellness programme that fits your team, budget, and culture. Our experts will create a customised proposal within 48 hours.
-          </p>
-          <div className="flex flex-wrap gap-4 justify-center">
-            <Link href="/contact" className="px-8 py-3 bg-white text-primary font-semibold rounded-full hover:bg-white/90 transition-colors">
-              Request a Proposal
-            </Link>
-            <a href="tel:+260971000000" className="px-8 py-3 border-2 border-white/40 text-white font-semibold rounded-full hover:bg-white/10 transition-colors">
-              Call Us Now
-            </a>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+                  <div className="flex flex-col gap-1.5">
+                    <label className="font-label-lg text-label-lg text-on-surface font-medium" htmlFor="staffCount">
+                      Number of Staff
+                    </label>
+                    <select id="staffCount" className="w-full appearance-none bg-surface-container-low text-on-surface rounded-xl px-space-md py-3 font-body-md border border-outline-variant/40 focus:outline-none focus:ring-2 focus:ring-primary shadow-sm">
+                      <option value="">Select range...</option>
+                      <option>10–50 employees</option>
+                      <option>51–200 employees</option>
+                      <option>201–500 employees</option>
+                      <option>500+ employees</option>
+                    </select>
+                  </div>
+                  <div className="flex flex-col gap-1.5">
+                    <label className="font-label-lg text-label-lg text-on-surface font-medium" htmlFor="frequency">
+                      Session Frequency
+                    </label>
+                    <select id="frequency" className="w-full appearance-none bg-surface-container-low text-on-surface rounded-xl px-space-md py-3 font-body-md border border-outline-variant/40 focus:outline-none focus:ring-2 focus:ring-primary shadow-sm">
+                      <option value="">Select frequency...</option>
+                      <option>Weekly</option>
+                      <option>Bi-weekly</option>
+                      <option>Monthly</option>
+                      <option>Quarterly</option>
+                      <option>One-time event</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div className="flex flex-col gap-1.5">
+                  <label className="font-label-lg text-label-lg text-on-surface font-medium" htmlFor="requirements">
+                    Programme Requirements <span className="text-error">*</span>
+                  </label>
+                  <textarea
+                    id="requirements"
+                    required
+                    rows={4}
+                    placeholder="Describe your workplace wellness goals, available spaces, any specific health challenges..."
+                    className="w-full bg-surface-container-low text-on-surface rounded-xl p-space-md font-body-md border border-outline-variant/40 focus:outline-none focus:ring-2 focus:ring-primary shadow-sm resize-y"
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  className="w-full sm:w-auto px-8 h-12 rounded-full bg-primary text-on-primary font-label-lg text-label-lg font-semibold hover:bg-primary-container transition-all shadow-md flex items-center justify-center gap-space-xs"
+                >
+                  <span>Submit Booking Request</span>
+                  <span className="material-symbols-outlined text-lg">send</span>
+                </button>
+              </form>
+            )}
+          </div>
+
+          {/* Right sidebar */}
+          <div className="lg:col-span-4 flex flex-col gap-space-md">
+            <div className="bg-surface-container-lowest rounded-2xl p-space-lg shadow-sm border border-outline-variant/20">
+              <h3 className="font-title-lg text-title-lg font-bold text-on-surface mb-space-md">What&apos;s Included</h3>
+              <ul className="space-y-space-sm">
+                {[
+                  { icon: 'fitness_center', text: 'Certified instructor-led group aerobics' },
+                  { icon: 'monitor_heart', text: 'Health diagnostics & screenings' },
+                  { icon: 'self_improvement', text: 'Ergonomic workspace assessments' },
+                  { icon: 'analytics', text: 'Monthly wellness progress reports' },
+                  { icon: 'location_on', text: 'On-site delivery at your premises' },
+                  { icon: 'schedule', text: 'Flexible scheduling to suit your team' },
+                ].map(item => (
+                  <li key={item.text} className="flex items-start gap-space-sm">
+                    <span className="material-symbols-outlined text-primary text-xl shrink-0 mt-0.5">{item.icon}</span>
+                    <span className="font-body-md text-body-md text-on-surface-variant">{item.text}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="bg-primary rounded-2xl p-space-lg shadow-sm text-on-primary">
+              <span className="material-symbols-outlined text-3xl mb-space-sm block">handshake</span>
+              <h3 className="font-title-md text-title-md font-bold mb-1">Trusted by 120+ Organizations</h3>
+              <p className="font-body-sm text-body-sm text-on-primary/80">Including ABSA, First Quantum, NatSave, ZICA, and government institutions across Zambia.</p>
+              <Link href="/partners" className="inline-flex items-center gap-space-xs mt-space-md font-label-md text-label-md text-on-primary hover:text-on-primary/80 transition-colors">
+                View Our Partners
+                <span className="material-symbols-outlined text-base">arrow_forward</span>
+              </Link>
+            </div>
           </div>
         </div>
-      </section>
-    </>
+      </div>
+    </main>
   )
 }

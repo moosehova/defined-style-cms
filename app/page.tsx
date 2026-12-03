@@ -1,285 +1,224 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
-import PublicHeader from '@/app/components/PublicHeader'
-import PublicFooter from '@/app/components/PublicFooter'
 
-interface Programme {
-  id: number; name: string; description: string; type: string; image_url?: string; slug?: string; price?: string; schedule?: string
-}
-interface Event {
-  id: number; title: string; description: string; event_date: string; location: string; type: string; image_url?: string; free_entry: boolean
-}
-interface Partner {
-  id: number; name: string; tier: string; logo_url?: string; website?: string
+export const metadata: Metadata = {
+  title: 'Defined Style Health & Fitness Zambia',
+  description: "Zambia's Premier Wellness Institutional Network — building a healthier, fitter and more active Zambia.",
 }
 
-async function getData() {
-  const base = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'
-  const [programmes, events, partners] = await Promise.all([
-    fetch(`${base}/api/public/programmes`, { cache: 'no-store' }).then(r => r.json()).catch(() => []),
-    fetch(`${base}/api/public/events`, { cache: 'no-store' }).then(r => r.json()).catch(() => []),
-    fetch(`${base}/api/public/partners`, { cache: 'no-store' }).then(r => r.json()).catch(() => []),
-  ])
-  return {
-    programmes: (Array.isArray(programmes) ? programmes : []) as Programme[],
-    events: (Array.isArray(events) ? events : []) as Event[],
-    partners: (Array.isArray(partners) ? partners : []) as Partner[],
-  }
-}
+const partners = [
+  'ABSA', 'First Quantum', 'NatSave', 'BigTree', 'Novare Great North',
+  'ZICA', 'ZAMRA', 'Manda Hill', 'Garden City', 'FAO',
+  'Civil Aviation', 'FIT by Vatra', 'Vatra Fitness', 'KIT', 'LAMU', 'UNZA',
+]
 
-function fmtDate(d: string) {
-  return new Date(d).toLocaleDateString('en-ZM', { day: 'numeric', month: 'short', year: 'numeric' })
-}
+const impactPillars = [
+  { icon: 'groups', title: 'Public Fitness Sessions', tag: 'Community', price: 'Free', freq: 'Sat & Sun · Bi-weekly', color: 'bg-primary-fixed text-on-primary-fixed' },
+  { icon: 'corporate_fare', title: 'Corporate Wellness', tag: 'Corporate', price: 'Custom', freq: 'Tailored Retainers', color: 'bg-secondary-container text-on-secondary-container' },
+  { icon: 'sports_gymnastics', title: 'Aerobics Mania Series', tag: 'Community', price: 'K150', freq: 'Quarterly Massive', color: 'bg-tertiary-fixed text-on-tertiary-fixed' },
+  { icon: 'sprint', title: 'Marathons & Running', tag: 'Community', price: 'K200', freq: 'Lusaka Running Circuit', color: 'bg-surface-container-highest text-on-surface' },
+  { icon: 'volunteer_activism', title: 'Community Outreach', tag: 'Community', price: 'Free', freq: 'Provincial Centers', color: 'bg-primary-fixed text-on-primary-fixed' },
+  { icon: 'star', title: 'Special Activations', tag: 'Corporate', price: 'Custom', freq: 'On Demand', color: 'bg-secondary-container text-on-secondary-container' },
+]
 
-export default async function HomePage() {
-  const { programmes, events, partners } = await getData()
-  const upcomingEvents = events.slice(0, 3)
-  const featuredProgrammes = programmes.slice(0, 3)
-  const featuredPartners = partners.slice(0, 6)
-
+export default function HomePage() {
   return (
-    <div className="min-h-screen flex flex-col bg-surface">
-      <PublicHeader />
-      <main className="flex-1">
-
-        {/* Hero */}
-        <section className="relative bg-primary text-on-primary overflow-hidden">
-          <div className="absolute inset-0 opacity-10">
-            <div className="absolute inset-0 bg-gradient-to-br from-primary via-primary-container to-primary" />
-          </div>
-          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32">
-            <div className="max-w-2xl">
-              <span className="inline-block px-3 py-1 bg-on-primary/10 rounded-full text-sm font-medium mb-6">
-                🇿🇲 Zambia&apos;s Premier Fitness Community
-              </span>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-6">
-                Transform Your Life with<br />Defined Style
-              </h1>
-              <p className="text-lg sm:text-xl text-on-primary/80 mb-8 leading-relaxed">
-                Join thousands of Zambians on the journey to a stronger, healthier life — through expert-led fitness programmes, community events, and corporate wellness solutions.
-              </p>
-              <div className="flex flex-wrap gap-4">
-                <Link href="/programmes" className="inline-flex items-center gap-2 px-6 py-3 bg-white text-primary font-semibold rounded-full hover:bg-white/90 transition-colors">
-                  <span className="material-symbols-outlined text-xl">fitness_center</span>
-                  Explore Programmes
-                </Link>
-                <Link href="/events" className="inline-flex items-center gap-2 px-6 py-3 border-2 border-white/40 text-white font-semibold rounded-full hover:bg-white/10 transition-colors">
-                  <span className="material-symbols-outlined text-xl">event</span>
-                  Upcoming Events
-                </Link>
-              </div>
+    <main className="w-full pt-20 bg-surface">
+      {/* Hero */}
+      <section className="relative w-full max-w-[1280px] mx-auto px-margin lg:px-margin-lg py-space-xl lg:py-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-lg lg:gap-gutter-lg items-center">
+          {/* Left col */}
+          <div className="lg:col-span-7 flex flex-col items-start space-y-space-md z-10">
+            <div className="inline-flex items-center gap-space-xs px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container">
+              <span className="material-symbols-outlined text-base">vital_signs</span>
+              <span className="font-label-sm text-label-sm uppercase tracking-wider">Zambia&apos;s Premier Wellness Institutional Network</span>
             </div>
-          </div>
-          {/* Stats strip */}
-          <div className="relative border-t border-on-primary/20 bg-on-primary/5">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 grid grid-cols-3 gap-4 text-center">
-              {[
-                { value: '10+', label: 'Years of Experience' },
-                { value: '5,000+', label: 'Community Members' },
-                { value: '50+', label: 'Annual Events' },
-              ].map(stat => (
-                <div key={stat.label}>
-                  <div className="text-2xl font-bold">{stat.value}</div>
-                  <div className="text-sm text-on-primary/70">{stat.label}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Featured Programmes */}
-        <section className="py-16 lg:py-20 bg-surface">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex items-center justify-between mb-10">
-              <div>
-                <h2 className="text-3xl font-bold text-on-surface">Our Programmes</h2>
-                <p className="text-on-surface-variant mt-1">Expert-led fitness for every goal and level</p>
-              </div>
-              <Link href="/programmes" className="hidden sm:flex items-center gap-1 text-primary font-medium hover:gap-2 transition-all">
-                View all <span className="material-symbols-outlined text-xl">arrow_forward</span>
-              </Link>
-            </div>
-            {featuredProgrammes.length > 0 ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {featuredProgrammes.map(p => (
-                  <div key={p.id} className="bg-surface-container-low rounded-xl overflow-hidden border border-outline-variant hover:shadow-md transition-shadow group">
-                    <div className="h-48 bg-primary/10 relative overflow-hidden">
-                      {p.image_url ? (
-                        <img src={p.image_url} alt={p.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
-                      ) : (
-                        <div className="w-full h-full flex items-center justify-center">
-                          <span className="material-symbols-outlined text-6xl text-primary/30">fitness_center</span>
-                        </div>
-                      )}
-                    </div>
-                    <div className="p-5">
-                      <span className="inline-block px-2 py-0.5 bg-primary/10 text-primary text-xs font-medium rounded-full mb-2 capitalize">
-                        {p.type}
-                      </span>
-                      <h3 className="text-lg font-semibold text-on-surface mb-2">{p.name}</h3>
-                      {p.description && <p className="text-sm text-on-surface-variant line-clamp-2 mb-3">{p.description}</p>}
-                      <div className="flex items-center justify-between">
-                        {p.schedule && (
-                          <span className="flex items-center gap-1 text-xs text-on-surface-variant">
-                            <span className="material-symbols-outlined text-sm">schedule</span>
-                            {p.schedule}
-                          </span>
-                        )}
-                        {p.price && <span className="text-sm font-semibold text-primary">{p.price}</span>}
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <div className="text-center py-12 text-on-surface-variant">
-                <span className="material-symbols-outlined text-5xl mb-3 opacity-30">fitness_center</span>
-                <p>Programmes coming soon.</p>
-              </div>
-            )}
-            <div className="mt-8 text-center sm:hidden">
-              <Link href="/programmes" className="inline-flex items-center gap-1 text-primary font-medium">
-                View all programmes <span className="material-symbols-outlined text-xl">arrow_forward</span>
-              </Link>
-            </div>
-          </div>
-        </section>
-
-        {/* Upcoming Events */}
-        <section className="py-16 lg:py-20 bg-surface-container-low">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex items-center justify-between mb-10">
-              <div>
-                <h2 className="text-3xl font-bold text-on-surface">Upcoming Events</h2>
-                <p className="text-on-surface-variant mt-1">Marathons, aerobics series and community camps</p>
-              </div>
-              <Link href="/events" className="hidden sm:flex items-center gap-1 text-primary font-medium hover:gap-2 transition-all">
-                All events <span className="material-symbols-outlined text-xl">arrow_forward</span>
-              </Link>
-            </div>
-            {upcomingEvents.length > 0 ? (
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                {upcomingEvents.map(e => (
-                  <div key={e.id} className="bg-white rounded-xl overflow-hidden border border-outline-variant hover:shadow-md transition-shadow">
-                    <div className="h-40 bg-primary/5 relative overflow-hidden">
-                      {e.image_url ? (
-                        <img src={e.image_url} alt={e.title} className="w-full h-full object-cover" />
-                      ) : (
-                        <div className="w-full h-full flex items-center justify-center">
-                          <span className="material-symbols-outlined text-5xl text-primary/20">event</span>
-                        </div>
-                      )}
-                    </div>
-                    <div className="p-5">
-                      <div className="flex items-center gap-2 mb-2">
-                        <span className="px-2 py-0.5 bg-primary/10 text-primary text-xs font-medium rounded-full capitalize">
-                          {e.type?.replace(/_/g, ' ')}
-                        </span>
-                        {e.free_entry && <span className="px-2 py-0.5 bg-success/10 text-success text-xs font-medium rounded-full">Free</span>}
-                      </div>
-                      <h3 className="font-semibold text-on-surface mb-2">{e.title}</h3>
-                      <div className="space-y-1">
-                        <div className="flex items-center gap-1 text-xs text-on-surface-variant">
-                          <span className="material-symbols-outlined text-sm">calendar_today</span>
-                          {fmtDate(e.event_date)}
-                        </div>
-                        <div className="flex items-center gap-1 text-xs text-on-surface-variant">
-                          <span className="material-symbols-outlined text-sm">location_on</span>
-                          {e.location}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <div className="text-center py-12 text-on-surface-variant">
-                <span className="material-symbols-outlined text-5xl mb-3 opacity-30">event</span>
-                <p>No upcoming events at the moment. Check back soon!</p>
-              </div>
-            )}
-          </div>
-        </section>
-
-        {/* Aerobics Mania CTA */}
-        <section className="py-16 lg:py-20 bg-tertiary text-on-tertiary">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-center gap-10">
-            <div className="flex-1">
-              <span className="inline-block px-3 py-1 bg-on-tertiary/10 rounded-full text-sm font-medium mb-4">
-                Signature Series
-              </span>
-              <h2 className="text-3xl font-bold mb-4">Aerobics Mania Series</h2>
-              <p className="text-on-tertiary/80 text-lg mb-6">
-                Our flagship outdoor aerobics event series — high-energy group fitness, expert instructors, and an electrifying community atmosphere.
-              </p>
-              <Link href="/aerobics-mania" className="inline-flex items-center gap-2 px-6 py-3 bg-white text-tertiary font-semibold rounded-full hover:bg-white/90 transition-colors">
-                Learn More <span className="material-symbols-outlined text-xl">arrow_forward</span>
-              </Link>
-            </div>
-            <div className="flex-1 grid grid-cols-2 gap-4">
-              {[
-                { icon: 'groups', label: 'Community-Driven', desc: 'Open to all fitness levels' },
-                { icon: 'music_note', label: 'High Energy', desc: 'Pumping music & pro instructors' },
-                { icon: 'park', label: 'Outdoor Sessions', desc: 'Fresh air, great vibes' },
-                { icon: 'emoji_events', label: 'Prizes & Awards', desc: 'For top performers' },
-              ].map(f => (
-                <div key={f.label} className="bg-on-tertiary/10 rounded-xl p-4">
-                  <span className="material-symbols-outlined text-2xl mb-2">{f.icon}</span>
-                  <div className="font-semibold text-sm">{f.label}</div>
-                  <div className="text-xs text-on-tertiary/70 mt-0.5">{f.desc}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Partners */}
-        {featuredPartners.length > 0 && (
-          <section className="py-16 bg-surface">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="text-center mb-10">
-                <h2 className="text-2xl font-bold text-on-surface">Our Partners &amp; Sponsors</h2>
-                <p className="text-on-surface-variant mt-1">Organisations making healthy living possible in Zambia</p>
-              </div>
-              <div className="flex flex-wrap justify-center gap-6 items-center">
-                {featuredPartners.map(p => (
-                  <div key={p.id} className="flex items-center justify-center h-16 px-6 bg-surface-container-low rounded-xl border border-outline-variant">
-                    {p.logo_url ? (
-                      <img src={p.logo_url} alt={p.name} className="max-h-10 max-w-32 object-contain" />
-                    ) : (
-                      <span className="text-sm font-medium text-on-surface-variant">{p.name}</span>
-                    )}
-                  </div>
-                ))}
-              </div>
-              <div className="text-center mt-8">
-                <Link href="/partners" className="text-primary font-medium hover:underline">
-                  View all partners →
-                </Link>
-              </div>
-            </div>
-          </section>
-        )}
-
-        {/* CTA Banner */}
-        <section className="py-16 bg-primary-container">
-          <div className="max-w-3xl mx-auto px-4 sm:px-6 text-center">
-            <h2 className="text-3xl font-bold text-on-primary-container mb-4">Ready to Start Your Fitness Journey?</h2>
-            <p className="text-on-primary-container/70 text-lg mb-8">
-              Connect with our team to find the right programme, register for an event, or bring wellness to your workplace.
+            <h1 className="font-headline-lg text-headline-lg lg:text-[48px] lg:leading-[56px] text-on-surface tracking-tight font-bold">
+              Building a healthier, fitter and more active <span className="text-primary">Zambia.</span>
+            </h1>
+            <p className="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
+              Defined Style Health &amp; Fitness Zambia leads the nation&apos;s largest structured aerobics movement, corporate wellness programmes, and community fitness activations — across all ten provinces.
             </p>
-            <div className="flex flex-wrap gap-4 justify-center">
-              <Link href="/contact" className="px-8 py-3 bg-primary text-white font-semibold rounded-full hover:bg-primary/90 transition-colors">
-                Get in Touch
+            <div className="pt-space-sm flex flex-wrap items-center gap-space-md">
+              <Link href="/contact" className="inline-flex items-center justify-center h-12 px-space-lg rounded-full bg-primary text-on-primary font-label-lg text-label-lg shadow-md hover:bg-primary-container transition-all group">
+                <span>Join the Movement</span>
+                <span className="material-symbols-outlined ml-space-xs transition-transform group-hover:translate-x-1">arrow_forward</span>
               </Link>
-              <Link href="/programmes" className="px-8 py-3 border-2 border-primary text-primary font-semibold rounded-full hover:bg-primary/5 transition-colors">
-                Browse Programmes
+              <Link href="/programmes" className="inline-flex items-center justify-center h-12 px-space-lg rounded-full bg-surface-container-high text-on-surface font-label-lg text-label-lg hover:bg-surface-variant transition-colors">
+                Explore Programmes
+              </Link>
+            </div>
+            {/* Stats */}
+            <div className="grid grid-cols-3 gap-space-md pt-space-lg w-full max-w-lg">
+              {[
+                { stat: '12+', label: 'Years of Impact' },
+                { stat: '45k+', label: 'Active Participants' },
+                { stat: '120+', label: 'Corporate Partners' },
+              ].map(s => (
+                <div key={s.label} className="p-space-sm rounded-xl bg-surface-container-low">
+                  <span className="font-headline-sm text-headline-sm text-primary font-bold block">{s.stat}</span>
+                  <span className="font-label-sm text-label-sm text-on-surface-variant">{s.label}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Right col */}
+          <div className="lg:col-span-5 relative">
+            <div className="relative w-full aspect-[4/5] rounded-3xl overflow-hidden shadow-xl bg-surface-container-high flex items-center justify-center">
+              <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-primary/10 to-transparent" />
+              <div className="text-center p-8">
+                <span className="material-symbols-outlined text-8xl text-primary/30">fitness_center</span>
+              </div>
+              <div className="absolute inset-0 bg-gradient-to-t from-inverse-surface/80 via-transparent to-transparent" />
+              {/* Event badge */}
+              <div className="absolute bottom-space-md left-space-md right-space-md p-space-md rounded-2xl bg-surface-container-lowest/90 backdrop-blur-md text-on-surface shadow-md">
+                <div className="flex items-center gap-space-sm">
+                  <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-on-primary shrink-0">
+                    <span className="material-symbols-outlined text-xl">sports_gymnastics</span>
+                  </div>
+                  <div className="min-w-0">
+                    <p className="font-title-sm text-title-sm font-semibold truncate">Aerobics Mania Lusaka</p>
+                    <p className="font-body-sm text-body-sm text-on-surface-variant">Saturday 06:30 AM · OYDC Stadium · Free Entry</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="hidden sm:flex absolute -top-4 -right-4 p-space-sm rounded-2xl bg-tertiary-fixed text-on-tertiary-fixed shadow-md items-center gap-space-xs">
+              <span className="material-symbols-outlined">bolt</span>
+              <span className="font-label-md text-label-md font-semibold">Since 2013</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Partner marquee */}
+      <section className="w-full bg-surface-container-low py-space-lg overflow-hidden">
+        <div className="mb-space-sm text-center">
+          <span className="font-label-sm text-label-sm text-outline uppercase tracking-widest">Our Partners &amp; Sponsors</span>
+        </div>
+        <div className="relative overflow-hidden">
+          <div className="flex gap-space-xl animate-partner-marquee" style={{ width: 'max-content' }}>
+            {[...partners, ...partners].map((p, i) => (
+              <div key={i} className="flex items-center justify-center px-space-lg py-space-sm bg-surface-container-lowest rounded-xl shadow-sm shrink-0">
+                <span className="font-label-lg text-label-lg text-on-surface-variant whitespace-nowrap">{p}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Impact Pillars */}
+      <section className="w-full max-w-[1280px] mx-auto px-margin lg:px-margin-lg py-space-xl">
+        <div className="text-center mb-space-xl">
+          <span className="font-label-sm text-label-sm text-primary uppercase tracking-widest font-semibold">Comprehensive Movement &amp; Vitality Disciplines</span>
+          <h2 className="font-headline-md text-headline-md text-on-surface font-bold mt-2">Impact Pillars</h2>
+          <div className="flex items-center justify-center gap-space-sm mt-space-md flex-wrap">
+            {['All Disciplines', 'Corporate', 'Community'].map((f, i) => (
+              <span key={f} className={`h-8 px-space-md rounded-lg font-label-md text-label-md inline-flex items-center ${i === 0 ? 'bg-primary text-on-primary' : 'bg-surface-container text-on-surface-variant'}`}>
+                {f}
+              </span>
+            ))}
+          </div>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-lg">
+          {impactPillars.map(p => (
+            <div key={p.title} className="bg-surface-container-lowest rounded-2xl p-space-lg shadow-sm hover:shadow-md transition-all border border-outline-variant/20 flex flex-col gap-space-sm">
+              <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${p.color}`}>
+                <span className="material-symbols-outlined text-2xl">{p.icon}</span>
+              </div>
+              <div>
+                <h3 className="font-title-md text-title-md font-semibold text-on-surface">{p.title}</h3>
+                <p className="font-body-sm text-body-sm text-on-surface-variant mt-1">{p.freq}</p>
+              </div>
+              <div className="flex items-center justify-between mt-auto pt-space-sm">
+                <span className="font-label-sm text-label-sm px-2 py-1 rounded-full bg-surface-container text-on-surface-variant">{p.tag}</span>
+                <span className="font-title-sm text-title-sm font-bold text-primary">{p.price}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Heritage / Editorial */}
+      <section className="w-full bg-surface-container py-space-xl">
+        <div className="max-w-[1280px] mx-auto px-margin lg:px-margin-lg">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-center">
+            <div className="lg:col-span-5">
+              <div className="relative rounded-3xl overflow-hidden shadow-xl bg-surface-container-high aspect-[3/4] flex items-center justify-center">
+                <div className="absolute inset-0 bg-gradient-to-br from-primary/30 via-primary/10 to-transparent" />
+                <span className="material-symbols-outlined text-8xl text-primary/20">person</span>
+                <div className="absolute inset-0 bg-gradient-to-t from-inverse-surface/80 via-inverse-surface/10 to-transparent" />
+                <div className="absolute bottom-0 left-0 right-0 p-space-lg text-inverse-on-surface">
+                  <span className="font-label-sm text-label-sm uppercase tracking-widest text-primary-fixed-dim">Founder &amp; Lead Aerobics Master</span>
+                  <h3 className="font-headline-sm text-headline-sm font-bold text-inverse-on-surface">Makungo Muyembe</h3>
+                  <p className="font-body-sm text-body-sm text-inverse-on-surface/80">&quot;The Fitness Cyborg&quot; · Pioneer of Aerobics Mania</p>
+                </div>
+                <div className="absolute top-space-md left-space-md px-space-sm py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur font-label-sm text-label-sm text-on-surface shadow-sm">
+                  Lusaka Headquarters
+                </div>
+              </div>
+            </div>
+            <div className="lg:col-span-7 flex flex-col space-y-space-md">
+              <span className="font-label-sm text-label-sm uppercase tracking-widest text-primary font-semibold">Our Heritage</span>
+              <h2 className="font-headline-md text-headline-md text-on-surface font-bold tracking-tight">
+                Fitness that brings people together
+              </h2>
+              <p className="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                Since 2013, Defined Style has grown from a modest community aerobics gathering into Zambia&apos;s leading fitness institution — serving corporates, communities, and competitive athletes across all 10 provinces.
+              </p>
+              <div className="space-y-space-sm pt-space-xs">
+                {[
+                  { icon: 'workspace_premium', title: 'Structured Excellence', desc: 'Evidence-based programmes designed by certified professionals for measurable health outcomes.' },
+                  { icon: 'analytics', title: 'Proven Impact', desc: '45,000+ active participants and 120+ corporate partners trust the Defined Style methodology.' },
+                  { icon: 'diversity_3', title: 'Inclusive Community', desc: 'From free open-air aerobics to executive wellness retainers — fitness for everyone, everywhere.' },
+                ].map(item => (
+                  <div key={item.title} className="flex items-start gap-space-md p-space-md rounded-2xl bg-surface-container-lowest shadow-sm">
+                    <div className="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+                      <span className="material-symbols-outlined text-xl">{item.icon}</span>
+                    </div>
+                    <div>
+                      <h4 className="font-title-sm text-title-sm font-semibold text-on-surface">{item.title}</h4>
+                      <p className="font-body-sm text-body-sm text-on-surface-variant">{item.desc}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Band */}
+      <section className="w-full max-w-[1280px] mx-auto px-margin lg:px-margin-lg py-space-xl">
+        <div
+          className="relative rounded-3xl overflow-hidden p-space-lg md:p-12 shadow-lg text-center"
+          style={{ background: 'linear-gradient(135deg, rgb(30,58,138) 0%, rgb(29,78,216) 100%)' }}
+        >
+          <div className="absolute -right-20 -top-20 w-80 h-80 rounded-full bg-white/10 blur-3xl pointer-events-none" />
+          <div className="absolute -left-20 -bottom-20 w-80 h-80 rounded-full bg-white/5 blur-3xl pointer-events-none" />
+          <div className="relative z-10 max-w-2xl mx-auto flex flex-col items-center space-y-space-md">
+            <div className="inline-flex items-center gap-space-xs px-3 py-1 rounded-full bg-white/15 text-white">
+              <span className="material-symbols-outlined text-sm">fitness_center</span>
+              <span className="font-label-sm text-label-sm uppercase tracking-wider font-semibold">Start Your Transformation</span>
+            </div>
+            <h2 className="font-headline-lg text-headline-lg lg:text-[40px] lg:leading-[48px] font-bold text-white tracking-tight">
+              Your health is your greatest investment.
+            </h2>
+            <p className="font-body-lg text-body-lg text-white/80 max-w-xl">
+              Join Zambia&apos;s leading fitness movement. Whether you&apos;re an individual or an organization — our trainers are ready.
+            </p>
+            <div className="pt-space-md flex flex-wrap items-center justify-center gap-space-md">
+              <Link href="/contact" className="inline-flex items-center justify-center h-12 px-space-xl rounded-full bg-white text-primary font-label-lg text-label-lg shadow-md hover:bg-slate-100 transition-all">
+                Join the Movement
+              </Link>
+              <Link href="/contact" className="inline-flex items-center justify-center h-12 px-space-xl rounded-full border border-white/40 text-white font-label-lg text-label-lg hover:bg-white/10 transition-all">
+                Work With Us
               </Link>
             </div>
           </div>
-        </section>
-
-      </main>
-      <PublicFooter />
-    </div>
+        </div>
+      </section>
+    </main>
   )
 }

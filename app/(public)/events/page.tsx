@@ -1,173 +1,112 @@
-import sql from '@/lib/db'
+import type { Metadata } from 'next'
 import Link from 'next/link'
 
-interface Event {
-  id: number; title: string; description: string; event_date: string; event_time?: string
-  location: string; type: string; image_url?: string; free_entry: boolean; status: string
-  organizer_name?: string; rsvp_link?: string
+export const metadata: Metadata = {
+  title: 'Events & Marathons — Defined Style Health & Fitness Zambia',
+  description: 'Upcoming fitness events, marathons, and running races across Zambia.',
 }
 
-async function getEvents(): Promise<Event[]> {
-  try {
-    return await sql`SELECT * FROM events WHERE status != 'cancelled' ORDER BY event_date ASC` as Event[]
-  } catch {
-    return []
-  }
-}
+const upcomingEvents = [
+  { icon: 'sports_gymnastics', date: 'TBC', title: 'Aerobics Mania Lusaka', location: 'OYDC Stadium, Lusaka', price: 'Free', type: 'Aerobics' },
+  { icon: 'sprint', date: 'TBC', title: 'Lusaka Half Marathon', location: 'Lusaka CBD, Zambia', price: 'K200', type: 'Marathon' },
+  { icon: 'directions_run', date: 'TBC', title: 'Corporate 5K Challenge', location: 'Manda Hill, Lusaka', price: 'K150', type: 'Corporate Race' },
+  { icon: 'sports_gymnastics', date: 'TBC', title: 'Aerobics Mania Ndola', location: 'Arthur Davies Stadium, Ndola', price: 'Free', type: 'Aerobics' },
+  { icon: 'sprint', date: 'TBC', title: 'Livingstone Marathon', location: 'Livingstone City Center', price: 'K250', type: 'Marathon' },
+  { icon: 'directions_run', date: 'TBC', title: 'Provincial Run Series', location: 'Nationwide · Multiple Cities', price: 'K100', type: 'Community Race' },
+]
 
-export const metadata = { title: 'Events & Marathons — Defined Style Fitness' }
-
-function fmtDate(d: string) {
-  return new Date(d).toLocaleDateString('en-ZM', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' })
-}
-
-const typeLabels: Record<string, string> = {
-  marathon: 'Marathon',
-  aerobics_mania: 'Aerobics Mania',
-  community_camp: 'Community Camp',
-  corporate_challenge: 'Corporate Challenge',
-}
-
-export default async function EventsPage() {
-  const events = await getEvents()
-  const now = new Date()
-  const upcoming = events.filter(e => new Date(e.event_date) >= now)
-  const past = events.filter(e => new Date(e.event_date) < now)
-
+export default function EventsPage() {
   return (
-    <>
+    <main className="w-full pt-20 bg-surface min-h-screen">
       {/* Hero */}
-      <section className="bg-primary text-on-primary py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
-            <h1 className="text-4xl sm:text-5xl font-bold mb-4">Events &amp; Marathons</h1>
-            <p className="text-xl text-on-primary/80">
-              Join thousands of participants at Zambia&apos;s most exciting fitness events.
+      <section className="relative w-full overflow-hidden bg-surface-container-low py-space-xl border-b border-outline-variant/20">
+        <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-primary/5 blur-3xl pointer-events-none" />
+        <div className="max-w-[1280px] mx-auto px-margin lg:px-margin-lg text-center relative z-10">
+          <div className="inline-flex items-center gap-space-xs px-space-sm py-1 rounded-full bg-surface-container-highest text-primary font-label-md text-label-md uppercase tracking-wider mb-space-sm">
+            <span className="material-symbols-outlined text-sm">event</span>
+            <span>Events &amp; Marathons</span>
+          </div>
+          <h1 className="font-headline-lg text-headline-lg lg:text-[42px] lg:leading-[50px] font-bold text-on-surface tracking-tight max-w-3xl mx-auto">
+            Upcoming Events &amp; Races
+          </h1>
+          <p className="font-body-lg text-body-lg text-on-surface-variant mt-space-sm max-w-2xl mx-auto">
+            From mass aerobics festivals to competitive marathons — Defined Style brings Zambia together through movement. Join thousands of participants across the country.
+          </p>
+        </div>
+      </section>
+
+      {/* Stats */}
+      <section className="w-full max-w-[1280px] mx-auto px-margin lg:px-margin-lg py-space-lg">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-space-md">
+          {[
+            { icon: 'event', stat: '20+', label: 'Events Per Year' },
+            { icon: 'location_on', stat: '10', label: 'Provinces Covered' },
+            { icon: 'groups', stat: '45k+', label: 'Annual Participants' },
+            { icon: 'emoji_events', stat: '12+', label: 'Years Running' },
+          ].map(s => (
+            <div key={s.label} className="bg-surface-container-low rounded-2xl p-space-md shadow-sm flex flex-col gap-space-xs">
+              <span className="material-symbols-outlined text-primary text-2xl">{s.icon}</span>
+              <span className="font-headline-sm text-headline-sm font-bold text-on-surface">{s.stat}</span>
+              <span className="font-label-sm text-label-sm text-on-surface-variant">{s.label}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Events Grid */}
+      <section className="w-full max-w-[1280px] mx-auto px-margin lg:px-margin-lg py-space-xl">
+        <div className="mb-space-lg">
+          <span className="font-label-sm text-label-sm text-primary uppercase tracking-widest font-semibold">Schedule</span>
+          <h2 className="font-headline-md text-headline-md text-on-surface font-bold mt-1">Upcoming Events</h2>
+          <p className="font-body-md text-body-md text-on-surface-variant mt-1">Dates are confirmed as events are scheduled. Check back regularly or follow our social channels for announcements.</p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-lg">
+          {upcomingEvents.map(event => (
+            <div key={event.title} className="bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all border border-outline-variant/20 flex flex-col">
+              <div className="h-40 bg-surface-container-high flex items-center justify-center relative">
+                <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent" />
+                <span className="material-symbols-outlined text-6xl text-primary/20">{event.icon}</span>
+                <span className="absolute top-space-sm left-space-sm font-label-sm text-label-sm px-2 py-1 rounded-full bg-primary text-on-primary uppercase">{event.type}</span>
+                <span className="absolute top-space-sm right-space-sm font-title-sm text-title-sm font-bold px-2 py-1 rounded-full bg-primary-fixed text-on-primary-fixed">{event.price}</span>
+              </div>
+              <div className="p-space-lg flex flex-col gap-space-sm flex-1">
+                <div className="flex items-center gap-space-xs text-outline">
+                  <span className="material-symbols-outlined text-sm">calendar_today</span>
+                  <span className="font-label-sm text-label-sm">{event.date}</span>
+                </div>
+                <h3 className="font-title-lg text-title-lg font-semibold text-on-surface">{event.title}</h3>
+                <div className="flex items-center gap-space-xs text-on-surface-variant">
+                  <span className="material-symbols-outlined text-sm">location_on</span>
+                  <span className="font-body-sm text-body-sm">{event.location}</span>
+                </div>
+                <Link href="/contact" className="mt-auto inline-flex items-center justify-center h-10 px-space-md rounded-full bg-primary text-on-primary font-label-lg text-label-lg hover:bg-primary-container transition-colors">
+                  Register Interest
+                </Link>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="w-full max-w-[1280px] mx-auto px-margin lg:px-margin-lg pb-space-xl">
+        <div className="bg-primary text-on-primary rounded-3xl p-space-lg lg:p-space-xl shadow-lg relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-space-lg">
+          <div className="absolute -right-20 -top-20 w-80 h-80 rounded-full bg-white/10 blur-3xl pointer-events-none" />
+          <div className="relative z-10 max-w-2xl">
+            <h2 className="font-headline-md text-headline-md lg:font-headline-lg font-bold text-white leading-tight">
+              Don&apos;t Miss the Next Event.
+            </h2>
+            <p className="font-body-md text-body-md text-white/90 mt-space-xs">
+              Register your interest or get in touch to organize a custom event with Defined Style Fitness.
             </p>
           </div>
-        </div>
-      </section>
-
-      {/* Event types */}
-      <section className="py-10 bg-surface-container-low border-b border-outline-variant">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap gap-3">
-            {Object.entries(typeLabels).map(([key, label]) => (
-              <div key={key} className="flex items-center gap-2 px-4 py-2 bg-surface border border-outline-variant rounded-full">
-                <span className="material-symbols-outlined text-primary text-base">
-                  {key === 'marathon' ? 'directions_run' : key === 'aerobics_mania' ? 'sports_gymnastics' : key === 'community_camp' ? 'park' : 'business'}
-                </span>
-                <span className="text-sm font-medium text-on-surface">{label}</span>
-              </div>
-            ))}
+          <div className="relative z-10 flex flex-col sm:flex-row items-center gap-space-sm shrink-0">
+            <Link href="/contact" className="px-7 h-12 rounded-full bg-white text-primary font-label-lg text-label-lg font-bold hover:bg-slate-100 transition-colors shadow-md flex items-center justify-center gap-2">
+              Contact Us
+            </Link>
           </div>
         </div>
       </section>
-
-      {/* Upcoming events */}
-      <section className="py-16 bg-surface">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl font-bold text-on-surface mb-8">
-            Upcoming Events {upcoming.length > 0 && <span className="ml-2 text-sm font-normal text-on-surface-variant">({upcoming.length})</span>}
-          </h2>
-          {upcoming.length > 0 ? (
-            <div className="space-y-6">
-              {upcoming.map(e => (
-                <article key={e.id} className="bg-white rounded-xl border border-outline-variant overflow-hidden hover:shadow-md transition-shadow">
-                  <div className="flex flex-col md:flex-row">
-                    <div className="md:w-56 h-48 md:h-auto bg-primary/5 shrink-0 relative overflow-hidden">
-                      {e.image_url ? (
-                        <img src={e.image_url} alt={e.title} className="w-full h-full object-cover" />
-                      ) : (
-                        <div className="w-full h-full flex items-center justify-center">
-                          <span className="material-symbols-outlined text-5xl text-primary/20">event</span>
-                        </div>
-                      )}
-                    </div>
-                    <div className="flex-1 p-6">
-                      <div className="flex flex-wrap gap-2 mb-3">
-                        <span className="px-2 py-1 bg-primary/10 text-primary text-xs font-medium rounded-full">
-                          {typeLabels[e.type] || e.type?.replace(/_/g, ' ')}
-                        </span>
-                        {e.free_entry && (
-                          <span className="px-2 py-1 bg-success/10 text-success text-xs font-medium rounded-full">Free Entry</span>
-                        )}
-                        <span className={`px-2 py-1 text-xs font-medium rounded-full ${
-                          e.status === 'upcoming' ? 'bg-primary/10 text-primary' : 'bg-surface-container text-on-surface-variant'
-                        }`}>
-                          {e.status}
-                        </span>
-                      </div>
-                      <h3 className="text-xl font-semibold text-on-surface mb-3">{e.title}</h3>
-                      {e.description && <p className="text-on-surface-variant text-sm leading-relaxed mb-4 line-clamp-3">{e.description}</p>}
-                      <div className="flex flex-wrap gap-4 mb-4">
-                        <span className="flex items-center gap-1 text-sm text-on-surface-variant">
-                          <span className="material-symbols-outlined text-base">calendar_today</span>
-                          {fmtDate(e.event_date)}
-                        </span>
-                        {e.event_time && (
-                          <span className="flex items-center gap-1 text-sm text-on-surface-variant">
-                            <span className="material-symbols-outlined text-base">schedule</span>
-                            {e.event_time}
-                          </span>
-                        )}
-                        <span className="flex items-center gap-1 text-sm text-on-surface-variant">
-                          <span className="material-symbols-outlined text-base">location_on</span>
-                          {e.location}
-                        </span>
-                      </div>
-                      <div className="flex flex-wrap gap-3">
-                        <Link href={`/events/${e.id}/register`} className="px-5 py-2 bg-primary text-on-primary text-sm font-medium rounded-full hover:bg-primary/90 transition-colors">
-                          Register Now
-                        </Link>
-                        {e.rsvp_link && (
-                          <a href={e.rsvp_link} target="_blank" rel="noopener noreferrer" className="px-5 py-2 border border-primary text-primary text-sm font-medium rounded-full hover:bg-primary/5 transition-colors">
-                            External RSVP
-                          </a>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                </article>
-              ))}
-            </div>
-          ) : (
-            <div className="text-center py-16 text-on-surface-variant bg-surface-container-low rounded-xl border border-outline-variant">
-              <span className="material-symbols-outlined text-5xl mb-4 opacity-30">event_busy</span>
-              <p className="text-lg">No upcoming events right now.</p>
-              <p className="text-sm mt-2">Follow us on social media to be notified when new events are announced.</p>
-            </div>
-          )}
-        </div>
-      </section>
-
-      {/* Past events */}
-      {past.length > 0 && (
-        <section className="py-16 bg-surface-container-low">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-2xl font-bold text-on-surface mb-8">Past Events</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {past.slice(0, 6).map(e => (
-                <div key={e.id} className="bg-white rounded-xl border border-outline-variant overflow-hidden opacity-80">
-                  <div className="h-36 bg-primary/5 relative">
-                    {e.image_url ? (
-                      <img src={e.image_url} alt={e.title} className="w-full h-full object-cover grayscale-[40%]" />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center">
-                        <span className="material-symbols-outlined text-4xl text-primary/20">event</span>
-                      </div>
-                    )}
-                  </div>
-                  <div className="p-4">
-                    <span className="text-xs text-on-surface-variant">{fmtDate(e.event_date)} · {e.location}</span>
-                    <h3 className="font-semibold text-on-surface mt-1">{e.title}</h3>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-    </>
+    </main>
   )
 }

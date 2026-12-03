@@ -1,112 +1,137 @@
 'use client'
 import { useState } from 'react'
 
-export default function ContactForm() {
-  const [form, setForm] = useState({ name: '', email: '', phone: '', subject: '', message: '' })
-  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
-  const [error, setError] = useState('')
+const categories = [
+  { value: 'general', label: 'General Enquiry' },
+  { value: 'corporate', label: 'Corporate Wellness' },
+  { value: 'aerobics', label: 'Aerobics Mania' },
+  { value: 'events', label: 'Events & Marathons' },
+  { value: 'partnerships', label: 'Partnerships & Sponsorships' },
+  { value: 'media', label: 'Media & Press' },
+  { value: 'other', label: 'Other' },
+]
 
-  async function handleSubmit(e: React.FormEvent) {
-    e.preventDefault()
-    setStatus('loading')
-    setError('')
-    try {
-      const res = await fetch('/api/public/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
-      })
-      const data = await res.json()
-      if (!res.ok) { setError(data.error || 'Submission failed.'); setStatus('error'); return }
-      setStatus('success')
-    } catch {
-      setError('Something went wrong. Please try again.')
-      setStatus('error')
-    }
-  }
+export default function ContactForm({ initialCategory }: { initialCategory?: string }) {
+  const [submitted, setSubmitted] = useState(false)
+  const [category, setCategory] = useState(initialCategory || '')
 
-  if (status === 'success') {
+  if (submitted) {
     return (
-      <div className="bg-success/10 border border-success/30 rounded-xl p-10 text-center">
-        <span className="material-symbols-outlined text-6xl text-success mb-4">mark_email_read</span>
-        <h3 className="text-xl font-semibold text-on-surface mb-2">Message Received!</h3>
-        <p className="text-on-surface-variant">
-          Thank you, <strong>{form.name}</strong>! We&apos;ll get back to you at {form.email} within 24 hours.
-        </p>
+      <div className="p-space-lg rounded-2xl bg-primary/5 border border-primary/20 flex items-start gap-space-md">
+        <span className="material-symbols-outlined text-primary text-3xl shrink-0">check_circle</span>
+        <div>
+          <p className="font-title-md text-title-md font-bold text-on-surface">Message Sent!</p>
+          <p className="font-body-md text-body-md text-on-surface-variant mt-1">
+            Thank you for reaching out. Our team will get back to you within 24–48 business hours.
+          </p>
+        </div>
       </div>
     )
   }
 
-  const field = (id: keyof typeof form, label: string, type = 'text', required = false, placeholder = '') => (
-    <div>
-      <label className="block text-sm font-medium text-on-surface mb-1" htmlFor={id}>
-        {label}{required && ' *'}
-      </label>
-      <input
-        id={id} type={type} required={required} value={form[id]}
-        onChange={e => setForm(f => ({ ...f, [id]: e.target.value }))}
-        placeholder={placeholder}
-        className="w-full px-4 py-2.5 border border-outline rounded-lg text-on-surface bg-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary text-sm"
-      />
-    </div>
-  )
-
   return (
-    <form onSubmit={handleSubmit} className="space-y-5">
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-        {field('name', 'Full Name', 'text', true, 'Your name')}
-        {field('email', 'Email Address', 'email', true, 'you@example.com')}
+    <form
+      className="flex flex-col gap-space-lg"
+      onSubmit={e => { e.preventDefault(); setSubmitted(true) }}
+    >
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+        <div className="flex flex-col gap-1.5">
+          <label className="font-label-lg text-label-lg text-on-surface font-medium" htmlFor="fullName">
+            Full Name <span className="text-error">*</span>
+          </label>
+          <input
+            id="fullName" type="text" required placeholder="Your full name"
+            className="w-full bg-surface-container-low text-on-surface rounded-xl px-space-md py-3 font-body-md border border-outline-variant/40 focus:outline-none focus:ring-2 focus:ring-primary shadow-sm"
+          />
+        </div>
+        <div className="flex flex-col gap-1.5">
+          <label className="font-label-lg text-label-lg text-on-surface font-medium" htmlFor="organization">
+            Organization
+          </label>
+          <input
+            id="organization" type="text" placeholder="Company or organization (optional)"
+            className="w-full bg-surface-container-low text-on-surface rounded-xl px-space-md py-3 font-body-md border border-outline-variant/40 focus:outline-none focus:ring-2 focus:ring-primary shadow-sm"
+          />
+        </div>
+        <div className="flex flex-col gap-1.5">
+          <label className="font-label-lg text-label-lg text-on-surface font-medium" htmlFor="email">
+            Email Address <span className="text-error">*</span>
+          </label>
+          <input
+            id="email" type="email" required placeholder="your@email.com"
+            className="w-full bg-surface-container-low text-on-surface rounded-xl px-space-md py-3 font-body-md border border-outline-variant/40 focus:outline-none focus:ring-2 focus:ring-primary shadow-sm"
+          />
+        </div>
+        <div className="flex flex-col gap-1.5">
+          <label className="font-label-lg text-label-lg text-on-surface font-medium" htmlFor="phone">
+            Phone / WhatsApp
+          </label>
+          <input
+            id="phone" type="tel" placeholder="+260 ..."
+            className="w-full bg-surface-container-low text-on-surface rounded-xl px-space-md py-3 font-body-md border border-outline-variant/40 focus:outline-none focus:ring-2 focus:ring-primary shadow-sm"
+          />
+        </div>
       </div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-        {field('phone', 'Phone Number', 'tel', false, '+260 97 000 0000')}
-        <div>
-          <label className="block text-sm font-medium text-on-surface mb-1" htmlFor="subject">Subject</label>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+        <div className="flex flex-col gap-1.5">
+          <label className="font-label-lg text-label-lg text-on-surface font-medium" htmlFor="category">
+            Category <span className="text-error">*</span>
+          </label>
           <select
-            id="subject" value={form.subject}
-            onChange={e => setForm(f => ({ ...f, subject: e.target.value }))}
-            className="w-full px-4 py-2.5 border border-outline rounded-lg text-on-surface bg-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary text-sm"
+            id="category" required value={category} onChange={e => setCategory(e.target.value)}
+            className="w-full appearance-none bg-surface-container-low text-on-surface rounded-xl px-space-md py-3 font-body-md border border-outline-variant/40 focus:outline-none focus:ring-2 focus:ring-primary shadow-sm"
           >
-            <option value="">Select a topic</option>
-            <option value="general">General Enquiry</option>
-            <option value="programmes">Programme Information</option>
-            <option value="events">Event Registration</option>
-            <option value="corporate">Corporate Wellness</option>
-            <option value="partnerships">Partnerships & Sponsorship</option>
-            <option value="media">Media & Press</option>
+            <option value="">Select a category...</option>
+            {categories.map(c => (
+              <option key={c.value} value={c.value}>{c.label}</option>
+            ))}
           </select>
         </div>
+        <div className="flex flex-col gap-1.5">
+          <label className="font-label-lg text-label-lg text-on-surface font-medium" htmlFor="subject">
+            Subject <span className="text-error">*</span>
+          </label>
+          <input
+            id="subject" type="text" required placeholder="Brief subject line"
+            className="w-full bg-surface-container-low text-on-surface rounded-xl px-space-md py-3 font-body-md border border-outline-variant/40 focus:outline-none focus:ring-2 focus:ring-primary shadow-sm"
+          />
+        </div>
       </div>
-      <div>
-        <label className="block text-sm font-medium text-on-surface mb-1" htmlFor="message">Message *</label>
+
+      <div className="flex flex-col gap-1.5">
+        <label className="font-label-lg text-label-lg text-on-surface font-medium">Preferred Contact Method</label>
+        <div className="flex gap-space-lg flex-wrap">
+          {['Email', 'Phone', 'WhatsApp'].map(method => (
+            <label key={method} className="inline-flex items-center gap-space-xs cursor-pointer">
+              <input
+                type="radio" name="contactMethod" value={method.toLowerCase()}
+                defaultChecked={method === 'Email'}
+                className="accent-primary w-4 h-4"
+              />
+              <span className="font-body-md text-body-md text-on-surface">{method}</span>
+            </label>
+          ))}
+        </div>
+      </div>
+
+      <div className="flex flex-col gap-1.5">
+        <label className="font-label-lg text-label-lg text-on-surface font-medium" htmlFor="message">
+          Message <span className="text-error">*</span>
+        </label>
         <textarea
-          id="message" required rows={5} value={form.message}
-          onChange={e => setForm(f => ({ ...f, message: e.target.value }))}
-          placeholder="How can we help you?"
-          className="w-full px-4 py-2.5 border border-outline rounded-lg text-on-surface bg-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary text-sm resize-none"
+          id="message" required rows={5}
+          placeholder="Tell us how we can help..."
+          className="w-full bg-surface-container-low text-on-surface rounded-xl p-space-md font-body-md border border-outline-variant/40 focus:outline-none focus:ring-2 focus:ring-primary shadow-sm resize-y"
         />
       </div>
-      {error && (
-        <div className="flex items-center gap-2 text-error text-sm bg-error-container p-3 rounded-lg">
-          <span className="material-symbols-outlined text-base">error</span>
-          {error}
-        </div>
-      )}
+
       <button
         type="submit"
-        disabled={status === 'loading'}
-        className="w-full py-3 bg-primary text-on-primary font-semibold rounded-full hover:bg-primary/90 transition-colors disabled:opacity-60 flex items-center justify-center gap-2"
+        className="w-full sm:w-auto px-8 h-12 rounded-full bg-primary text-on-primary font-label-lg text-label-lg font-semibold hover:bg-primary-container transition-all shadow-md flex items-center justify-center gap-space-xs"
       >
-        {status === 'loading' ? (
-          <>
-            <span className="animate-spin h-4 w-4 border-2 border-on-primary/30 border-t-on-primary rounded-full" />
-            Sending…
-          </>
-        ) : (
-          <>
-            <span className="material-symbols-outlined text-xl">send</span>
-            Send Message
-          </>
-        )}
+        <span>Submit Enquiry</span>
+        <span className="material-symbols-outlined text-lg">send</span>
       </button>
     </form>
   )
