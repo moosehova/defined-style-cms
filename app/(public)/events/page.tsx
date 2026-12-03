@@ -1,21 +1,76 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import sql from '@/lib/db'
+
+export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
   title: 'Events & Marathons — Defined Style Health & Fitness Zambia',
   description: 'Upcoming fitness events, marathons, and running races across Zambia.',
 }
 
-const upcomingEvents = [
-  { icon: 'sports_gymnastics', date: 'TBC', title: 'Aerobics Mania Lusaka', location: 'OYDC Stadium, Lusaka', price: 'Free', type: 'Aerobics' },
-  { icon: 'sprint', date: 'TBC', title: 'Lusaka Half Marathon', location: 'Lusaka CBD, Zambia', price: 'K200', type: 'Marathon' },
-  { icon: 'directions_run', date: 'TBC', title: 'Corporate 5K Challenge', location: 'Manda Hill, Lusaka', price: 'K150', type: 'Corporate Race' },
-  { icon: 'sports_gymnastics', date: 'TBC', title: 'Aerobics Mania Ndola', location: 'Arthur Davies Stadium, Ndola', price: 'Free', type: 'Aerobics' },
-  { icon: 'sprint', date: 'TBC', title: 'Livingstone Marathon', location: 'Livingstone City Center', price: 'K250', type: 'Marathon' },
-  { icon: 'directions_run', date: 'TBC', title: 'Provincial Run Series', location: 'Nationwide · Multiple Cities', price: 'K100', type: 'Community Race' },
+type DbEvent = {
+  id: number
+  title: string
+  description: string | null
+  event_date: string
+  event_time: string | null
+  location: string
+  type: string
+  image_url: string | null
+  free_entry: boolean
+  status: string
+  organizer_name: string | null
+  rsvp_link: string | null
+}
+
+function typeToIcon(type: string): string {
+  const t = (type ?? '').toLowerCase()
+  if (t.includes('aerobic') || t.includes('gymnastics') || t.includes('mania')) return 'sports_gymnastics'
+  if (t.includes('marathon') || t.includes('running') || t.includes('race') || t.includes('run')) return 'sprint'
+  if (t.includes('corporate') || t.includes('enterprise')) return 'corporate_fare'
+  if (t.includes('community') || t.includes('outreach') || t.includes('bootcamp')) return 'volunteer_activism'
+  return 'directions_run'
+}
+
+function fmtDate(d: string | null): string {
+  if (!d) return 'TBC'
+  try { return new Date(d).toLocaleDateString('en-ZM', { day: 'numeric', month: 'short', year: 'numeric' }) }
+  catch { return 'TBC' }
+}
+
+const fallbackEvents = [
+  { icon: 'sports_gymnastics', date: 'TBC', title: 'Aerobics Mania Lusaka', location: 'OYDC Stadium, Lusaka', price: 'Free', type: 'Aerobics', rsvpLink: null },
+  { icon: 'sprint', date: 'TBC', title: 'Lusaka Half Marathon', location: 'Lusaka CBD, Zambia', price: 'K200', type: 'Marathon', rsvpLink: null },
+  { icon: 'directions_run', date: 'TBC', title: 'Corporate 5K Challenge', location: 'Manda Hill, Lusaka', price: 'K150', type: 'Corporate Race', rsvpLink: null },
+  { icon: 'sports_gymnastics', date: 'TBC', title: 'Aerobics Mania Ndola', location: 'Arthur Davies Stadium, Ndola', price: 'Free', type: 'Aerobics', rsvpLink: null },
+  { icon: 'sprint', date: 'TBC', title: 'Livingstone Marathon', location: 'Livingstone City Center', price: 'K250', type: 'Marathon', rsvpLink: null },
+  { icon: 'directions_run', date: 'TBC', title: 'Provincial Run Series', location: 'Nationwide · Multiple Cities', price: 'K100', type: 'Community Race', rsvpLink: null },
 ]
 
-export default function EventsPage() {
+async function getEvents() {
+  try {
+    const rows = await sql`SELECT * FROM events WHERE status != 'cancelled' ORDER BY event_date ASC` as DbEvent[]
+    return rows
+  } catch {
+    return []
+  }
+}
+
+export default async function EventsPage() {
+  const dbEvents = await getEvents()
+  const events = dbEvents.length > 0
+    ? dbEvents.map(e => ({
+        icon: typeToIcon(e.type),
+        date: fmtDate(e.event_date),
+        title: e.title,
+        location: e.location,
+        price: e.free_entry ? 'Free' : 'Register',
+        type: e.type,
+        rsvpLink: e.rsvp_link,
+      }))
+    : fallbackEvents
+
   return (
     <main className="w-full pt-20 bg-surface min-h-screen">
       {/* Hero */}
@@ -61,8 +116,8 @@ export default function EventsPage() {
           <p className="font-body-md text-body-md text-on-surface-variant mt-1">Dates are confirmed as events are scheduled. Check back regularly or follow our social channels for announcements.</p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-lg">
-          {upcomingEvents.map(event => (
-            <div key={event.title} className="bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all border border-outline-variant/20 flex flex-col">
+          {events.map((event, i) => (
+            <div key={`${event.title}-${i}`} className="bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all border border-outline-variant/20 flex flex-col">
               <div className="h-40 bg-surface-container-high flex items-center justify-center relative">
                 <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent" />
                 <span className="material-symbols-outlined text-6xl text-primary/20">{event.icon}</span>
@@ -79,9 +134,15 @@ export default function EventsPage() {
                   <span className="material-symbols-outlined text-sm">location_on</span>
                   <span className="font-body-sm text-body-sm">{event.location}</span>
                 </div>
-                <Link href="/contact" className="mt-auto inline-flex items-center justify-center h-10 px-space-md rounded-full bg-primary text-on-primary font-label-lg text-label-lg hover:bg-primary-container transition-colors">
-                  Register Interest
-                </Link>
+                {event.rsvpLink ? (
+                  <a href={event.rsvpLink} target="_blank" rel="noopener noreferrer" className="mt-auto inline-flex items-center justify-center h-10 px-space-md rounded-full bg-primary text-on-primary font-label-lg text-label-lg hover:bg-primary-container transition-colors">
+                    Register Now
+                  </a>
+                ) : (
+                  <Link href="/contact" className="mt-auto inline-flex items-center justify-center h-10 px-space-md rounded-full bg-primary text-on-primary font-label-lg text-label-lg hover:bg-primary-container transition-colors">
+                    Register Interest
+                  </Link>
+                )}
               </div>
             </div>
           ))}

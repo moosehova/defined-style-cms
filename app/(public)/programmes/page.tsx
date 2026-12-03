@@ -1,12 +1,37 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import sql from '@/lib/db'
+
+export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
   title: 'Our Programmes — Defined Style Health & Fitness Zambia',
   description: "Explore professional corporate wellness, public workouts, marathons, and Aerobics Mania sessions.",
 }
 
-const programmes = [
+type DbProgramme = {
+  id: number
+  name: string
+  description: string | null
+  full_description: string | null
+  type: string
+  slug: string | null
+  schedule: string | null
+  price: string | null
+  capacity: number | null
+  active: boolean
+  image_url: string | null
+}
+
+const typeConfig: Record<string, { icon: string; badge: string; iconColor: string; tags: string[]; href: string }> = {
+  flagship: { icon: 'sports_gymnastics', badge: 'Flagship', iconColor: 'bg-primary text-on-primary', tags: ['Public', 'Aerobics Mania'], href: '/aerobics-mania' },
+  enterprise: { icon: 'corporate_fare', badge: 'Corporate', iconColor: 'bg-secondary-container text-on-secondary-container', tags: ['Corporate', 'Wellness'], href: '/corporate-wellness' },
+  endurance: { icon: 'sprint', badge: 'Race', iconColor: 'bg-surface-container-highest text-on-surface', tags: ['Community', 'Endurance'], href: '/events' },
+  civic: { icon: 'volunteer_activism', badge: 'Free', iconColor: 'bg-primary-fixed text-on-primary-fixed', tags: ['Community', 'Outreach'], href: '/about' },
+  youth: { icon: 'star', badge: 'Youth', iconColor: 'bg-tertiary-fixed text-on-tertiary-fixed', tags: ['Youth', 'High Performance'], href: '/contact' },
+}
+
+const fallbackProgrammes = [
   {
     badge: 'Flagship', freq: 'Weekly', price: 'ZMW 50',
     title: 'Aerobics Mania Public Sessions',
@@ -14,6 +39,7 @@ const programmes = [
     icon: 'sports_gymnastics', iconColor: 'bg-primary text-on-primary',
     tags: ['Public', 'Aerobics Mania'],
     cta: 'Join a Session', href: '/contact',
+    image_url: null,
   },
   {
     badge: 'Corporate', freq: 'On-site', price: 'Custom',
@@ -22,14 +48,16 @@ const programmes = [
     icon: 'corporate_fare', iconColor: 'bg-secondary-container text-on-secondary-container',
     tags: ['Corporate', 'Wellness'],
     cta: 'Request Proposal', href: '/corporate-wellness',
+    image_url: null,
   },
   {
     badge: 'Quarterly', freq: 'Massive Event', price: 'K150',
     title: 'Aerobics Mania Series',
-    desc: 'Zambia\'s biggest mass fitness festival — thousands of participants moving together in stadiums and open-air arenas.',
+    desc: "Zambia's biggest mass fitness festival — thousands of participants moving together in stadiums and open-air arenas.",
     icon: 'stadium', iconColor: 'bg-tertiary-fixed text-on-tertiary-fixed',
     tags: ['Community', 'Flagship'],
     cta: 'View Events', href: '/aerobics-mania',
+    image_url: null,
   },
   {
     badge: 'Race', freq: 'Lusaka Circuit', price: 'K200',
@@ -38,14 +66,16 @@ const programmes = [
     icon: 'sprint', iconColor: 'bg-surface-container-highest text-on-surface',
     tags: ['Community', 'Endurance'],
     cta: 'View Races', href: '/events',
+    image_url: null,
   },
   {
     badge: 'Free', freq: 'Provincial', price: 'Free',
     title: 'Community Outreach Sessions',
-    desc: 'Free open-air bootcamps delivered to underserved communities across Zambia\'s 10 provinces — no equipment needed.',
+    desc: "Free open-air bootcamps delivered to underserved communities across Zambia's 10 provinces — no equipment needed.",
     icon: 'volunteer_activism', iconColor: 'bg-primary-fixed text-on-primary-fixed',
     tags: ['Community', 'Outreach'],
     cta: 'Learn More', href: '/about',
+    image_url: null,
   },
   {
     badge: 'Custom', freq: 'On Demand', price: 'Custom',
@@ -54,10 +84,41 @@ const programmes = [
     icon: 'star', iconColor: 'bg-secondary-container text-on-secondary-container',
     tags: ['Corporate', 'Events'],
     cta: 'Get a Quote', href: '/contact',
+    image_url: null,
   },
 ]
 
-export default function ProgrammesPage() {
+async function getProgrammes() {
+  try {
+    const rows = await sql`SELECT * FROM programmes WHERE active=true ORDER BY sort_order ASC, id ASC` as DbProgramme[]
+    return rows
+  } catch {
+    return []
+  }
+}
+
+export default async function ProgrammesPage() {
+  const dbProgrammes = await getProgrammes()
+  const cfg = typeConfig
+  const programmes = dbProgrammes.length > 0
+    ? dbProgrammes.map(p => {
+        const c = cfg[p.type] ?? { icon: 'fitness_center', badge: p.type, iconColor: 'bg-primary text-on-primary', tags: [], href: '/contact' }
+        return {
+          badge: c.badge,
+          freq: p.schedule ?? '',
+          price: p.price ?? 'Custom',
+          title: p.name,
+          desc: p.description ?? '',
+          icon: c.icon,
+          iconColor: c.iconColor,
+          tags: c.tags,
+          cta: 'Learn More',
+          href: p.slug ? `/${p.slug}` : c.href,
+          image_url: p.image_url,
+        }
+      })
+    : fallbackProgrammes
+
   return (
     <main className="w-full pt-20 bg-surface min-h-screen">
       {/* Hero */}
@@ -107,28 +168,25 @@ export default function ProgrammesPage() {
           </div>
         </section>
 
-        {/* Filter chips */}
-        <div className="flex items-center gap-space-sm pb-space-lg overflow-x-auto no-scrollbar">
-          {['All Disciplines', 'Aerobics Mania', 'Corporate Tier', 'Outreach & Public', 'Endurance & Race'].map((f, i) => (
-            <span key={f} className={`h-8 px-space-md rounded-lg font-label-md text-label-md inline-flex items-center gap-space-xs shrink-0 ${i === 0 ? 'bg-primary text-on-primary' : 'bg-surface-container text-on-surface-variant'}`}>
-              {i === 0 && <span className="material-symbols-outlined text-[16px]">check</span>}
-              {f}
-            </span>
-          ))}
-        </div>
-
         {/* Programme Cards */}
         <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-lg pb-space-xl">
-          {programmes.map(prog => (
-            <div key={prog.title} className="flex flex-col bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow group border border-outline-variant/20">
+          {programmes.map((prog, i) => (
+            <div key={`${prog.title}-${i}`} className="flex flex-col bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow group border border-outline-variant/20">
               <div className="relative h-52 w-full overflow-hidden bg-surface-container-high flex items-center justify-center">
-                <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent" />
-                <span className="material-symbols-outlined text-7xl text-primary/20">{prog.icon}</span>
-                <div className="absolute top-space-md left-space-md flex gap-space-xs">
+                {prog.image_url ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={prog.image_url} alt={prog.title} className="w-full h-full object-cover" />
+                ) : (
+                  <>
+                    <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent" />
+                    <span className="material-symbols-outlined text-7xl text-primary/20">{prog.icon}</span>
+                  </>
+                )}
+                <div className="absolute top-space-md left-space-md flex gap-space-xs z-10">
                   <span className="px-space-sm py-1 rounded-full bg-primary text-on-primary font-label-sm text-label-sm font-semibold uppercase">{prog.badge}</span>
-                  <span className="px-space-sm py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur text-on-surface font-label-sm text-label-sm">{prog.freq}</span>
+                  {prog.freq && <span className="px-space-sm py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur text-on-surface font-label-sm text-label-sm">{prog.freq}</span>}
                 </div>
-                <div className="absolute bottom-space-md right-space-md px-space-md py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-title-sm text-title-sm font-bold shadow-sm">
+                <div className="absolute bottom-space-md right-space-md px-space-md py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-title-sm text-title-sm font-bold shadow-sm z-10">
                   {prog.price}
                 </div>
               </div>

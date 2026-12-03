@@ -1,13 +1,34 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
+import sql from '@/lib/db'
+
+export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
   title: 'Defined Style Health & Fitness Zambia',
   description: "Zambia's Premier Wellness Institutional Network — building a healthier, fitter and more active Zambia.",
 }
 
-const partners: { name: string; logo?: string; logoW?: number; logoH?: number }[] = [
+type DbPartner = { id: number; name: string; tier: string; logo_url: string | null; website: string | null; active: boolean; sort_order: number }
+
+async function getPartners() {
+  try {
+    const rows = await sql`SELECT * FROM partners WHERE active=true ORDER BY sort_order ASC, id ASC` as DbPartner[]
+    return rows
+  } catch { return [] }
+}
+
+async function getHomepageContent() {
+  try {
+    const rows = await sql`SELECT section, content FROM homepage_content ORDER BY id` as { section: string; content: unknown }[]
+    const data: Record<string, unknown> = {}
+    for (const r of rows) data[r.section] = r.content
+    return data
+  } catch { return {} }
+}
+
+const staticPartners: { name: string; logo?: string; logoW?: number; logoH?: number }[] = [
   { name: 'ABSA', logo: '/images/absa.svg', logoW: 80, logoH: 32 },
   { name: 'First Quantum' },
   { name: 'NatSave' },
@@ -35,7 +56,21 @@ const impactPillars = [
   { icon: 'star', title: 'Special Activations', tag: 'Corporate', price: 'Custom', freq: 'On Demand', color: 'bg-secondary-container text-on-secondary-container' },
 ]
 
-export default function HomePage() {
+export default async function HomePage() {
+  const [dbPartners, cms] = await Promise.all([getPartners(), getHomepageContent()])
+  // Build partners list: DB rows take priority over static list
+  const partners: { name: string; logo?: string; logoW?: number; logoH?: number }[] = dbPartners.length > 0
+    ? dbPartners.map(p => ({ name: p.name, logo: p.logo_url ?? undefined }))
+    : staticPartners
+
+  // Pull CMS overrides (fall back to hardcoded strings if not set)
+  const hero = (cms.hero as Record<string, string> | undefined) ?? {}
+  const heroHeading = hero.heading ?? 'Building a healthier, fitter and more active Zambia.'
+  const heroSubheading = hero.subheading ?? "Defined Style Health & Fitness Zambia leads the nation's largest structured aerobics movement, corporate wellness programmes, and community fitness activations — across all ten provinces."
+  const ctaSection = (cms.cta as Record<string, string> | undefined) ?? {}
+  const ctaHeading = ctaSection.heading ?? 'Your health is your greatest investment.'
+  const ctaSubheading = ctaSection.subheading ?? "Join Zambia's leading fitness movement. Whether you're an individual or an organization — our trainers are ready."
+
   return (
     <main className="w-full pt-20 bg-surface">
       {/* Hero */}
@@ -48,10 +83,10 @@ export default function HomePage() {
               <span className="font-label-sm text-label-sm uppercase tracking-wider">Zambia&apos;s Premier Wellness Institutional Network</span>
             </div>
             <h1 className="font-headline-lg text-headline-lg lg:text-[48px] lg:leading-[56px] text-on-surface tracking-tight font-bold">
-              Building a healthier, fitter and more active <span className="text-primary">Zambia.</span>
+              {heroHeading.replace(' Zambia.', '')} <span className="text-primary">Zambia.</span>
             </h1>
             <p className="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
-              Defined Style Health &amp; Fitness Zambia leads the nation&apos;s largest structured aerobics movement, corporate wellness programmes, and community fitness activations — across all ten provinces.
+              {heroSubheading}
             </p>
             <div className="pt-space-sm flex flex-wrap items-center gap-space-md">
               <Link href="/contact" className="inline-flex items-center justify-center h-12 px-space-lg rounded-full bg-primary text-on-primary font-label-lg text-label-lg shadow-md hover:bg-primary-container transition-all group">
@@ -117,6 +152,7 @@ export default function HomePage() {
         <div className="relative overflow-hidden">
           <div className="flex gap-space-xl animate-partner-marquee" style={{ width: 'max-content' }}>
             {[...partners, ...partners].map((p, i) => (
+
               <div key={i} className="flex items-center justify-center px-space-lg py-space-sm bg-surface-container-lowest rounded-xl shadow-sm shrink-0 min-w-[100px]">
                 {p.logo ? (
                   // eslint-disable-next-line @next/next/no-img-element
@@ -229,10 +265,10 @@ export default function HomePage() {
               <span className="font-label-sm text-label-sm uppercase tracking-wider font-semibold">Start Your Transformation</span>
             </div>
             <h2 className="font-headline-lg text-headline-lg lg:text-[40px] lg:leading-[48px] font-bold text-white tracking-tight">
-              Your health is your greatest investment.
+              {ctaHeading}
             </h2>
             <p className="font-body-lg text-body-lg text-white/80 max-w-xl">
-              Join Zambia&apos;s leading fitness movement. Whether you&apos;re an individual or an organization — our trainers are ready.
+              {ctaSubheading}
             </p>
             <div className="pt-space-md flex flex-wrap items-center justify-center gap-space-md">
               <Link href="/contact" className="inline-flex items-center justify-center h-12 px-space-xl rounded-full bg-white text-primary font-label-lg text-label-lg shadow-md hover:bg-slate-100 transition-all">

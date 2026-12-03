@@ -1,36 +1,57 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import sql from '@/lib/db'
+
+export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
   title: 'Partners & Sponsors — Defined Style Health & Fitness Zambia',
-  description: 'Our corporate partners and sponsors who help power Zambia\'s premier fitness movement.',
+  description: "Our corporate partners and sponsors who help power Zambia's premier fitness movement.",
 }
 
-const partners = [
-  { name: 'ABSA', tier: 'Platinum', sector: 'Banking & Finance' },
-  { name: 'First Quantum Minerals', tier: 'Platinum', sector: 'Mining' },
-  { name: 'NatSave', tier: 'Gold', sector: 'Financial Services' },
-  { name: 'BigTree', tier: 'Gold', sector: 'Retail' },
-  { name: 'Novare Great North', tier: 'Gold', sector: 'Real Estate' },
-  { name: 'ZICA', tier: 'Silver', sector: 'Professional Services' },
-  { name: 'ZAMRA', tier: 'Silver', sector: 'Regulatory' },
-  { name: 'Manda Hill', tier: 'Silver', sector: 'Retail / Shopping' },
-  { name: 'Garden City', tier: 'Silver', sector: 'Retail / Shopping' },
-  { name: 'FAO', tier: 'Community', sector: 'International Organization' },
-  { name: 'Civil Aviation Authority', tier: 'Community', sector: 'Government' },
-  { name: 'FIT by Vatra', tier: 'Community', sector: 'Fitness' },
-  { name: 'Vatra Fitness', tier: 'Community', sector: 'Fitness' },
-  { name: 'KIT', tier: 'Community', sector: 'Education' },
-  { name: 'LAMU', tier: 'Community', sector: 'Education' },
-  { name: 'UNZA', tier: 'Community', sector: 'University' },
-]
+type DbPartner = {
+  id: number
+  name: string
+  tier: string
+  logo_url: string | null
+  website: string | null
+  active: boolean
+  sort_order: number
+}
+
+const tierLabel: Record<string, string> = {
+  institutional: 'Platinum',
+  corporate: 'Gold',
+  community: 'Community',
+}
 
 const tierColors: Record<string, string> = {
-  'Platinum': 'bg-primary text-on-primary',
-  'Gold': 'bg-tertiary-fixed text-on-tertiary-fixed',
-  'Silver': 'bg-surface-container-highest text-on-surface',
-  'Community': 'bg-secondary-container text-on-secondary-container',
+  Platinum: 'bg-primary text-on-primary',
+  Gold: 'bg-tertiary-fixed text-on-tertiary-fixed',
+  Silver: 'bg-surface-container-highest text-on-surface',
+  Community: 'bg-secondary-container text-on-secondary-container',
+  institutional: 'bg-primary text-on-primary',
+  corporate: 'bg-tertiary-fixed text-on-tertiary-fixed',
 }
+
+const fallbackPartners = [
+  { name: 'ABSA', tier: 'Platinum', sector: 'Banking & Finance', logo_url: null, website: null },
+  { name: 'First Quantum Minerals', tier: 'Platinum', sector: 'Mining', logo_url: null, website: null },
+  { name: 'NatSave', tier: 'Gold', sector: 'Financial Services', logo_url: null, website: null },
+  { name: 'BigTree', tier: 'Gold', sector: 'Retail', logo_url: null, website: null },
+  { name: 'Novare Great North', tier: 'Gold', sector: 'Real Estate', logo_url: null, website: null },
+  { name: 'ZICA', tier: 'Silver', sector: 'Professional Services', logo_url: null, website: null },
+  { name: 'ZAMRA', tier: 'Silver', sector: 'Regulatory', logo_url: null, website: null },
+  { name: 'Manda Hill', tier: 'Silver', sector: 'Retail / Shopping', logo_url: null, website: null },
+  { name: 'Garden City', tier: 'Silver', sector: 'Retail / Shopping', logo_url: null, website: null },
+  { name: 'FAO', tier: 'Community', sector: 'International Organization', logo_url: null, website: null },
+  { name: 'Civil Aviation Authority', tier: 'Community', sector: 'Government', logo_url: null, website: null },
+  { name: 'FIT by Vatra', tier: 'Community', sector: 'Fitness', logo_url: '/images/fit_by_vatra.png', website: null },
+  { name: 'Vatra Fitness', tier: 'Community', sector: 'Fitness', logo_url: '/images/vatra_fitness.png', website: null },
+  { name: 'KIT', tier: 'Community', sector: 'Education', logo_url: null, website: null },
+  { name: 'LAMU', tier: 'Community', sector: 'Education', logo_url: null, website: null },
+  { name: 'UNZA', tier: 'Community', sector: 'University', logo_url: null, website: null },
+]
 
 const partnershipTiers = [
   {
@@ -50,7 +71,27 @@ const partnershipTiers = [
   },
 ]
 
-export default function PartnersPage() {
+async function getPartners() {
+  try {
+    const rows = await sql`SELECT * FROM partners WHERE active=true ORDER BY sort_order ASC, id ASC` as DbPartner[]
+    return rows
+  } catch {
+    return []
+  }
+}
+
+export default async function PartnersPage() {
+  const dbPartners = await getPartners()
+  const partners = dbPartners.length > 0
+    ? dbPartners.map(p => ({
+        name: p.name,
+        tier: tierLabel[p.tier] ?? p.tier,
+        sector: '',
+        logo_url: p.logo_url,
+        website: p.website,
+      }))
+    : fallbackPartners
+
   return (
     <main className="w-full pt-20 bg-surface min-h-screen">
       {/* Hero */}
@@ -65,7 +106,7 @@ export default function PartnersPage() {
             Powering Zambia&apos;s Fitness Movement Together
           </h1>
           <p className="font-body-lg text-body-lg text-on-surface-variant mt-space-sm max-w-2xl mx-auto">
-            Our partners and sponsors make it possible to bring free and affordable fitness to communities across Zambia. Join 120+ organizations supporting the movement.
+            Our partners and sponsors make it possible to bring free and affordable fitness to communities across Zambia. Join {partners.length > 0 ? `${partners.length}+` : '120+'} organizations supporting the movement.
           </p>
         </div>
       </section>
@@ -95,16 +136,21 @@ export default function PartnersPage() {
           <h2 className="font-headline-md text-headline-md text-on-surface font-bold mt-1">Partner Organizations</h2>
         </div>
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-space-md">
-          {partners.map(p => (
-            <div key={p.name} className="bg-surface-container-lowest rounded-2xl p-space-md shadow-sm border border-outline-variant/20 flex flex-col gap-space-xs hover:shadow-md transition-all">
+          {partners.map((p, i) => (
+            <div key={`${p.name}-${i}`} className="bg-surface-container-lowest rounded-2xl p-space-md shadow-sm border border-outline-variant/20 flex flex-col gap-space-xs hover:shadow-md transition-all">
               <div className="flex items-center justify-between">
-                <div className="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center">
-                  <span className="material-symbols-outlined text-primary text-xl">business</span>
+                <div className="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center overflow-hidden">
+                  {p.logo_url ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={p.logo_url} alt={p.name} style={{ maxHeight: '32px', maxWidth: '32px', objectFit: 'contain' }} />
+                  ) : (
+                    <span className="material-symbols-outlined text-primary text-xl">business</span>
+                  )}
                 </div>
-                <span className={`font-label-sm text-label-sm px-2 py-0.5 rounded-full text-xs ${tierColors[p.tier]}`}>{p.tier}</span>
+                <span className={`font-label-sm text-label-sm px-2 py-0.5 rounded-full text-xs ${tierColors[p.tier] ?? 'bg-surface-container text-on-surface-variant'}`}>{p.tier}</span>
               </div>
               <h3 className="font-title-sm text-title-sm font-semibold text-on-surface mt-space-xs">{p.name}</h3>
-              <p className="font-body-sm text-body-sm text-on-surface-variant">{p.sector}</p>
+              {p.sector && <p className="font-body-sm text-body-sm text-on-surface-variant">{p.sector}</p>}
             </div>
           ))}
         </div>
