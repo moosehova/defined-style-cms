@@ -1,5 +1,5 @@
 'use client'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import ImageUpload from '../components/ImageUpload'
 
 interface Programme {
@@ -45,6 +45,10 @@ export default function ProgrammesPage() {
   const [editId, setEditId] = useState<number | null>(null)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
+  const [savingOrder, setSavingOrder] = useState(false)
+  const [orderSaved, setOrderSaved] = useState(false)
+  const dragIdx = useRef<number | null>(null)
+  const dragOverIdx = useRef<number | null>(null)
 
   const load = () => {
     setLoading(true)
@@ -85,6 +89,29 @@ export default function ProgrammesPage() {
 
   const field = (key: keyof typeof form, val: string | boolean | number | null) =>
     setForm(f => ({ ...f, [key]: val }))
+
+  const handleDragStart = (idx: number) => { dragIdx.current = idx }
+  const handleDragOver = (e: React.DragEvent, idx: number) => {
+    e.preventDefault()
+    dragOverIdx.current = idx
+  }
+  const handleDrop = () => {
+    if (dragIdx.current === null || dragOverIdx.current === null || dragIdx.current === dragOverIdx.current) return
+    const reordered = [...programmes]
+    const [moved] = reordered.splice(dragIdx.current, 1)
+    reordered.splice(dragOverIdx.current, 0, moved)
+    setProgrammes(reordered)
+    dragIdx.current = null
+    dragOverIdx.current = null
+    setOrderSaved(false)
+  }
+  const saveOrder = async () => {
+    setSavingOrder(true)
+    await fetch('/api/programmes', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ order: programmes.map(p => p.id) }) })
+    setSavingOrder(false)
+    setOrderSaved(true)
+    setTimeout(() => setOrderSaved(false), 3000)
+  }
 
   const catLabel = (v: string) => CATEGORIES.find(c => c.value === v)?.label || v
 
@@ -166,7 +193,12 @@ export default function ProgrammesPage() {
           </div>
         ) : (
           programmes.map((p, idx) => (
-            <div key={p.id} className="flex items-center px-6 py-4 border-t border-outline-variant/10 hover:bg-surface-container-low transition-colors group">
+            <div key={p.id}
+              draggable
+              onDragStart={() => handleDragStart(idx)}
+              onDragOver={e => handleDragOver(e, idx)}
+              onDrop={handleDrop}
+              className="flex items-center px-6 py-4 border-t border-outline-variant/10 hover:bg-surface-container-low transition-colors group cursor-grab active:cursor-grabbing active:bg-surface-container active:opacity-80">
               <div className="w-8 mr-3 text-on-surface-variant opacity-40 group-hover:opacity-100">
                 <span className="material-symbols-outlined text-[18px]">drag_indicator</span>
               </div>
@@ -204,8 +236,12 @@ export default function ProgrammesPage() {
           ))
         )}
         {programmes.length > 0 && (
-          <div className="px-6 py-3 text-body-sm text-on-surface-variant border-t border-outline-variant/10">
-            <span className="flex items-center gap-1"><span className="material-symbols-outlined text-[14px]">info</span>Display order dictates top-to-bottom arrangement on the client portal.</span>
+          <div className="px-6 py-3 flex items-center justify-between border-t border-outline-variant/10">
+            <span className="flex items-center gap-1 text-body-sm text-on-surface-variant"><span className="material-symbols-outlined text-[14px]">info</span>Display order dictates top-to-bottom arrangement on the client portal.</span>
+            <button onClick={saveOrder} disabled={savingOrder} className="flex items-center gap-space-xs h-9 px-space-md rounded-full bg-primary-container text-on-primary hover:opacity-90 transition-all font-label-md text-label-md font-semibold shadow-sm disabled:opacity-60">
+              <span className="material-symbols-outlined text-[16px]">{orderSaved ? 'check_circle' : savingOrder ? 'progress_activity' : 'save'}</span>
+              {orderSaved ? 'Sequence Saved' : savingOrder ? 'Saving…' : 'Save Sequence'}
+            </button>
           </div>
         )}
       </div>
