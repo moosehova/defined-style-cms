@@ -142,7 +142,7 @@ export default function ContactSettingsPage() {
           { icon: 'lock', label: 'SSL Encrypted Forms', sub: 'Secure submissions' },
           { icon: 'inbox', label: 'Inquiry Routing', sub: 'Direct to Portal Inbox' },
           { icon: 'schedule', label: 'Avg. Response SLA', sub: '24 hours CAT' },
-          { icon: 'whatsapp', label: 'WhatsApp Priority', sub: settings.whatsapp_active ? 'Active' : 'Inactive' },
+          { icon: 'chat_bubble', label: 'WhatsApp Priority', sub: settings.whatsapp_active ? 'Active' : 'Inactive' },
           { icon: 'web', label: 'Active Frontend Form', sub: 'Version 3.2 Responsive' },
         ].map(s => (
           <div key={s.label} className="bg-surface-container rounded-2xl px-4 py-3 flex items-center gap-3">
