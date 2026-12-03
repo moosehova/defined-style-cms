@@ -8,7 +8,7 @@ const sections = [
     links: [
       { href: '/admin', label: 'Dashboard', icon: 'dashboard', exact: true },
       { href: '/admin/pages', label: 'Website Pages', icon: 'web' },
-      { href: '/admin/homepage', label: 'Homepage', icon: 'view_quilt' },
+      { href: '/admin/homepage', label: 'Homepage Manager', icon: 'view_quilt' },
       { href: '/admin/about', label: 'About Us Page', icon: 'info' },
       { href: '/admin/aerobics-page', label: 'Aerobics Page', icon: 'fitness_center' },
     ],
@@ -17,7 +17,7 @@ const sections = [
     label: 'Content Management',
     links: [
       { href: '/admin/news', label: 'News & Media', icon: 'newspaper' },
-      { href: '/admin/aerobics', label: 'Aerobics Sessions', icon: 'sports_gymnastics' },
+      { href: '/admin/aerobics', label: 'Aerobics Mania', icon: 'sports_gymnastics' },
       { href: '/admin/events', label: 'Events & Marathons', icon: 'directions_run' },
       { href: '/admin/wellness', label: 'Corporate Wellness', icon: 'corporate_fare' },
       { href: '/admin/programmes', label: 'Programmes', icon: 'sports' },
@@ -37,6 +37,7 @@ const sections = [
   {
     label: 'Administration',
     links: [
+      { href: '/admin/contact-settings', label: 'Contact Page Settings', icon: 'contact_phone' },
       { href: '/admin/settings', label: 'Website Settings', icon: 'settings' },
       { href: '/admin/users', label: 'Users & Permissions', icon: 'manage_accounts' },
       { href: '/admin/activity', label: 'Activity Log', icon: 'history' },
