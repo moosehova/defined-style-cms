@@ -53,9 +53,9 @@ export default function PublicHeader() {
           {/* Logo */}
           <div className="flex items-center gap-space-sm shrink-0">
             <Link href="/" className="flex items-center gap-space-xs">
-              <Image src="/logo.png" alt="Defined Style Fitness" width={120} height={40} className="h-10 w-auto object-contain" />
+              <Image src="/images/defined_style_fitness.png" alt="Defined Style Fitness" width={160} height={48} className="h-10 w-auto object-contain" />
               <div className="w-px h-6 bg-outline-variant mx-2" />
-              <span className="font-label-lg text-label-lg font-bold text-primary tracking-wide">Aerobics Mania</span>
+              <Image src="/images/aerobics_mania.png" alt="Aerobics Mania" width={130} height={40} className="h-8 w-auto object-contain" />
             </Link>
           </div>
 

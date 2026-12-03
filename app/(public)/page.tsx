@@ -1,15 +1,29 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import Image from 'next/image'
 
 export const metadata: Metadata = {
   title: 'Defined Style Health & Fitness Zambia',
   description: "Zambia's Premier Wellness Institutional Network — building a healthier, fitter and more active Zambia.",
 }
 
-const partners = [
-  'ABSA', 'First Quantum', 'NatSave', 'BigTree', 'Novare Great North',
-  'ZICA', 'ZAMRA', 'Manda Hill', 'Garden City', 'FAO',
-  'Civil Aviation', 'FIT by Vatra', 'Vatra Fitness', 'KIT', 'LAMU', 'UNZA',
+const partners: { name: string; logo?: string; logoW?: number; logoH?: number }[] = [
+  { name: 'ABSA', logo: '/images/absa.svg', logoW: 80, logoH: 32 },
+  { name: 'First Quantum' },
+  { name: 'NatSave' },
+  { name: 'BigTree', logo: '/images/bigtree.svg', logoW: 90, logoH: 32 },
+  { name: 'Novare Great North' },
+  { name: 'ZICA' },
+  { name: 'ZAMRA' },
+  { name: 'Manda Hill' },
+  { name: 'Garden City' },
+  { name: 'FAO' },
+  { name: 'Civil Aviation' },
+  { name: 'FIT by Vatra', logo: '/images/fit_by_vatra.png', logoW: 90, logoH: 36 },
+  { name: 'Vatra Fitness', logo: '/images/vatra_fitness.png', logoW: 90, logoH: 36 },
+  { name: 'KIT' },
+  { name: 'LAMU' },
+  { name: 'UNZA' },
 ]
 
 const impactPillars = [
@@ -66,10 +80,13 @@ export default function HomePage() {
           {/* Right col */}
           <div className="lg:col-span-5 relative">
             <div className="relative w-full aspect-[4/5] rounded-3xl overflow-hidden shadow-xl bg-surface-container-high flex items-center justify-center">
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-primary/10 to-transparent" />
-              <div className="text-center p-8">
-                <span className="material-symbols-outlined text-8xl text-primary/30">fitness_center</span>
-              </div>
+              <Image
+                src="/images/hero-aerobics.png"
+                alt="Aerobics Mania — Zambia's largest fitness community"
+                fill
+                className="object-cover object-center"
+                priority
+              />
               <div className="absolute inset-0 bg-gradient-to-t from-inverse-surface/80 via-transparent to-transparent" />
               {/* Event badge */}
               <div className="absolute bottom-space-md left-space-md right-space-md p-space-md rounded-2xl bg-surface-container-lowest/90 backdrop-blur-md text-on-surface shadow-md">
@@ -100,8 +117,12 @@ export default function HomePage() {
         <div className="relative overflow-hidden">
           <div className="flex gap-space-xl animate-partner-marquee" style={{ width: 'max-content' }}>
             {[...partners, ...partners].map((p, i) => (
-              <div key={i} className="flex items-center justify-center px-space-lg py-space-sm bg-surface-container-lowest rounded-xl shadow-sm shrink-0">
-                <span className="font-label-lg text-label-lg text-on-surface-variant whitespace-nowrap">{p}</span>
+              <div key={i} className="flex items-center justify-center px-space-lg py-space-sm bg-surface-container-lowest rounded-xl shadow-sm shrink-0 min-w-[100px]">
+                {p.logo ? (
+                  <Image src={p.logo} alt={p.name} width={p.logoW ?? 80} height={p.logoH ?? 32} className="object-contain" style={{ maxHeight: '36px', width: 'auto' }} />
+                ) : (
+                  <span className="font-label-lg text-label-lg text-on-surface-variant whitespace-nowrap">{p.name}</span>
+                )}
               </div>
             ))}
           </div>
@@ -146,8 +167,12 @@ export default function HomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-center">
             <div className="lg:col-span-5">
               <div className="relative rounded-3xl overflow-hidden shadow-xl bg-surface-container-high aspect-[3/4] flex items-center justify-center">
-                <div className="absolute inset-0 bg-gradient-to-br from-primary/30 via-primary/10 to-transparent" />
-                <span className="material-symbols-outlined text-8xl text-primary/20">person</span>
+                <Image
+                  src="/images/founder-portrait.jpg"
+                  alt="Makungo Muyembe — Founder & Lead Aerobics Master"
+                  fill
+                  className="object-cover object-top"
+                />
                 <div className="absolute inset-0 bg-gradient-to-t from-inverse-surface/80 via-inverse-surface/10 to-transparent" />
                 <div className="absolute bottom-0 left-0 right-0 p-space-lg text-inverse-on-surface">
                   <span className="font-label-sm text-label-sm uppercase tracking-widest text-primary-fixed-dim">Founder &amp; Lead Aerobics Master</span>
