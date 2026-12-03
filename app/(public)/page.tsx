@@ -119,7 +119,8 @@ export default function HomePage() {
             {[...partners, ...partners].map((p, i) => (
               <div key={i} className="flex items-center justify-center px-space-lg py-space-sm bg-surface-container-lowest rounded-xl shadow-sm shrink-0 min-w-[100px]">
                 {p.logo ? (
-                  <Image src={p.logo} alt={p.name} width={p.logoW ?? 80} height={p.logoH ?? 32} className="object-contain" style={{ maxHeight: '36px', width: 'auto' }} />
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={p.logo} alt={p.name} style={{ maxHeight: '36px', width: 'auto', maxWidth: '100px' }} />
                 ) : (
                   <span className="font-label-lg text-label-lg text-on-surface-variant whitespace-nowrap">{p.name}</span>
                 )}
