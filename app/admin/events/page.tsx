@@ -13,11 +13,14 @@ interface Event {
   image_url: string | null
   free_entry: boolean
   status: string
+  organizer_name: string | null
+  rsvp_link: string | null
 }
 
 const EMPTY: Omit<Event, 'id'> = {
   title: '', description: '', event_date: '', event_time: '', location: '',
   type: 'Co-organizer', image_url: '', free_entry: true, status: 'upcoming',
+  organizer_name: '', rsvp_link: '',
 }
 
 function fmtDate(d: string) {
@@ -43,7 +46,7 @@ export default function EventsPage() {
 
   const openCreate = () => { setForm({ ...EMPTY }); setEditId(null); setError(''); setDrawerOpen(true) }
   const openEdit = (e: Event) => {
-    setForm({ title: e.title, description: e.description || '', event_date: e.event_date?.split('T')[0] || '', event_time: e.event_time || '', location: e.location, type: e.type, image_url: e.image_url || '', free_entry: e.free_entry, status: e.status })
+    setForm({ title: e.title, description: e.description || '', event_date: e.event_date?.split('T')[0] || '', event_time: e.event_time || '', location: e.location, type: e.type, image_url: e.image_url || '', free_entry: e.free_entry, status: e.status, organizer_name: e.organizer_name || '', rsvp_link: e.rsvp_link || '' })
     setEditId(e.id); setError(''); setDrawerOpen(true)
   }
 
@@ -230,7 +233,18 @@ export default function EventsPage() {
                 </div>
 
                 <div className="flex flex-col gap-space-xs">
-                  <label className="font-label-md text-label-md font-semibold text-on-surface">Description</label>
+                  <label className="font-label-md text-label-md font-semibold text-on-surface">External Organizer / Host Entity</label>
+                  <input value={form.organizer_name || ''} onChange={e => setForm(f => ({ ...f, organizer_name: e.target.value }))} className="w-full px-space-md py-space-sm rounded-lg bg-surface-container text-on-surface font-body-md text-body-md placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary/30" placeholder="e.g. Zambia Athletics Association" />
+                  <p className="text-body-sm text-on-surface-variant">Credit will be visible across race cards and schedule widgets.</p>
+                </div>
+
+                <div className="flex flex-col gap-space-xs">
+                  <label className="font-label-md text-label-md font-semibold text-on-surface">Registration / RSVP Link</label>
+                  <input type="url" value={form.rsvp_link || ''} onChange={e => setForm(f => ({ ...f, rsvp_link: e.target.value }))} className="w-full px-space-md py-space-sm rounded-lg bg-surface-container text-on-surface font-body-md text-body-md placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary/30" placeholder="https://..." />
+                </div>
+
+                <div className="flex flex-col gap-space-xs">
+                  <label className="font-label-md text-label-md font-semibold text-on-surface">Description &amp; Schedule Overview</label>
                   <textarea value={form.description || ''} onChange={e => setForm(f => ({ ...f, description: e.target.value }))} rows={4} className="w-full p-space-md rounded-lg bg-surface-container text-on-surface font-body-sm text-body-sm placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary/30 resize-none" placeholder="Detail the itinerary, race categories, warm-up timing, etc." />
                 </div>
 
