@@ -41,10 +41,11 @@ export default function PwaInstall() {
 
   const install = async () => {
     if (!prompt) return
-    await prompt.prompt()
-    const { outcome } = await prompt.userChoice
+    const saved = prompt
+    setPrompt(null) // hide our banner before native dialog appears
+    await saved.prompt()
+    const { outcome } = await saved.userChoice
     if (outcome === 'accepted') setInstalled(true)
-    setPrompt(null)
   }
 
   if (installed || dismissed) return null
